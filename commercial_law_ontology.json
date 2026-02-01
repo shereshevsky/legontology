@@ -1,0 +1,2296 @@
+{
+  "ontology": {
+    "name": "Commercial Law Ontology - Business Entities",
+    "version": "1.0.0",
+    "description": "A jurisdiction-agnostic property graph ontology for commercial law focusing on business entities, governance, and corporate transactions",
+    "purpose": "knowledge_management",
+    "created": "2026-02-01",
+    "schema": {
+      "nodeCategories": [
+        "BusinessEntity",
+        "Stakeholder",
+        "GovernanceBody",
+        "LegalDocument",
+        "Transaction",
+        "LegalConcept",
+        "Right",
+        "Obligation",
+        "CapitalInstrument",
+        "RegulatoryRequirement"
+      ],
+      "edgeCategories": [
+        "structural",
+        "governance",
+        "ownership",
+        "documentary",
+        "transactional",
+        "legal_relationship"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "be_001",
+      "type": "BusinessEntity",
+      "label": "Corporation",
+      "attributes": {
+        "definition": "A legal entity separate from its owners, created under state or national law, with perpetual existence and limited liability for shareholders",
+        "characteristics": ["separate_legal_personality", "limited_liability", "perpetual_existence", "transferable_ownership", "centralized_management"],
+        "subtypes": ["public_corporation", "private_corporation", "close_corporation", "professional_corporation", "nonprofit_corporation", "benefit_corporation"],
+        "formation_requirements": ["articles_of_incorporation", "registered_agent", "initial_directors", "filing_fee"],
+        "tax_treatment": ["entity_level_taxation", "pass_through_election_available"],
+        "liability_shield": "strong",
+        "management_structure": "board_and_officers",
+        "ownership_evidence": "stock_certificates"
+      }
+    },
+    {
+      "id": "be_002",
+      "type": "BusinessEntity",
+      "label": "Limited Liability Company (LLC)",
+      "attributes": {
+        "definition": "A hybrid business entity combining the limited liability of a corporation with the tax flexibility and operational simplicity of a partnership",
+        "characteristics": ["limited_liability", "flexible_management", "pass_through_taxation", "operating_agreement_governance", "flexible_profit_distribution"],
+        "subtypes": ["single_member_llc", "multi_member_llc", "series_llc", "professional_llc", "low_profit_llc"],
+        "formation_requirements": ["articles_of_organization", "registered_agent", "operating_agreement_recommended"],
+        "tax_treatment": ["default_pass_through", "corporate_election_available"],
+        "liability_shield": "strong",
+        "management_structure": ["member_managed", "manager_managed"],
+        "ownership_evidence": "membership_interest"
+      }
+    },
+    {
+      "id": "be_003",
+      "type": "BusinessEntity",
+      "label": "General Partnership",
+      "attributes": {
+        "definition": "An association of two or more persons carrying on a business as co-owners for profit",
+        "characteristics": ["joint_management", "joint_liability", "pass_through_taxation", "fiduciary_duties", "informal_formation"],
+        "subtypes": ["at_will_partnership", "term_partnership"],
+        "formation_requirements": ["partnership_agreement_recommended", "no_formal_filing_required"],
+        "tax_treatment": ["pass_through_only"],
+        "liability_shield": "none",
+        "management_structure": "partner_managed",
+        "ownership_evidence": "partnership_interest"
+      }
+    },
+    {
+      "id": "be_004",
+      "type": "BusinessEntity",
+      "label": "Limited Partnership (LP)",
+      "attributes": {
+        "definition": "A partnership with at least one general partner with unlimited liability and one or more limited partners with liability limited to their investment",
+        "characteristics": ["dual_partner_classes", "limited_partner_liability_protection", "general_partner_control", "pass_through_taxation"],
+        "subtypes": ["family_limited_partnership", "investment_limited_partnership"],
+        "formation_requirements": ["certificate_of_limited_partnership", "partnership_agreement"],
+        "tax_treatment": ["pass_through_only"],
+        "liability_shield": "partial",
+        "management_structure": "general_partner_managed",
+        "ownership_evidence": "partnership_interest"
+      }
+    },
+    {
+      "id": "be_005",
+      "type": "BusinessEntity",
+      "label": "Limited Liability Partnership (LLP)",
+      "attributes": {
+        "definition": "A partnership where partners have limited liability for the misconduct of other partners while maintaining pass-through taxation",
+        "characteristics": ["partner_liability_shield", "professional_services_common", "pass_through_taxation", "partnership_flexibility"],
+        "subtypes": ["full_shield_llp", "partial_shield_llp"],
+        "formation_requirements": ["llp_registration", "partnership_agreement", "professional_licensing_if_applicable"],
+        "tax_treatment": ["pass_through_only"],
+        "liability_shield": "moderate",
+        "management_structure": "partner_managed",
+        "ownership_evidence": "partnership_interest"
+      }
+    },
+    {
+      "id": "be_006",
+      "type": "BusinessEntity",
+      "label": "Sole Proprietorship",
+      "attributes": {
+        "definition": "An unincorporated business owned and operated by a single individual with no legal distinction between owner and business",
+        "characteristics": ["simplest_form", "complete_control", "unlimited_liability", "pass_through_taxation", "no_formal_requirements"],
+        "subtypes": ["dba_operation", "freelance_business"],
+        "formation_requirements": ["business_license_if_required", "dba_filing_if_applicable"],
+        "tax_treatment": ["pass_through_schedule_c"],
+        "liability_shield": "none",
+        "management_structure": "owner_managed",
+        "ownership_evidence": "none_required"
+      }
+    },
+    {
+      "id": "be_007",
+      "type": "BusinessEntity",
+      "label": "Joint Venture",
+      "attributes": {
+        "definition": "A business arrangement where two or more parties agree to pool resources for a specific project or business activity while maintaining separate identities",
+        "characteristics": ["limited_purpose", "shared_control", "shared_profits_losses", "temporary_duration", "contractual_basis"],
+        "subtypes": ["contractual_joint_venture", "equity_joint_venture", "consortium"],
+        "formation_requirements": ["joint_venture_agreement", "may_form_separate_entity"],
+        "tax_treatment": ["depends_on_structure"],
+        "liability_shield": "depends_on_structure",
+        "management_structure": "joint_management_committee",
+        "ownership_evidence": "varies"
+      }
+    },
+    {
+      "id": "be_008",
+      "type": "BusinessEntity",
+      "label": "Cooperative",
+      "attributes": {
+        "definition": "A business organization owned and democratically controlled by its members who share in the benefits",
+        "characteristics": ["member_ownership", "democratic_control", "member_economic_participation", "autonomy_independence"],
+        "subtypes": ["consumer_cooperative", "producer_cooperative", "worker_cooperative", "purchasing_cooperative"],
+        "formation_requirements": ["articles_of_incorporation", "bylaws", "member_agreements"],
+        "tax_treatment": ["special_cooperative_rules", "patronage_dividends"],
+        "liability_shield": "strong",
+        "management_structure": "member_elected_board",
+        "ownership_evidence": "membership_certificate"
+      }
+    },
+    {
+      "id": "be_009",
+      "type": "BusinessEntity",
+      "label": "Holding Company",
+      "attributes": {
+        "definition": "A company that owns controlling interests in other companies (subsidiaries) but typically does not produce goods or services itself",
+        "characteristics": ["asset_protection", "centralized_control", "tax_efficiency", "risk_isolation"],
+        "subtypes": ["pure_holding_company", "mixed_holding_company", "intermediate_holding_company"],
+        "formation_requirements": ["standard_corporate_formation", "subsidiary_acquisition"],
+        "tax_treatment": ["consolidated_returns_possible", "dividend_received_deduction"],
+        "liability_shield": "strong",
+        "management_structure": "board_and_officers",
+        "ownership_evidence": "stock_in_subsidiaries"
+      }
+    },
+    {
+      "id": "be_010",
+      "type": "BusinessEntity",
+      "label": "Subsidiary",
+      "attributes": {
+        "definition": "A company controlled by another company (parent) through ownership of more than 50% of voting stock or equivalent control",
+        "characteristics": ["controlled_by_parent", "separate_legal_entity", "may_have_minority_shareholders"],
+        "subtypes": ["wholly_owned_subsidiary", "majority_owned_subsidiary", "operating_subsidiary", "special_purpose_vehicle"],
+        "formation_requirements": ["standard_entity_formation", "parent_investment"],
+        "tax_treatment": ["consolidated_or_separate"],
+        "liability_shield": "strong_with_piercing_risk",
+        "management_structure": "parent_appointed_management",
+        "ownership_evidence": "stock_owned_by_parent"
+      }
+    },
+    {
+      "id": "sh_001",
+      "type": "Stakeholder",
+      "label": "Shareholder",
+      "attributes": {
+        "definition": "An owner of shares in a corporation who has certain rights and may participate in profits through dividends",
+        "rights": ["voting_rights", "dividend_rights", "inspection_rights", "derivative_action_rights", "preemptive_rights_if_granted", "liquidation_rights"],
+        "obligations": ["capital_contribution", "adherence_to_shareholder_agreement"],
+        "classifications": ["common_shareholder", "preferred_shareholder", "majority_shareholder", "minority_shareholder", "controlling_shareholder"],
+        "liability": "limited_to_investment",
+        "governance_role": "elect_directors_approve_major_actions",
+        "documentation": ["stock_certificate", "shareholder_agreement", "proxy_materials"]
+      }
+    },
+    {
+      "id": "sh_002",
+      "type": "Stakeholder",
+      "label": "Member (LLC)",
+      "attributes": {
+        "definition": "An owner of a membership interest in a limited liability company",
+        "rights": ["voting_rights", "distribution_rights", "information_rights", "management_participation_if_member_managed"],
+        "obligations": ["capital_contribution", "adherence_to_operating_agreement", "fiduciary_duties_if_managing"],
+        "classifications": ["managing_member", "non_managing_member", "majority_member", "minority_member"],
+        "liability": "limited_to_investment",
+        "governance_role": "direct_management_or_manager_election",
+        "documentation": ["membership_certificate", "operating_agreement"]
+      }
+    },
+    {
+      "id": "sh_003",
+      "type": "Stakeholder",
+      "label": "Partner",
+      "attributes": {
+        "definition": "An owner in a partnership who shares in profits, losses, and management responsibilities",
+        "rights": ["profit_share", "management_participation", "information_access", "accounting_rights"],
+        "obligations": ["capital_contribution", "fiduciary_duties", "partnership_agreement_compliance"],
+        "classifications": ["general_partner", "limited_partner", "managing_partner", "silent_partner", "equity_partner", "income_partner"],
+        "liability": "unlimited_for_general_partners_limited_for_lps",
+        "governance_role": "equal_management_rights_unless_modified",
+        "documentation": ["partnership_agreement", "capital_account_statements"]
+      }
+    },
+    {
+      "id": "sh_004",
+      "type": "Stakeholder",
+      "label": "Director",
+      "attributes": {
+        "definition": "An individual elected by shareholders to oversee the management of a corporation and make major policy decisions",
+        "rights": ["board_participation", "information_access", "indemnification_if_granted", "compensation"],
+        "obligations": ["duty_of_care", "duty_of_loyalty", "duty_of_good_faith", "oversight_duty", "disclosure_duties"],
+        "classifications": ["inside_director", "outside_director", "independent_director", "lead_director", "chairman"],
+        "liability": "personal_liability_for_breach_of_duty",
+        "governance_role": "policy_oversight_officer_selection_major_decisions",
+        "documentation": ["board_resolutions", "meeting_minutes", "d_and_o_insurance"]
+      }
+    },
+    {
+      "id": "sh_005",
+      "type": "Stakeholder",
+      "label": "Officer",
+      "attributes": {
+        "definition": "An individual appointed by the board of directors to manage the day-to-day operations of a corporation",
+        "rights": ["authority_per_bylaws", "compensation", "indemnification_if_granted"],
+        "obligations": ["duty_of_care", "duty_of_loyalty", "duty_of_obedience", "reporting_to_board"],
+        "classifications": ["chief_executive_officer", "chief_financial_officer", "chief_operating_officer", "president", "secretary", "treasurer", "vice_president"],
+        "liability": "personal_liability_for_breach_of_duty_and_ultra_vires_acts",
+        "governance_role": "day_to_day_management_strategy_execution",
+        "documentation": ["officer_appointment_resolution", "employment_agreement"]
+      }
+    },
+    {
+      "id": "sh_006",
+      "type": "Stakeholder",
+      "label": "Creditor",
+      "attributes": {
+        "definition": "A party to whom the business entity owes money or other obligations",
+        "rights": ["payment_rights", "security_interest_enforcement", "bankruptcy_participation", "fraudulent_transfer_challenge"],
+        "obligations": ["debt_instrument_compliance", "good_faith_dealing"],
+        "classifications": ["secured_creditor", "unsecured_creditor", "priority_creditor", "trade_creditor", "bondholder", "lender"],
+        "liability": "none_as_creditor",
+        "governance_role": "covenant_enforcement_insolvency_participation",
+        "documentation": ["loan_agreements", "security_agreements", "ucc_filings"]
+      }
+    },
+    {
+      "id": "sh_007",
+      "type": "Stakeholder",
+      "label": "Registered Agent",
+      "attributes": {
+        "definition": "A person or entity designated to receive legal documents and official correspondence on behalf of a business entity",
+        "rights": ["service_fees", "notice_of_changes"],
+        "obligations": ["maintain_registered_office", "accept_service_of_process", "forward_documents_promptly"],
+        "classifications": ["individual_agent", "professional_registered_agent_service", "officer_or_director_as_agent"],
+        "liability": "liability_for_failure_to_forward",
+        "governance_role": "legal_process_recipient",
+        "documentation": ["registered_agent_designation", "consent_to_serve"]
+      }
+    },
+    {
+      "id": "gb_001",
+      "type": "GovernanceBody",
+      "label": "Board of Directors",
+      "attributes": {
+        "definition": "The governing body of a corporation responsible for major policy decisions, oversight, and selection of officers",
+        "composition": ["elected_by_shareholders", "minimum_number_varies", "term_limits_may_apply"],
+        "powers": ["officer_appointment", "major_transaction_approval", "dividend_declaration", "bylaw_amendment", "strategic_direction"],
+        "meetings": ["annual_meeting_required", "regular_meetings", "special_meetings", "written_consent_actions"],
+        "quorum_requirements": "majority_unless_otherwise_specified",
+        "voting_standards": ["majority_vote", "supermajority_for_specified_actions"],
+        "committees": ["audit_committee", "compensation_committee", "nominating_committee", "executive_committee"]
+      }
+    },
+    {
+      "id": "gb_002",
+      "type": "GovernanceBody",
+      "label": "Shareholders Meeting",
+      "attributes": {
+        "definition": "A formal assembly of shareholders to vote on corporate matters requiring shareholder approval",
+        "composition": ["all_shareholders_entitled_to_vote"],
+        "powers": ["director_election", "major_transaction_approval", "charter_amendments", "auditor_ratification"],
+        "meetings": ["annual_meeting_required", "special_meetings_as_needed"],
+        "quorum_requirements": "majority_of_shares_unless_otherwise_specified",
+        "voting_standards": ["plurality_for_directors", "majority_for_other_matters", "supermajority_for_fundamental_changes"],
+        "proxy_voting": "permitted"
+      }
+    },
+    {
+      "id": "gb_003",
+      "type": "GovernanceBody",
+      "label": "Audit Committee",
+      "attributes": {
+        "definition": "A board committee responsible for overseeing financial reporting, internal controls, and the external audit process",
+        "composition": ["independent_directors", "financial_expert_required_for_public_companies"],
+        "powers": ["auditor_selection", "financial_statement_review", "internal_control_oversight", "whistleblower_procedures"],
+        "meetings": ["quarterly_minimum", "private_sessions_with_auditors"],
+        "reporting": "reports_to_full_board",
+        "regulatory_requirements": ["sox_compliance_for_public_companies", "exchange_listing_requirements"]
+      }
+    },
+    {
+      "id": "gb_004",
+      "type": "GovernanceBody",
+      "label": "Compensation Committee",
+      "attributes": {
+        "definition": "A board committee responsible for setting executive compensation and overseeing compensation policies",
+        "composition": ["independent_directors"],
+        "powers": ["executive_compensation_determination", "incentive_plan_design", "compensation_consultant_engagement"],
+        "meetings": ["as_needed_minimum_annually"],
+        "reporting": "reports_to_full_board",
+        "regulatory_requirements": ["say_on_pay_for_public_companies", "disclosure_requirements"]
+      }
+    },
+    {
+      "id": "gb_005",
+      "type": "GovernanceBody",
+      "label": "Executive Committee",
+      "attributes": {
+        "definition": "A board committee with authority to act on behalf of the full board between meetings on routine matters",
+        "composition": ["selected_directors", "often_includes_ceo"],
+        "powers": ["delegated_board_authority", "cannot_act_on_matters_requiring_full_board"],
+        "meetings": ["as_needed"],
+        "reporting": "actions_reported_to_full_board",
+        "limitations": ["cannot_amend_bylaws", "cannot_fill_board_vacancies", "cannot_declare_dividends_in_some_jurisdictions"]
+      }
+    },
+    {
+      "id": "gb_006",
+      "type": "GovernanceBody",
+      "label": "Management Committee (LLC/Partnership)",
+      "attributes": {
+        "definition": "A governing body in an LLC or partnership that manages business operations when members/partners delegate management authority",
+        "composition": ["designated_managers_or_managing_members", "may_include_outside_managers"],
+        "powers": ["day_to_day_operations", "authority_per_operating_agreement"],
+        "meetings": ["as_specified_in_operating_agreement"],
+        "reporting": "reports_to_members",
+        "voting_standards": "per_operating_agreement"
+      }
+    },
+    {
+      "id": "ld_001",
+      "type": "LegalDocument",
+      "label": "Articles of Incorporation",
+      "attributes": {
+        "definition": "The foundational document filed with the state to create a corporation, establishing its basic structure and authority",
+        "also_known_as": ["certificate_of_incorporation", "corporate_charter"],
+        "required_contents": ["corporation_name", "registered_agent", "authorized_shares", "incorporator_information", "purpose_statement"],
+        "optional_contents": ["director_liability_limitation", "indemnification_provisions", "preemptive_rights", "class_voting_requirements"],
+        "filing_authority": "secretary_of_state_or_equivalent",
+        "amendment_process": "board_and_shareholder_approval_plus_state_filing",
+        "legal_effect": "creates_corporate_existence"
+      }
+    },
+    {
+      "id": "ld_002",
+      "type": "LegalDocument",
+      "label": "Bylaws",
+      "attributes": {
+        "definition": "The internal rules governing the operation and management of a corporation",
+        "typical_contents": ["meeting_procedures", "director_and_officer_roles", "committee_structure", "share_transfer_restrictions", "indemnification", "amendment_procedures"],
+        "adoption": "adopted_by_incorporators_or_initial_directors",
+        "amendment_process": "board_or_shareholder_action_per_existing_bylaws",
+        "legal_effect": "binding_internal_governance_rules",
+        "filing_required": false,
+        "confidentiality": "generally_not_public"
+      }
+    },
+    {
+      "id": "ld_003",
+      "type": "LegalDocument",
+      "label": "Operating Agreement",
+      "attributes": {
+        "definition": "The governing document of an LLC that establishes the rights, powers, and obligations of members and managers",
+        "typical_contents": ["member_capital_contributions", "profit_loss_allocation", "distribution_provisions", "management_structure", "voting_rights", "transfer_restrictions", "dissolution_provisions"],
+        "adoption": "executed_by_members",
+        "amendment_process": "per_agreement_terms_typically_member_vote",
+        "legal_effect": "binding_contract_among_members",
+        "filing_required": false,
+        "default_rules": "statutory_defaults_apply_absent_agreement"
+      }
+    },
+    {
+      "id": "ld_004",
+      "type": "LegalDocument",
+      "label": "Partnership Agreement",
+      "attributes": {
+        "definition": "The contract among partners establishing the terms of their business relationship",
+        "typical_contents": ["partner_contributions", "profit_loss_sharing", "management_authority", "partner_duties", "admission_withdrawal_procedures", "dissolution_terms"],
+        "adoption": "executed_by_all_partners",
+        "amendment_process": "typically_unanimous_consent",
+        "legal_effect": "binding_contract_among_partners",
+        "filing_required": false,
+        "oral_agreements": "enforceable_but_not_recommended"
+      }
+    },
+    {
+      "id": "ld_005",
+      "type": "LegalDocument",
+      "label": "Shareholder Agreement",
+      "attributes": {
+        "definition": "A contract among shareholders (and sometimes the corporation) governing their relationship and share ownership",
+        "typical_contents": ["transfer_restrictions", "buy_sell_provisions", "voting_agreements", "drag_along_tag_along_rights", "information_rights", "board_representation"],
+        "adoption": "executed_by_participating_shareholders",
+        "amendment_process": "per_agreement_terms",
+        "legal_effect": "binding_contract_among_signatories",
+        "interaction_with_charter": "cannot_contradict_articles_or_bylaws_typically",
+        "common_uses": ["closely_held_corporations", "venture_capital_investments", "joint_ventures"]
+      }
+    },
+    {
+      "id": "ld_006",
+      "type": "LegalDocument",
+      "label": "Stock Certificate",
+      "attributes": {
+        "definition": "A document evidencing ownership of shares in a corporation",
+        "required_contents": ["corporation_name", "shareholder_name", "number_of_shares", "class_and_series", "transfer_restrictions_legend"],
+        "issuance": "by_corporation_upon_share_purchase",
+        "transfer_process": "endorsement_and_delivery",
+        "legal_effect": "evidence_of_ownership",
+        "uncertificated_shares": "increasingly_common_book_entry_only",
+        "lost_certificate_procedures": "affidavit_and_indemnity_bond"
+      }
+    },
+    {
+      "id": "ld_007",
+      "type": "LegalDocument",
+      "label": "Board Resolution",
+      "attributes": {
+        "definition": "A formal written record of a decision made by the board of directors",
+        "typical_contents": ["action_authorized", "effective_date", "officer_authority_granted", "supporting_recitals"],
+        "adoption": "board_vote_at_meeting_or_written_consent",
+        "legal_effect": "authorizes_corporate_action",
+        "documentation": "recorded_in_minutes_or_consent",
+        "third_party_reliance": "secretary_certificate_often_provided"
+      }
+    },
+    {
+      "id": "ld_008",
+      "type": "LegalDocument",
+      "label": "Certificate of Good Standing",
+      "attributes": {
+        "definition": "An official document from the state confirming that an entity is properly registered and in compliance with state requirements",
+        "also_known_as": ["certificate_of_existence", "certificate_of_status"],
+        "contents": ["entity_name", "formation_date", "status_confirmation", "statement_of_good_standing"],
+        "issuing_authority": "secretary_of_state_or_equivalent",
+        "validity_period": "typically_30_to_90_days",
+        "common_uses": ["loan_closings", "acquisition_transactions", "contract_requirements", "foreign_qualification"]
+      }
+    },
+    {
+      "id": "ld_009",
+      "type": "LegalDocument",
+      "label": "Annual Report",
+      "attributes": {
+        "definition": "A periodic filing required by the state containing current information about the business entity",
+        "typical_contents": ["current_registered_agent", "principal_office_address", "director_officer_information", "authorized_shares"],
+        "filing_frequency": "annual_or_biennial",
+        "filing_authority": "secretary_of_state_or_equivalent",
+        "consequences_of_nonfiling": ["late_fees", "administrative_dissolution", "loss_of_good_standing"],
+        "due_date": "varies_by_jurisdiction_often_anniversary_date"
+      }
+    },
+    {
+      "id": "ld_010",
+      "type": "LegalDocument",
+      "label": "Merger Agreement",
+      "attributes": {
+        "definition": "A contract between two or more entities setting forth the terms of a merger transaction",
+        "typical_contents": ["merger_structure", "consideration", "representations_warranties", "covenants", "conditions_to_closing", "termination_rights", "indemnification"],
+        "parties": ["merging_entities", "sometimes_shareholders"],
+        "approval_requirements": ["board_approval", "shareholder_approval", "regulatory_approvals"],
+        "legal_effect": "binding_agreement_to_merge",
+        "ancillary_documents": ["disclosure_schedules", "voting_agreements", "support_agreements"]
+      }
+    },
+    {
+      "id": "ld_011",
+      "type": "LegalDocument",
+      "label": "Stock Purchase Agreement",
+      "attributes": {
+        "definition": "A contract for the purchase and sale of stock in a corporation",
+        "typical_contents": ["shares_being_sold", "purchase_price", "representations_warranties", "covenants", "conditions_to_closing", "indemnification"],
+        "parties": ["seller_shareholders", "buyer"],
+        "approval_requirements": ["may_require_board_approval", "may_trigger_transfer_restrictions"],
+        "legal_effect": "binding_agreement_to_transfer_shares",
+        "vs_asset_purchase": "buyer_acquires_entity_with_all_liabilities"
+      }
+    },
+    {
+      "id": "ld_012",
+      "type": "LegalDocument",
+      "label": "Asset Purchase Agreement",
+      "attributes": {
+        "definition": "A contract for the purchase and sale of specified assets of a business",
+        "typical_contents": ["assets_included", "liabilities_assumed", "purchase_price_allocation", "representations_warranties", "covenants", "conditions", "indemnification"],
+        "parties": ["seller_entity", "buyer"],
+        "approval_requirements": ["board_approval", "shareholder_approval_if_substantially_all_assets"],
+        "legal_effect": "binding_agreement_to_transfer_specified_assets",
+        "vs_stock_purchase": "buyer_selects_assets_and_liabilities"
+      }
+    },
+    {
+      "id": "tr_001",
+      "type": "Transaction",
+      "label": "Merger",
+      "attributes": {
+        "definition": "A combination of two or more entities into a single surviving entity by operation of law",
+        "subtypes": ["forward_merger", "reverse_merger", "triangular_merger", "reverse_triangular_merger", "short_form_merger"],
+        "parties_involved": ["target_company", "acquiring_company", "surviving_entity"],
+        "approval_requirements": ["board_approval_both_entities", "shareholder_approval_typically", "regulatory_if_applicable"],
+        "consideration_types": ["cash", "stock", "combination"],
+        "legal_effect": ["target_ceases_to_exist", "assets_liabilities_transfer_by_law", "contracts_continue"],
+        "documentation": ["merger_agreement", "articles_of_merger", "shareholder_approvals"]
+      }
+    },
+    {
+      "id": "tr_002",
+      "type": "Transaction",
+      "label": "Acquisition",
+      "attributes": {
+        "definition": "The purchase of a controlling interest in a target company through stock purchase or asset purchase",
+        "subtypes": ["stock_acquisition", "asset_acquisition", "tender_offer", "negotiated_acquisition"],
+        "parties_involved": ["acquirer", "target", "target_shareholders"],
+        "approval_requirements": ["board_approval", "shareholder_approval_varies", "regulatory_if_applicable"],
+        "consideration_types": ["cash", "stock", "debt", "combination"],
+        "legal_effect": ["change_of_control", "target_may_continue_as_subsidiary"],
+        "documentation": ["acquisition_agreement", "disclosure_schedules", "ancillary_agreements"]
+      }
+    },
+    {
+      "id": "tr_003",
+      "type": "Transaction",
+      "label": "Initial Public Offering (IPO)",
+      "attributes": {
+        "definition": "The first sale of a company's shares to the public, typically on a stock exchange",
+        "process_steps": ["underwriter_selection", "due_diligence", "registration_statement", "sec_review", "roadshow", "pricing", "trading_commencement"],
+        "parties_involved": ["issuing_company", "underwriters", "legal_counsel", "accountants", "transfer_agent"],
+        "regulatory_requirements": ["securities_registration", "exchange_listing", "ongoing_reporting_obligations"],
+        "documentation": ["registration_statement", "prospectus", "underwriting_agreement", "lock_up_agreements"],
+        "legal_effect": ["public_company_status", "enhanced_disclosure_obligations", "securities_law_compliance"]
+      }
+    },
+    {
+      "id": "tr_004",
+      "type": "Transaction",
+      "label": "Private Placement",
+      "attributes": {
+        "definition": "The sale of securities to a limited number of sophisticated investors without public registration",
+        "subtypes": ["regulation_d_offering", "rule_144a_offering", "regulation_s_offering"],
+        "parties_involved": ["issuing_company", "investors", "placement_agent_optional"],
+        "regulatory_requirements": ["securities_exemption_compliance", "accredited_investor_verification", "filing_requirements"],
+        "investor_types": ["accredited_investors", "qualified_institutional_buyers", "institutional_investors"],
+        "documentation": ["private_placement_memorandum", "subscription_agreement", "investor_questionnaire"],
+        "restrictions": ["resale_restrictions", "holding_period_requirements"]
+      }
+    },
+    {
+      "id": "tr_005",
+      "type": "Transaction",
+      "label": "Venture Capital Financing",
+      "attributes": {
+        "definition": "Investment in early-stage or growth companies by venture capital funds in exchange for equity",
+        "stages": ["seed", "series_a", "series_b", "series_c", "later_stage"],
+        "parties_involved": ["company", "venture_capital_funds", "existing_shareholders"],
+        "typical_terms": ["preferred_stock", "liquidation_preference", "anti_dilution_protection", "board_seats", "protective_provisions"],
+        "documentation": ["term_sheet", "stock_purchase_agreement", "investor_rights_agreement", "voting_agreement", "right_of_first_refusal"],
+        "legal_effect": ["capital_infusion", "investor_governance_rights", "future_financing_framework"]
+      }
+    },
+    {
+      "id": "tr_006",
+      "type": "Transaction",
+      "label": "Spin-Off",
+      "attributes": {
+        "definition": "The creation of an independent company through the distribution of shares of a subsidiary or division to existing shareholders",
+        "subtypes": ["tax_free_spin_off", "taxable_spin_off", "equity_carve_out"],
+        "parties_involved": ["parent_company", "spin_off_entity", "shareholders"],
+        "approval_requirements": ["board_approval", "tax_ruling_if_tax_free", "regulatory_if_applicable"],
+        "documentation": ["separation_agreement", "tax_sharing_agreement", "transition_services_agreement", "employee_matters_agreement"],
+        "legal_effect": ["creation_of_independent_entity", "distribution_to_shareholders", "separation_of_businesses"]
+      }
+    },
+    {
+      "id": "tr_007",
+      "type": "Transaction",
+      "label": "Dissolution",
+      "attributes": {
+        "definition": "The legal termination of a business entity's existence",
+        "subtypes": ["voluntary_dissolution", "administrative_dissolution", "judicial_dissolution"],
+        "process_steps": ["board_shareholder_approval", "wind_up_affairs", "pay_creditors", "distribute_remaining_assets", "file_dissolution_documents"],
+        "approval_requirements": ["board_approval", "shareholder_approval", "creditor_notification"],
+        "documentation": ["plan_of_dissolution", "articles_of_dissolution", "final_tax_returns"],
+        "legal_effect": ["cessation_of_business", "asset_distribution", "entity_termination"]
+      }
+    },
+    {
+      "id": "tr_008",
+      "type": "Transaction",
+      "label": "Recapitalization",
+      "attributes": {
+        "definition": "A restructuring of a company's capital structure by changing the mix of debt and equity",
+        "subtypes": ["leveraged_recapitalization", "equity_recapitalization", "debt_restructuring"],
+        "purposes": ["ownership_transition", "return_capital_to_shareholders", "optimize_capital_structure", "prepare_for_sale"],
+        "parties_involved": ["company", "shareholders", "lenders", "investors"],
+        "documentation": ["recapitalization_agreement", "amended_charter", "new_financing_agreements"],
+        "legal_effect": ["changed_capital_structure", "potential_ownership_changes", "new_financial_obligations"]
+      }
+    },
+    {
+      "id": "lc_001",
+      "type": "LegalConcept",
+      "label": "Fiduciary Duty",
+      "attributes": {
+        "definition": "The highest standard of care and loyalty owed by one party to another, requiring the fiduciary to act in the best interest of the beneficiary",
+        "components": ["duty_of_care", "duty_of_loyalty", "duty_of_good_faith", "duty_of_disclosure"],
+        "applies_to": ["directors", "officers", "general_partners", "managing_members", "trustees"],
+        "breach_consequences": ["personal_liability", "damages", "equitable_remedies", "removal"],
+        "defenses": ["business_judgment_rule", "informed_decision", "good_faith", "exculpation_provisions"],
+        "waiver_limitations": "cannot_waive_duty_of_loyalty_or_bad_faith"
+      }
+    },
+    {
+      "id": "lc_002",
+      "type": "LegalConcept",
+      "label": "Duty of Care",
+      "attributes": {
+        "definition": "The obligation to act with the care that a reasonably prudent person would use in similar circumstances",
+        "standard": "reasonably_prudent_person_in_like_position",
+        "requires": ["informed_decision_making", "reasonable_inquiry", "attention_to_duties", "good_faith_effort"],
+        "breach_examples": ["failure_to_monitor", "uninformed_decisions", "gross_negligence"],
+        "protection_mechanisms": ["business_judgment_rule", "exculpation_clauses", "d_and_o_insurance"],
+        "relationship_to": ["fiduciary_duty", "business_judgment_rule"]
+      }
+    },
+    {
+      "id": "lc_003",
+      "type": "LegalConcept",
+      "label": "Duty of Loyalty",
+      "attributes": {
+        "definition": "The obligation to act in the best interest of the entity and its stakeholders, avoiding conflicts of interest and self-dealing",
+        "requires": ["avoidance_of_conflicts", "disclosure_of_interests", "fair_dealing", "corporate_opportunity_doctrine_compliance"],
+        "prohibited_conduct": ["self_dealing", "usurping_corporate_opportunities", "competing_with_entity", "misappropriation"],
+        "conflict_transaction_rules": ["disclosure_required", "approval_by_disinterested_parties", "entire_fairness_if_challenged"],
+        "relationship_to": ["fiduciary_duty", "conflict_of_interest"]
+      }
+    },
+    {
+      "id": "lc_004",
+      "type": "LegalConcept",
+      "label": "Business Judgment Rule",
+      "attributes": {
+        "definition": "A presumption that directors acted on an informed basis, in good faith, and in the honest belief that the action was in the best interest of the company",
+        "elements": ["informed_decision", "good_faith", "no_conflict_of_interest", "rational_business_purpose"],
+        "effect": "court_deference_to_board_decisions",
+        "rebuttal": ["gross_negligence", "bad_faith", "conflict_of_interest", "waste"],
+        "when_inapplicable": ["demand_futility_cases", "entire_fairness_transactions", "fraud_or_illegality"],
+        "protection_scope": "protects_process_not_outcome"
+      }
+    },
+    {
+      "id": "lc_005",
+      "type": "LegalConcept",
+      "label": "Limited Liability",
+      "attributes": {
+        "definition": "The legal principle that owners of certain business entities are not personally liable for the debts and obligations of the entity",
+        "applies_to": ["corporations", "llcs", "limited_partners", "lllp_partners"],
+        "protection_scope": ["contract_claims", "tort_claims", "entity_debts"],
+        "exceptions": ["piercing_the_corporate_veil", "personal_guarantees", "personal_tortious_conduct", "statutory_liability"],
+        "requirements": ["proper_formation", "maintain_separateness", "adequate_capitalization", "observe_formalities"],
+        "policy_rationale": "encourages_investment_and_entrepreneurship"
+      }
+    },
+    {
+      "id": "lc_006",
+      "type": "LegalConcept",
+      "label": "Piercing the Corporate Veil",
+      "attributes": {
+        "definition": "A judicial remedy that disregards the separate legal existence of an entity to hold owners personally liable for entity obligations",
+        "also_known_as": ["veil_piercing", "disregard_of_entity"],
+        "common_factors": ["undercapitalization", "failure_to_observe_formalities", "commingling_of_assets", "alter_ego_relationship", "fraud_or_injustice"],
+        "standards_vary": "jurisdiction_dependent_analysis",
+        "applies_to": ["corporations", "llcs"],
+        "reverse_piercing": "holding_entity_liable_for_owner_debts"
+      }
+    },
+    {
+      "id": "lc_007",
+      "type": "LegalConcept",
+      "label": "Ultra Vires",
+      "attributes": {
+        "definition": "Acts beyond the scope of authority granted to an entity or its agents by its charter, bylaws, or applicable law",
+        "modern_application": "largely_abolished_for_corporations",
+        "historical_significance": "contracts_outside_purpose_were_void",
+        "current_relevance": ["nonprofit_restrictions", "officer_authority_limits", "partnership_scope"],
+        "remedies": ["injunction", "damages_against_agents", "ratification_possible"],
+        "relationship_to": ["authority", "agency_principles"]
+      }
+    },
+    {
+      "id": "lc_008",
+      "type": "LegalConcept",
+      "label": "Derivative Action",
+      "attributes": {
+        "definition": "A lawsuit brought by a shareholder on behalf of the corporation to enforce a corporate right when the corporation fails to do so",
+        "requirements": ["shareholder_standing", "demand_on_board_or_futility", "fair_representation", "continuous_ownership"],
+        "demand_requirement": "must_demand_board_action_unless_futile",
+        "recovery": "goes_to_corporation_not_plaintiff",
+        "special_litigation_committees": "may_be_appointed_to_evaluate_claims",
+        "relationship_to": ["fiduciary_duty", "shareholder_rights"]
+      }
+    },
+    {
+      "id": "lc_009",
+      "type": "LegalConcept",
+      "label": "Appraisal Rights",
+      "attributes": {
+        "definition": "The statutory right of dissenting shareholders to receive fair value for their shares in certain fundamental transactions",
+        "also_known_as": ["dissenters_rights", "right_of_dissent"],
+        "triggering_events": ["mergers", "share_exchanges", "asset_sales", "charter_amendments_affecting_rights"],
+        "requirements": ["notice_of_intent", "vote_against_or_abstain", "demand_for_payment", "perfection_procedures"],
+        "valuation_standard": "fair_value_excluding_transaction_effects",
+        "market_out_exception": "may_not_apply_to_publicly_traded_shares"
+      }
+    },
+    {
+      "id": "lc_010",
+      "type": "LegalConcept",
+      "label": "Corporate Opportunity Doctrine",
+      "attributes": {
+        "definition": "The principle that fiduciaries cannot take personal advantage of business opportunities that belong to the corporation",
+        "factors_considered": ["line_of_business", "financial_ability", "interest_or_expectancy", "conflict_of_duty"],
+        "safe_harbor": ["disclosure_to_board", "board_rejection", "independent_committee_approval"],
+        "applies_to": ["directors", "officers", "controlling_shareholders"],
+        "consequences_of_breach": ["constructive_trust", "damages", "disgorgement"],
+        "relationship_to": ["duty_of_loyalty", "self_dealing"]
+      }
+    },
+    {
+      "id": "rt_001",
+      "type": "Right",
+      "label": "Voting Rights",
+      "attributes": {
+        "definition": "The right of equity holders to vote on matters submitted for approval, typically one vote per share or unit",
+        "scope": ["director_election", "major_transactions", "charter_amendments", "other_fundamental_matters"],
+        "variations": ["cumulative_voting", "class_voting", "supermajority_requirements"],
+        "limitations": ["non_voting_shares", "voting_agreements", "irrevocable_proxies"],
+        "exercise_methods": ["in_person", "proxy", "written_consent"],
+        "record_date": "determines_who_may_vote"
+      }
+    },
+    {
+      "id": "rt_002",
+      "type": "Right",
+      "label": "Dividend Rights",
+      "attributes": {
+        "definition": "The right to receive distributions of profits declared by the board of directors",
+        "declaration": "board_discretion_subject_to_legal_restrictions",
+        "priority": ["preferred_before_common", "participating_vs_non_participating"],
+        "restrictions": ["legal_capital_rules", "solvency_tests", "contractual_limitations"],
+        "forms": ["cash", "stock", "property"],
+        "record_date": "determines_who_receives_dividend"
+      }
+    },
+    {
+      "id": "rt_003",
+      "type": "Right",
+      "label": "Inspection Rights",
+      "attributes": {
+        "definition": "The statutory and common law right of shareholders to inspect certain corporate books and records",
+        "scope": ["shareholder_list", "minutes", "financial_records", "governing_documents"],
+        "requirements": ["proper_purpose", "written_demand", "ownership_threshold_may_apply"],
+        "proper_purposes": ["valuing_shares", "communicating_with_shareholders", "investigating_mismanagement"],
+        "improper_purposes": ["competitive_harm", "harassment", "speculation"],
+        "remedies": "court_ordered_inspection_if_refused"
+      }
+    },
+    {
+      "id": "rt_004",
+      "type": "Right",
+      "label": "Preemptive Rights",
+      "attributes": {
+        "definition": "The right of existing shareholders to purchase newly issued shares to maintain their proportionate ownership",
+        "default_rule": "varies_by_jurisdiction_often_opt_in",
+        "exercise_procedure": ["notice_of_issuance", "time_period_to_exercise", "pro_rata_allocation"],
+        "exceptions": ["shares_for_compensation", "acquisition_consideration", "conversion_shares"],
+        "waiver": "may_be_waived_in_charter_or_by_shareholders",
+        "purpose": "prevent_dilution"
+      }
+    },
+    {
+      "id": "rt_005",
+      "type": "Right",
+      "label": "Liquidation Rights",
+      "attributes": {
+        "definition": "The right to receive a share of remaining assets upon dissolution after payment of creditors",
+        "priority": ["creditors_first", "preferred_shareholders", "common_shareholders"],
+        "preference": ["preferred_may_have_liquidation_preference", "participating_or_non_participating"],
+        "distribution_basis": "pro_rata_within_class",
+        "documentation": "specified_in_charter_or_preferred_stock_terms",
+        "triggering_events": ["dissolution", "deemed_liquidation_events"]
+      }
+    },
+    {
+      "id": "rt_006",
+      "type": "Right",
+      "label": "Tag-Along Rights",
+      "attributes": {
+        "definition": "The right of minority shareholders to join in a sale when a majority shareholder sells their stake",
+        "also_known_as": ["co_sale_rights", "piggyback_rights"],
+        "purpose": "protect_minority_from_being_stranded",
+        "typical_terms": ["pro_rata_participation", "same_price_and_terms"],
+        "source": "shareholder_agreement",
+        "triggering_sale_threshold": "varies_by_agreement"
+      }
+    },
+    {
+      "id": "rt_007",
+      "type": "Right",
+      "label": "Drag-Along Rights",
+      "attributes": {
+        "definition": "The right of majority shareholders to force minority shareholders to join in a sale of the company",
+        "purpose": "facilitate_clean_exit_transactions",
+        "typical_terms": ["same_price_and_terms", "minimum_sale_threshold", "process_requirements"],
+        "protections_for_minority": ["fair_price_requirements", "process_protections", "release_limitations"],
+        "source": "shareholder_agreement_or_charter",
+        "enforcement": "contractual_specific_performance"
+      }
+    },
+    {
+      "id": "ob_001",
+      "type": "Obligation",
+      "label": "Capital Contribution Obligation",
+      "attributes": {
+        "definition": "The duty of an equity holder to contribute capital to the entity as specified in governing documents",
+        "forms": ["cash", "property", "services", "promissory_note"],
+        "enforcement": ["breach_of_contract", "forfeiture_of_interest", "personal_liability"],
+        "additional_contributions": "typically_requires_consent_unless_specified",
+        "default_consequences": ["dilution", "loss_of_rights", "damages"],
+        "documentation": "specified_in_subscription_agreement_or_operating_agreement"
+      }
+    },
+    {
+      "id": "ob_002",
+      "type": "Obligation",
+      "label": "Non-Competition Obligation",
+      "attributes": {
+        "definition": "A contractual restriction preventing a party from engaging in competitive activities",
+        "common_contexts": ["employment_agreements", "shareholder_agreements", "acquisition_agreements", "partnership_agreements"],
+        "enforceability_factors": ["geographic_scope", "duration", "scope_of_activities", "protectable_interest"],
+        "consideration": "required_for_enforceability",
+        "remedies": ["injunction", "damages", "forfeiture_of_payments"],
+        "blue_penciling": "court_may_modify_overbroad_restrictions"
+      }
+    },
+    {
+      "id": "ob_003",
+      "type": "Obligation",
+      "label": "Confidentiality Obligation",
+      "attributes": {
+        "definition": "The duty to protect confidential information from unauthorized disclosure or use",
+        "scope": ["trade_secrets", "business_information", "customer_data", "financial_information"],
+        "sources": ["fiduciary_duty", "contract", "statute"],
+        "duration": "may_survive_termination_of_relationship",
+        "exceptions": ["required_disclosures", "public_information", "independently_developed"],
+        "remedies": ["injunction", "damages", "termination_of_relationship"]
+      }
+    },
+    {
+      "id": "ob_004",
+      "type": "Obligation",
+      "label": "Disclosure Obligation",
+      "attributes": {
+        "definition": "The duty to provide information to counterparties, regulators, or the public",
+        "contexts": ["securities_offerings", "proxy_statements", "related_party_transactions", "material_events"],
+        "standards": ["materiality", "completeness", "accuracy", "timeliness"],
+        "regulatory_requirements": ["sec_filings", "exchange_requirements", "state_filings"],
+        "liability": ["securities_fraud", "breach_of_fiduciary_duty", "contract_claims"],
+        "relationship_to": ["fiduciary_duty", "securities_law"]
+      }
+    },
+    {
+      "id": "ci_001",
+      "type": "CapitalInstrument",
+      "label": "Common Stock",
+      "attributes": {
+        "definition": "The basic equity security of a corporation representing residual ownership after all other claims",
+        "rights": ["voting", "dividends_if_declared", "liquidation_after_preferred", "preemptive_if_granted"],
+        "characteristics": ["lowest_priority", "unlimited_upside", "no_guaranteed_return"],
+        "documentation": ["charter_authorization", "stock_certificate", "shareholder_records"],
+        "valuation": ["market_price_if_public", "fair_market_value_if_private"],
+        "classes": ["may_have_multiple_classes_with_different_rights"]
+      }
+    },
+    {
+      "id": "ci_002",
+      "type": "CapitalInstrument",
+      "label": "Preferred Stock",
+      "attributes": {
+        "definition": "An equity security with preferential rights over common stock, typically regarding dividends and liquidation",
+        "preferences": ["dividend_preference", "liquidation_preference", "conversion_rights", "redemption_rights"],
+        "characteristics": ["hybrid_debt_equity_features", "may_be_voting_or_non_voting", "cumulative_or_non_cumulative_dividends"],
+        "protective_provisions": ["veto_rights_over_specified_actions"],
+        "anti_dilution": ["weighted_average", "full_ratchet", "broad_based"],
+        "documentation": ["certificate_of_designation", "stock_purchase_agreement"]
+      }
+    },
+    {
+      "id": "ci_003",
+      "type": "CapitalInstrument",
+      "label": "Convertible Note",
+      "attributes": {
+        "definition": "A debt instrument that converts into equity upon specified events, commonly used in early-stage financing",
+        "key_terms": ["principal_amount", "interest_rate", "maturity_date", "conversion_trigger", "conversion_discount", "valuation_cap"],
+        "conversion_events": ["qualified_financing", "maturity", "change_of_control"],
+        "advantages": ["defers_valuation", "simpler_documentation", "faster_closing"],
+        "documentation": ["convertible_note", "note_purchase_agreement"],
+        "relationship_to": ["safe", "equity_financing"]
+      }
+    },
+    {
+      "id": "ci_004",
+      "type": "CapitalInstrument",
+      "label": "SAFE (Simple Agreement for Future Equity)",
+      "attributes": {
+        "definition": "An investment instrument that converts to equity upon a future priced round without accruing interest or having a maturity date",
+        "key_terms": ["purchase_amount", "valuation_cap", "discount_rate", "pro_rata_rights"],
+        "conversion_events": ["equity_financing", "liquidity_event", "dissolution"],
+        "advantages": ["no_interest", "no_maturity", "standardized_terms"],
+        "variants": ["post_money_safe", "pre_money_safe", "mfn_safe"],
+        "documentation": ["safe_agreement"]
+      }
+    },
+    {
+      "id": "ci_005",
+      "type": "CapitalInstrument",
+      "label": "Membership Interest",
+      "attributes": {
+        "definition": "An ownership interest in a limited liability company, encompassing economic and governance rights",
+        "components": ["economic_interest", "governance_rights", "information_rights"],
+        "transferability": ["typically_restricted", "assignee_vs_member_distinction"],
+        "documentation": ["operating_agreement", "membership_certificate_if_issued"],
+        "classes": ["may_have_multiple_classes_with_different_rights"],
+        "valuation": ["fair_market_value", "formula_valuation", "appraisal"]
+      }
+    },
+    {
+      "id": "ci_006",
+      "type": "CapitalInstrument",
+      "label": "Partnership Interest",
+      "attributes": {
+        "definition": "An ownership stake in a partnership, entitling the holder to a share of profits, losses, and distributions",
+        "components": ["capital_account", "profit_loss_share", "distribution_rights", "governance_rights"],
+        "types": ["general_partnership_interest", "limited_partnership_interest"],
+        "transferability": ["typically_restricted", "consent_required"],
+        "documentation": ["partnership_agreement", "capital_account_statement"],
+        "liability": ["unlimited_for_general_partners", "limited_for_limited_partners"]
+      }
+    },
+    {
+      "id": "ci_007",
+      "type": "CapitalInstrument",
+      "label": "Stock Option",
+      "attributes": {
+        "definition": "The right to purchase shares at a predetermined price during a specified period",
+        "key_terms": ["exercise_price", "vesting_schedule", "expiration_date", "shares_subject_to_option"],
+        "types": ["incentive_stock_option", "non_qualified_stock_option"],
+        "vesting": ["time_based", "performance_based", "cliff_vesting", "graded_vesting"],
+        "documentation": ["stock_option_plan", "option_agreement", "notice_of_exercise"],
+        "tax_treatment": ["depends_on_option_type_and_holding_period"]
+      }
+    },
+    {
+      "id": "rr_001",
+      "type": "RegulatoryRequirement",
+      "label": "Entity Formation Filing",
+      "attributes": {
+        "definition": "The required filing with the state to create a business entity and establish its legal existence",
+        "document_filed": ["articles_of_incorporation", "articles_of_organization", "certificate_of_limited_partnership"],
+        "filing_authority": "secretary_of_state_or_equivalent",
+        "required_information": ["entity_name", "registered_agent", "purpose", "authorized_capital"],
+        "effective_date": ["upon_filing", "specified_future_date"],
+        "fees": "varies_by_jurisdiction_and_entity_type"
+      }
+    },
+    {
+      "id": "rr_002",
+      "type": "RegulatoryRequirement",
+      "label": "Annual Report Filing",
+      "attributes": {
+        "definition": "The periodic filing required to maintain good standing and update entity information with the state",
+        "frequency": ["annual", "biennial"],
+        "required_information": ["current_officers_directors", "registered_agent", "principal_office", "authorized_shares"],
+        "due_date": ["anniversary_date", "calendar_year_end", "varies_by_jurisdiction"],
+        "penalties": ["late_fees", "administrative_dissolution"],
+        "good_standing_requirement": true
+      }
+    },
+    {
+      "id": "rr_003",
+      "type": "RegulatoryRequirement",
+      "label": "Foreign Qualification",
+      "attributes": {
+        "definition": "The registration required for an entity to conduct business in a state other than its state of formation",
+        "triggering_activities": "doing_business_in_foreign_state",
+        "safe_harbors": ["holding_meetings", "maintaining_bank_accounts", "isolated_transactions"],
+        "requirements": ["application_for_authority", "certificate_of_good_standing", "registered_agent"],
+        "consequences_of_noncompliance": ["inability_to_sue", "penalties", "back_taxes"],
+        "ongoing_obligations": ["annual_reports", "registered_agent_maintenance"]
+      }
+    },
+    {
+      "id": "rr_004",
+      "type": "RegulatoryRequirement",
+      "label": "Securities Registration/Exemption",
+      "attributes": {
+        "definition": "The requirement to register securities offerings with regulators or qualify for an exemption from registration",
+        "registration_process": ["registration_statement", "prospectus", "sec_review", "state_blue_sky"],
+        "common_exemptions": ["regulation_d", "regulation_a", "regulation_s", "intrastate_offering"],
+        "private_placement_requirements": ["accredited_investors", "information_requirements", "resale_restrictions"],
+        "consequences_of_violation": ["rescission_rights", "civil_liability", "criminal_penalties"],
+        "ongoing_obligations": ["periodic_reporting_if_public", "form_d_filing"]
+      }
+    },
+    {
+      "id": "rr_005",
+      "type": "RegulatoryRequirement",
+      "label": "Antitrust Notification",
+      "attributes": {
+        "definition": "The required pre-merger notification to antitrust authorities for transactions meeting specified thresholds",
+        "also_known_as": ["hart_scott_rodino_filing", "hsr_filing"],
+        "thresholds": ["transaction_size", "party_size"],
+        "waiting_period": ["30_days_standard", "15_days_cash_tender"],
+        "second_request": "additional_information_if_concerns",
+        "penalties": "daily_fines_for_gun_jumping",
+        "exemptions": "certain_transaction_types_exempt"
+      }
+    },
+    {
+      "id": "rr_006",
+      "type": "RegulatoryRequirement",
+      "label": "Beneficial Ownership Reporting",
+      "attributes": {
+        "definition": "The requirement for companies to report information about their beneficial owners to government agencies",
+        "scope": ["corporations", "llcs", "other_entities"],
+        "reporting_thresholds": ["ownership_percentage", "control_criteria"],
+        "required_information": ["owner_name", "address", "identification", "ownership_percentage"],
+        "filing_deadlines": ["initial_filing", "updates_upon_change"],
+        "penalties": "civil_and_criminal_penalties_for_noncompliance"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_001",
+      "type": "structural",
+      "label": "HAS_SUBTYPE",
+      "source": "be_001",
+      "target": "be_009",
+      "attributes": {
+        "description": "Holding Company is a subtype of Corporation"
+      }
+    },
+    {
+      "id": "e_002",
+      "type": "structural",
+      "label": "HAS_SUBTYPE",
+      "source": "be_001",
+      "target": "be_010",
+      "attributes": {
+        "description": "Subsidiary is a subtype of Corporation"
+      }
+    },
+    {
+      "id": "e_003",
+      "type": "ownership",
+      "label": "OWNS",
+      "source": "sh_001",
+      "target": "be_001",
+      "attributes": {
+        "description": "Shareholders own Corporation",
+        "ownership_evidence": "stock_certificates",
+        "rights_conferred": ["voting", "dividends", "liquidation"]
+      }
+    },
+    {
+      "id": "e_004",
+      "type": "ownership",
+      "label": "OWNS",
+      "source": "sh_002",
+      "target": "be_002",
+      "attributes": {
+        "description": "Members own LLC",
+        "ownership_evidence": "membership_interest",
+        "rights_conferred": ["voting", "distributions", "information"]
+      }
+    },
+    {
+      "id": "e_005",
+      "type": "ownership",
+      "label": "OWNS",
+      "source": "sh_003",
+      "target": "be_003",
+      "attributes": {
+        "description": "Partners own General Partnership",
+        "ownership_evidence": "partnership_interest",
+        "rights_conferred": ["profit_share", "management", "information"]
+      }
+    },
+    {
+      "id": "e_006",
+      "type": "ownership",
+      "label": "OWNS",
+      "source": "sh_003",
+      "target": "be_004",
+      "attributes": {
+        "description": "Partners own Limited Partnership",
+        "ownership_evidence": "partnership_interest",
+        "rights_conferred_varies": true
+      }
+    },
+    {
+      "id": "e_007",
+      "type": "ownership",
+      "label": "CONTROLS",
+      "source": "be_009",
+      "target": "be_010",
+      "attributes": {
+        "description": "Holding Company controls Subsidiary",
+        "control_mechanism": "stock_ownership",
+        "control_threshold": "majority_voting_power"
+      }
+    },
+    {
+      "id": "e_008",
+      "type": "governance",
+      "label": "GOVERNED_BY",
+      "source": "be_001",
+      "target": "gb_001",
+      "attributes": {
+        "description": "Corporation governed by Board of Directors",
+        "governance_scope": "major_policy_and_oversight"
+      }
+    },
+    {
+      "id": "e_009",
+      "type": "governance",
+      "label": "GOVERNED_BY",
+      "source": "be_001",
+      "target": "gb_002",
+      "attributes": {
+        "description": "Corporation governed by Shareholders Meeting",
+        "governance_scope": "fundamental_matters"
+      }
+    },
+    {
+      "id": "e_010",
+      "type": "governance",
+      "label": "HAS_COMMITTEE",
+      "source": "gb_001",
+      "target": "gb_003",
+      "attributes": {
+        "description": "Board of Directors has Audit Committee",
+        "delegation_scope": "financial_oversight"
+      }
+    },
+    {
+      "id": "e_011",
+      "type": "governance",
+      "label": "HAS_COMMITTEE",
+      "source": "gb_001",
+      "target": "gb_004",
+      "attributes": {
+        "description": "Board of Directors has Compensation Committee",
+        "delegation_scope": "executive_compensation"
+      }
+    },
+    {
+      "id": "e_012",
+      "type": "governance",
+      "label": "HAS_COMMITTEE",
+      "source": "gb_001",
+      "target": "gb_005",
+      "attributes": {
+        "description": "Board of Directors has Executive Committee",
+        "delegation_scope": "interim_board_authority"
+      }
+    },
+    {
+      "id": "e_013",
+      "type": "governance",
+      "label": "ELECTS",
+      "source": "gb_002",
+      "target": "sh_004",
+      "attributes": {
+        "description": "Shareholders Meeting elects Directors",
+        "voting_standard": "plurality_or_majority"
+      }
+    },
+    {
+      "id": "e_014",
+      "type": "governance",
+      "label": "APPOINTS",
+      "source": "gb_001",
+      "target": "sh_005",
+      "attributes": {
+        "description": "Board of Directors appoints Officers",
+        "removal_authority": true
+      }
+    },
+    {
+      "id": "e_015",
+      "type": "governance",
+      "label": "GOVERNED_BY",
+      "source": "be_002",
+      "target": "gb_006",
+      "attributes": {
+        "description": "LLC may be governed by Management Committee",
+        "applies_when": "manager_managed"
+      }
+    },
+    {
+      "id": "e_016",
+      "type": "documentary",
+      "label": "CREATED_BY",
+      "source": "be_001",
+      "target": "ld_001",
+      "attributes": {
+        "description": "Corporation created by Articles of Incorporation",
+        "requirement": "mandatory"
+      }
+    },
+    {
+      "id": "e_017",
+      "type": "documentary",
+      "label": "GOVERNED_BY",
+      "source": "be_001",
+      "target": "ld_002",
+      "attributes": {
+        "description": "Corporation governed by Bylaws",
+        "requirement": "typically_required"
+      }
+    },
+    {
+      "id": "e_018",
+      "type": "documentary",
+      "label": "GOVERNED_BY",
+      "source": "be_002",
+      "target": "ld_003",
+      "attributes": {
+        "description": "LLC governed by Operating Agreement",
+        "requirement": "strongly_recommended"
+      }
+    },
+    {
+      "id": "e_019",
+      "type": "documentary",
+      "label": "GOVERNED_BY",
+      "source": "be_003",
+      "target": "ld_004",
+      "attributes": {
+        "description": "General Partnership governed by Partnership Agreement",
+        "requirement": "recommended"
+      }
+    },
+    {
+      "id": "e_020",
+      "type": "documentary",
+      "label": "GOVERNED_BY",
+      "source": "be_004",
+      "target": "ld_004",
+      "attributes": {
+        "description": "Limited Partnership governed by Partnership Agreement",
+        "requirement": "required"
+      }
+    },
+    {
+      "id": "e_021",
+      "type": "documentary",
+      "label": "BOUND_BY",
+      "source": "sh_001",
+      "target": "ld_005",
+      "attributes": {
+        "description": "Shareholders may be bound by Shareholder Agreement",
+        "requirement": "optional"
+      }
+    },
+    {
+      "id": "e_022",
+      "type": "documentary",
+      "label": "EVIDENCED_BY",
+      "source": "sh_001",
+      "target": "ld_006",
+      "attributes": {
+        "description": "Shareholder ownership evidenced by Stock Certificate",
+        "alternative": "book_entry"
+      }
+    },
+    {
+      "id": "e_023",
+      "type": "documentary",
+      "label": "AUTHORIZES",
+      "source": "ld_007",
+      "target": "tr_001",
+      "attributes": {
+        "description": "Board Resolution authorizes Merger",
+        "additional_approval_required": "shareholder_approval"
+      }
+    },
+    {
+      "id": "e_024",
+      "type": "documentary",
+      "label": "DOCUMENTS",
+      "source": "ld_010",
+      "target": "tr_001",
+      "attributes": {
+        "description": "Merger Agreement documents Merger transaction"
+      }
+    },
+    {
+      "id": "e_025",
+      "type": "documentary",
+      "label": "DOCUMENTS",
+      "source": "ld_011",
+      "target": "tr_002",
+      "attributes": {
+        "description": "Stock Purchase Agreement documents stock Acquisition"
+      }
+    },
+    {
+      "id": "e_026",
+      "type": "documentary",
+      "label": "DOCUMENTS",
+      "source": "ld_012",
+      "target": "tr_002",
+      "attributes": {
+        "description": "Asset Purchase Agreement documents asset Acquisition"
+      }
+    },
+    {
+      "id": "e_027",
+      "type": "transactional",
+      "label": "RESULTS_IN",
+      "source": "tr_001",
+      "target": "be_010",
+      "attributes": {
+        "description": "Merger may result in Subsidiary",
+        "outcome": "target_becomes_subsidiary_in_triangular_merger"
+      }
+    },
+    {
+      "id": "e_028",
+      "type": "transactional",
+      "label": "CHANGES_CONTROL",
+      "source": "tr_002",
+      "target": "be_001",
+      "attributes": {
+        "description": "Acquisition changes control of Corporation"
+      }
+    },
+    {
+      "id": "e_029",
+      "type": "transactional",
+      "label": "MAKES_PUBLIC",
+      "source": "tr_003",
+      "target": "be_001",
+      "attributes": {
+        "description": "IPO makes Corporation public"
+      }
+    },
+    {
+      "id": "e_030",
+      "type": "transactional",
+      "label": "PROVIDES_CAPITAL",
+      "source": "tr_004",
+      "target": "be_001",
+      "attributes": {
+        "description": "Private Placement provides capital to Corporation"
+      }
+    },
+    {
+      "id": "e_031",
+      "type": "transactional",
+      "label": "PROVIDES_CAPITAL",
+      "source": "tr_005",
+      "target": "be_001",
+      "attributes": {
+        "description": "Venture Capital Financing provides capital to Corporation"
+      }
+    },
+    {
+      "id": "e_032",
+      "type": "transactional",
+      "label": "CREATES",
+      "source": "tr_006",
+      "target": "be_001",
+      "attributes": {
+        "description": "Spin-Off creates new independent Corporation"
+      }
+    },
+    {
+      "id": "e_033",
+      "type": "transactional",
+      "label": "TERMINATES",
+      "source": "tr_007",
+      "target": "be_001",
+      "attributes": {
+        "description": "Dissolution terminates Corporation"
+      }
+    },
+    {
+      "id": "e_034",
+      "type": "transactional",
+      "label": "RESTRUCTURES",
+      "source": "tr_008",
+      "target": "be_001",
+      "attributes": {
+        "description": "Recapitalization restructures Corporation capital"
+      }
+    },
+    {
+      "id": "e_035",
+      "type": "legal_relationship",
+      "label": "OWES_DUTY",
+      "source": "sh_004",
+      "target": "lc_001",
+      "attributes": {
+        "description": "Directors owe Fiduciary Duty",
+        "duty_owed_to": ["corporation", "shareholders"]
+      }
+    },
+    {
+      "id": "e_036",
+      "type": "legal_relationship",
+      "label": "OWES_DUTY",
+      "source": "sh_005",
+      "target": "lc_001",
+      "attributes": {
+        "description": "Officers owe Fiduciary Duty",
+        "duty_owed_to": ["corporation"]
+      }
+    },
+    {
+      "id": "e_037",
+      "type": "legal_relationship",
+      "label": "OWES_DUTY",
+      "source": "sh_003",
+      "target": "lc_001",
+      "attributes": {
+        "description": "Partners owe Fiduciary Duty",
+        "duty_owed_to": ["partnership", "other_partners"]
+      }
+    },
+    {
+      "id": "e_038",
+      "type": "legal_relationship",
+      "label": "COMPONENT_OF",
+      "source": "lc_002",
+      "target": "lc_001",
+      "attributes": {
+        "description": "Duty of Care is component of Fiduciary Duty"
+      }
+    },
+    {
+      "id": "e_039",
+      "type": "legal_relationship",
+      "label": "COMPONENT_OF",
+      "source": "lc_003",
+      "target": "lc_001",
+      "attributes": {
+        "description": "Duty of Loyalty is component of Fiduciary Duty"
+      }
+    },
+    {
+      "id": "e_040",
+      "type": "legal_relationship",
+      "label": "PROTECTS_AGAINST",
+      "source": "lc_004",
+      "target": "lc_002",
+      "attributes": {
+        "description": "Business Judgment Rule protects against Duty of Care claims",
+        "protection_scope": "informed_good_faith_decisions"
+      }
+    },
+    {
+      "id": "e_041",
+      "type": "legal_relationship",
+      "label": "PROVIDED_BY",
+      "source": "lc_005",
+      "target": "be_001",
+      "attributes": {
+        "description": "Limited Liability provided by Corporation"
+      }
+    },
+    {
+      "id": "e_042",
+      "type": "legal_relationship",
+      "label": "PROVIDED_BY",
+      "source": "lc_005",
+      "target": "be_002",
+      "attributes": {
+        "description": "Limited Liability provided by LLC"
+      }
+    },
+    {
+      "id": "e_043",
+      "type": "legal_relationship",
+      "label": "OVERCOMES",
+      "source": "lc_006",
+      "target": "lc_005",
+      "attributes": {
+        "description": "Piercing the Corporate Veil overcomes Limited Liability",
+        "circumstances": "abuse_or_injustice"
+      }
+    },
+    {
+      "id": "e_044",
+      "type": "legal_relationship",
+      "label": "ENFORCES",
+      "source": "lc_008",
+      "target": "lc_001",
+      "attributes": {
+        "description": "Derivative Action enforces Fiduciary Duty",
+        "on_behalf_of": "corporation"
+      }
+    },
+    {
+      "id": "e_045",
+      "type": "legal_relationship",
+      "label": "RELATES_TO",
+      "source": "lc_010",
+      "target": "lc_003",
+      "attributes": {
+        "description": "Corporate Opportunity Doctrine relates to Duty of Loyalty",
+        "relationship": "specific_application"
+      }
+    },
+    {
+      "id": "e_046",
+      "type": "legal_relationship",
+      "label": "TRIGGERED_BY",
+      "source": "lc_009",
+      "target": "tr_001",
+      "attributes": {
+        "description": "Appraisal Rights triggered by Merger"
+      }
+    },
+    {
+      "id": "e_047",
+      "type": "legal_relationship",
+      "label": "GRANTS",
+      "source": "be_001",
+      "target": "rt_001",
+      "attributes": {
+        "description": "Corporation grants Voting Rights to shareholders"
+      }
+    },
+    {
+      "id": "e_048",
+      "type": "legal_relationship",
+      "label": "GRANTS",
+      "source": "be_001",
+      "target": "rt_002",
+      "attributes": {
+        "description": "Corporation grants Dividend Rights to shareholders"
+      }
+    },
+    {
+      "id": "e_049",
+      "type": "legal_relationship",
+      "label": "GRANTS",
+      "source": "be_001",
+      "target": "rt_003",
+      "attributes": {
+        "description": "Corporation grants Inspection Rights to shareholders"
+      }
+    },
+    {
+      "id": "e_050",
+      "type": "legal_relationship",
+      "label": "MAY_GRANT",
+      "source": "be_001",
+      "target": "rt_004",
+      "attributes": {
+        "description": "Corporation may grant Preemptive Rights",
+        "default": "opt_in_most_jurisdictions"
+      }
+    },
+    {
+      "id": "e_051",
+      "type": "legal_relationship",
+      "label": "GRANTS",
+      "source": "be_001",
+      "target": "rt_005",
+      "attributes": {
+        "description": "Corporation grants Liquidation Rights"
+      }
+    },
+    {
+      "id": "e_052",
+      "type": "legal_relationship",
+      "label": "GRANTS",
+      "source": "ld_005",
+      "target": "rt_006",
+      "attributes": {
+        "description": "Shareholder Agreement grants Tag-Along Rights",
+        "source": "contractual"
+      }
+    },
+    {
+      "id": "e_053",
+      "type": "legal_relationship",
+      "label": "GRANTS",
+      "source": "ld_005",
+      "target": "rt_007",
+      "attributes": {
+        "description": "Shareholder Agreement grants Drag-Along Rights",
+        "source": "contractual"
+      }
+    },
+    {
+      "id": "e_054",
+      "type": "legal_relationship",
+      "label": "IMPOSES",
+      "source": "ld_003",
+      "target": "ob_001",
+      "attributes": {
+        "description": "Operating Agreement imposes Capital Contribution Obligation"
+      }
+    },
+    {
+      "id": "e_055",
+      "type": "legal_relationship",
+      "label": "MAY_IMPOSE",
+      "source": "ld_005",
+      "target": "ob_002",
+      "attributes": {
+        "description": "Shareholder Agreement may impose Non-Competition Obligation"
+      }
+    },
+    {
+      "id": "e_056",
+      "type": "legal_relationship",
+      "label": "IMPOSES",
+      "source": "lc_001",
+      "target": "ob_003",
+      "attributes": {
+        "description": "Fiduciary Duty imposes Confidentiality Obligation"
+      }
+    },
+    {
+      "id": "e_057",
+      "type": "legal_relationship",
+      "label": "IMPOSES",
+      "source": "lc_001",
+      "target": "ob_004",
+      "attributes": {
+        "description": "Fiduciary Duty imposes Disclosure Obligation"
+      }
+    },
+    {
+      "id": "e_058",
+      "type": "legal_relationship",
+      "label": "ISSUED_BY",
+      "source": "ci_001",
+      "target": "be_001",
+      "attributes": {
+        "description": "Common Stock issued by Corporation"
+      }
+    },
+    {
+      "id": "e_059",
+      "type": "legal_relationship",
+      "label": "ISSUED_BY",
+      "source": "ci_002",
+      "target": "be_001",
+      "attributes": {
+        "description": "Preferred Stock issued by Corporation"
+      }
+    },
+    {
+      "id": "e_060",
+      "type": "legal_relationship",
+      "label": "ISSUED_BY",
+      "source": "ci_003",
+      "target": "be_001",
+      "attributes": {
+        "description": "Convertible Note issued by Corporation"
+      }
+    },
+    {
+      "id": "e_061",
+      "type": "legal_relationship",
+      "label": "CONVERTS_TO",
+      "source": "ci_003",
+      "target": "ci_002",
+      "attributes": {
+        "description": "Convertible Note converts to Preferred Stock",
+        "trigger": "qualified_financing"
+      }
+    },
+    {
+      "id": "e_062",
+      "type": "legal_relationship",
+      "label": "CONVERTS_TO",
+      "source": "ci_004",
+      "target": "ci_002",
+      "attributes": {
+        "description": "SAFE converts to Preferred Stock",
+        "trigger": "equity_financing"
+      }
+    },
+    {
+      "id": "e_063",
+      "type": "legal_relationship",
+      "label": "CONVERTS_TO",
+      "source": "ci_002",
+      "target": "ci_001",
+      "attributes": {
+        "description": "Preferred Stock may convert to Common Stock",
+        "trigger": "at_holder_option_or_automatic"
+      }
+    },
+    {
+      "id": "e_064",
+      "type": "legal_relationship",
+      "label": "HELD_BY",
+      "source": "ci_005",
+      "target": "sh_002",
+      "attributes": {
+        "description": "Membership Interest held by Members"
+      }
+    },
+    {
+      "id": "e_065",
+      "type": "legal_relationship",
+      "label": "HELD_BY",
+      "source": "ci_006",
+      "target": "sh_003",
+      "attributes": {
+        "description": "Partnership Interest held by Partners"
+      }
+    },
+    {
+      "id": "e_066",
+      "type": "legal_relationship",
+      "label": "GRANTS_RIGHT_TO_ACQUIRE",
+      "source": "ci_007",
+      "target": "ci_001",
+      "attributes": {
+        "description": "Stock Option grants right to acquire Common Stock"
+      }
+    },
+    {
+      "id": "e_067",
+      "type": "legal_relationship",
+      "label": "USED_IN",
+      "source": "ci_002",
+      "target": "tr_005",
+      "attributes": {
+        "description": "Preferred Stock used in Venture Capital Financing"
+      }
+    },
+    {
+      "id": "e_068",
+      "type": "legal_relationship",
+      "label": "USED_IN",
+      "source": "ci_003",
+      "target": "tr_005",
+      "attributes": {
+        "description": "Convertible Note used in early Venture Capital Financing"
+      }
+    },
+    {
+      "id": "e_069",
+      "type": "legal_relationship",
+      "label": "USED_IN",
+      "source": "ci_004",
+      "target": "tr_005",
+      "attributes": {
+        "description": "SAFE used in early Venture Capital Financing"
+      }
+    },
+    {
+      "id": "e_070",
+      "type": "legal_relationship",
+      "label": "REQUIRED_FOR",
+      "source": "rr_001",
+      "target": "be_001",
+      "attributes": {
+        "description": "Entity Formation Filing required for Corporation"
+      }
+    },
+    {
+      "id": "e_071",
+      "type": "legal_relationship",
+      "label": "REQUIRED_FOR",
+      "source": "rr_001",
+      "target": "be_002",
+      "attributes": {
+        "description": "Entity Formation Filing required for LLC"
+      }
+    },
+    {
+      "id": "e_072",
+      "type": "legal_relationship",
+      "label": "REQUIRED_FOR",
+      "source": "rr_001",
+      "target": "be_004",
+      "attributes": {
+        "description": "Entity Formation Filing required for Limited Partnership"
+      }
+    },
+    {
+      "id": "e_073",
+      "type": "legal_relationship",
+      "label": "REQUIRED_FOR_MAINTENANCE",
+      "source": "rr_002",
+      "target": "be_001",
+      "attributes": {
+        "description": "Annual Report Filing required for Corporation maintenance"
+      }
+    },
+    {
+      "id": "e_074",
+      "type": "legal_relationship",
+      "label": "REQUIRED_FOR_MAINTENANCE",
+      "source": "rr_002",
+      "target": "be_002",
+      "attributes": {
+        "description": "Annual Report Filing required for LLC maintenance"
+      }
+    },
+    {
+      "id": "e_075",
+      "type": "legal_relationship",
+      "label": "REQUIRED_FOR",
+      "source": "rr_003",
+      "target": "be_001",
+      "attributes": {
+        "description": "Foreign Qualification required for Corporation doing business in other states"
+      }
+    },
+    {
+      "id": "e_076",
+      "type": "legal_relationship",
+      "label": "REQUIRED_FOR",
+      "source": "rr_004",
+      "target": "tr_003",
+      "attributes": {
+        "description": "Securities Registration required for IPO"
+      }
+    },
+    {
+      "id": "e_077",
+      "type": "legal_relationship",
+      "label": "EXEMPTION_AVAILABLE",
+      "source": "rr_004",
+      "target": "tr_004",
+      "attributes": {
+        "description": "Securities Exemption available for Private Placement"
+      }
+    },
+    {
+      "id": "e_078",
+      "type": "legal_relationship",
+      "label": "REQUIRED_FOR",
+      "source": "rr_005",
+      "target": "tr_001",
+      "attributes": {
+        "description": "Antitrust Notification may be required for Merger",
+        "condition": "exceeds_thresholds"
+      }
+    },
+    {
+      "id": "e_079",
+      "type": "legal_relationship",
+      "label": "REQUIRED_FOR",
+      "source": "rr_005",
+      "target": "tr_002",
+      "attributes": {
+        "description": "Antitrust Notification may be required for Acquisition",
+        "condition": "exceeds_thresholds"
+      }
+    },
+    {
+      "id": "e_080",
+      "type": "legal_relationship",
+      "label": "APPLIES_TO",
+      "source": "rr_006",
+      "target": "be_001",
+      "attributes": {
+        "description": "Beneficial Ownership Reporting applies to Corporation"
+      }
+    },
+    {
+      "id": "e_081",
+      "type": "legal_relationship",
+      "label": "APPLIES_TO",
+      "source": "rr_006",
+      "target": "be_002",
+      "attributes": {
+        "description": "Beneficial Ownership Reporting applies to LLC"
+      }
+    },
+    {
+      "id": "e_082",
+      "type": "governance",
+      "label": "SERVES_AS",
+      "source": "sh_007",
+      "target": "be_001",
+      "attributes": {
+        "description": "Registered Agent serves Corporation"
+      }
+    },
+    {
+      "id": "e_083",
+      "type": "governance",
+      "label": "SERVES_AS",
+      "source": "sh_007",
+      "target": "be_002",
+      "attributes": {
+        "description": "Registered Agent serves LLC"
+      }
+    },
+    {
+      "id": "e_084",
+      "type": "legal_relationship",
+      "label": "HAS_CLAIM_AGAINST",
+      "source": "sh_006",
+      "target": "be_001",
+      "attributes": {
+        "description": "Creditor has claim against Corporation",
+        "priority": "before_equity_holders"
+      }
+    },
+    {
+      "id": "e_085",
+      "type": "structural",
+      "label": "PARTICIPANT_IN",
+      "source": "be_001",
+      "target": "be_007",
+      "attributes": {
+        "description": "Corporation may be participant in Joint Venture"
+      }
+    },
+    {
+      "id": "e_086",
+      "type": "structural",
+      "label": "PARTICIPANT_IN",
+      "source": "be_002",
+      "target": "be_007",
+      "attributes": {
+        "description": "LLC may be participant in Joint Venture"
+      }
+    },
+    {
+      "id": "e_087",
+      "type": "legal_relationship",
+      "label": "CERTIFIED_BY",
+      "source": "be_001",
+      "target": "ld_008",
+      "attributes": {
+        "description": "Corporation status certified by Certificate of Good Standing"
+      }
+    },
+    {
+      "id": "e_088",
+      "type": "legal_relationship",
+      "label": "CERTIFIED_BY",
+      "source": "be_002",
+      "target": "ld_008",
+      "attributes": {
+        "description": "LLC status certified by Certificate of Good Standing"
+      }
+    },
+    {
+      "id": "e_089",
+      "type": "documentary",
+      "label": "REQUIRED_IN",
+      "source": "ld_008",
+      "target": "tr_001",
+      "attributes": {
+        "description": "Certificate of Good Standing required in Merger",
+        "timing": "at_closing"
+      }
+    },
+    {
+      "id": "e_090",
+      "type": "documentary",
+      "label": "REQUIRED_IN",
+      "source": "ld_008",
+      "target": "tr_002",
+      "attributes": {
+        "description": "Certificate of Good Standing required in Acquisition",
+        "timing": "at_closing"
+      }
+    },
+    {
+      "id": "e_091",
+      "type": "legal_relationship",
+      "label": "SATISFIES",
+      "source": "ld_009",
+      "target": "rr_002",
+      "attributes": {
+        "description": "Annual Report Filing satisfies Annual Report requirement"
+      }
+    },
+    {
+      "id": "e_092",
+      "type": "governance",
+      "label": "MEMBER_OF",
+      "source": "sh_004",
+      "target": "gb_001",
+      "attributes": {
+        "description": "Directors are members of Board of Directors"
+      }
+    },
+    {
+      "id": "e_093",
+      "type": "governance",
+      "label": "REPORTS_TO",
+      "source": "sh_005",
+      "target": "gb_001",
+      "attributes": {
+        "description": "Officers report to Board of Directors"
+      }
+    },
+    {
+      "id": "e_094",
+      "type": "ownership",
+      "label": "RECEIVES",
+      "source": "sh_001",
+      "target": "ci_001",
+      "attributes": {
+        "description": "Shareholders receive Common Stock"
+      }
+    },
+    {
+      "id": "e_095",
+      "type": "ownership",
+      "label": "MAY_RECEIVE",
+      "source": "sh_001",
+      "target": "ci_002",
+      "attributes": {
+        "description": "Shareholders may receive Preferred Stock"
+      }
+    },
+    {
+      "id": "e_096",
+      "type": "legal_relationship",
+      "label": "PRIORITY_OVER",
+      "source": "ci_002",
+      "target": "ci_001",
+      "attributes": {
+        "description": "Preferred Stock has priority over Common Stock",
+        "in_respect_of": ["dividends", "liquidation"]
+      }
+    },
+    {
+      "id": "e_097",
+      "type": "legal_relationship",
+      "label": "SUBJECT_TO",
+      "source": "sh_004",
+      "target": "lc_002",
+      "attributes": {
+        "description": "Directors subject to Duty of Care"
+      }
+    },
+    {
+      "id": "e_098",
+      "type": "legal_relationship",
+      "label": "SUBJECT_TO",
+      "source": "sh_004",
+      "target": "lc_003",
+      "attributes": {
+        "description": "Directors subject to Duty of Loyalty"
+      }
+    },
+    {
+      "id": "e_099",
+      "type": "legal_relationship",
+      "label": "PROTECTED_BY",
+      "source": "sh_004",
+      "target": "lc_004",
+      "attributes": {
+        "description": "Directors protected by Business Judgment Rule"
+      }
+    },
+    {
+      "id": "e_100",
+      "type": "legal_relationship",
+      "label": "MAY_BRING",
+      "source": "sh_001",
+      "target": "lc_008",
+      "attributes": {
+        "description": "Shareholders may bring Derivative Action"
+      }
+    },
+    {
+      "id": "e_101",
+      "type": "structural",
+      "label": "VARIANT_OF",
+      "source": "be_005",
+      "target": "be_003",
+      "attributes": {
+        "description": "Limited Liability Partnership is a variant of General Partnership with liability protection"
+      }
+    },
+    {
+      "id": "e_102",
+      "type": "legal_relationship",
+      "label": "PROVIDED_BY",
+      "source": "lc_005",
+      "target": "be_005",
+      "attributes": {
+        "description": "Limited Liability provided by LLP to partners for other partners' misconduct"
+      }
+    },
+    {
+      "id": "e_103",
+      "type": "ownership",
+      "label": "OWNS",
+      "source": "sh_003",
+      "target": "be_005",
+      "attributes": {
+        "description": "Partners own LLP",
+        "ownership_evidence": "partnership_interest"
+      }
+    },
+    {
+      "id": "e_104",
+      "type": "documentary",
+      "label": "GOVERNED_BY",
+      "source": "be_005",
+      "target": "ld_004",
+      "attributes": {
+        "description": "LLP governed by Partnership Agreement"
+      }
+    },
+    {
+      "id": "e_105",
+      "type": "legal_relationship",
+      "label": "REQUIRED_FOR",
+      "source": "rr_001",
+      "target": "be_005",
+      "attributes": {
+        "description": "Entity Formation Filing (LLP registration) required for LLP"
+      }
+    },
+    {
+      "id": "e_106",
+      "type": "structural",
+      "label": "SIMPLEST_FORM_OF",
+      "source": "be_006",
+      "target": "be_001",
+      "attributes": {
+        "description": "Sole Proprietorship is the simplest business form, contrasted with Corporation"
+      }
+    },
+    {
+      "id": "e_107",
+      "type": "legal_relationship",
+      "label": "NO_PROTECTION",
+      "source": "lc_005",
+      "target": "be_006",
+      "attributes": {
+        "description": "Limited Liability NOT provided by Sole Proprietorship - owner has unlimited liability"
+      }
+    },
+    {
+      "id": "e_108",
+      "type": "transactional",
+      "label": "MAY_CONVERT_TO",
+      "source": "be_006",
+      "target": "be_002",
+      "attributes": {
+        "description": "Sole Proprietorship may convert to LLC for liability protection"
+      }
+    },
+    {
+      "id": "e_109",
+      "type": "transactional",
+      "label": "MAY_CONVERT_TO",
+      "source": "be_006",
+      "target": "be_001",
+      "attributes": {
+        "description": "Sole Proprietorship may incorporate as Corporation"
+      }
+    },
+    {
+      "id": "e_110",
+      "type": "structural",
+      "label": "MEMBER_OWNED",
+      "source": "be_008",
+      "target": "be_001",
+      "attributes": {
+        "description": "Cooperative is a member-owned entity, often organized as a Corporation"
+      }
+    },
+    {
+      "id": "e_111",
+      "type": "governance",
+      "label": "DEMOCRATIC_GOVERNANCE",
+      "source": "be_008",
+      "target": "gb_001",
+      "attributes": {
+        "description": "Cooperative uses democratic governance through member-elected Board of Directors"
+      }
+    },
+    {
+      "id": "e_112",
+      "type": "legal_relationship",
+      "label": "PROVIDED_BY",
+      "source": "lc_005",
+      "target": "be_008",
+      "attributes": {
+        "description": "Limited Liability provided by Cooperative to members"
+      }
+    },
+    {
+      "id": "e_113",
+      "type": "legal_relationship",
+      "label": "APPLIES_TO",
+      "source": "lc_007",
+      "target": "be_001",
+      "attributes": {
+        "description": "Ultra Vires doctrine historically applied to Corporation acts beyond charter authority"
+      }
+    },
+    {
+      "id": "e_114",
+      "type": "legal_relationship",
+      "label": "RELATES_TO",
+      "source": "lc_007",
+      "target": "sh_005",
+      "attributes": {
+        "description": "Ultra Vires relates to Officer authority limits",
+        "consequence": "personal_liability_for_unauthorized_acts"
+      }
+    },
+    {
+      "id": "e_115",
+      "type": "legal_relationship",
+      "label": "DEFINED_IN",
+      "source": "lc_007",
+      "target": "ld_001",
+      "attributes": {
+        "description": "Ultra Vires scope defined by Articles of Incorporation purpose clause"
+      }
+    }
+  ],
+  "statistics": {
+    "total_nodes": 66,
+    "total_edges": 115,
+    "nodes_by_type": {
+      "BusinessEntity": 10,
+      "Stakeholder": 7,
+      "GovernanceBody": 6,
+      "LegalDocument": 12,
+      "Transaction": 8,
+      "LegalConcept": 10,
+      "Right": 7,
+      "Obligation": 4,
+      "CapitalInstrument": 7,
+      "RegulatoryRequirement": 6
+    },
+    "edges_by_type": {
+      "structural": 8,
+      "governance": 15,
+      "ownership": 10,
+      "documentary": 15,
+      "transactional": 10,
+      "legal_relationship": 57
+    }
+  }
+}
