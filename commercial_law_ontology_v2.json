@@ -1,0 +1,2040 @@
+{
+  "ontology": {
+    "name": "Commercial Law Ontology - Business Entities",
+    "version": "2.0.0",
+    "description": "A comprehensive property graph ontology for commercial law covering business entities, governance, transactions, and international structures",
+    "purpose": "knowledge_management",
+    "created": "2026-02-01",
+    "updated": "2026-02-01",
+    "schema": {
+      "nodeCategories": [
+        "BusinessEntity",
+        "Stakeholder",
+        "GovernanceBody",
+        "LegalDocument",
+        "Transaction",
+        "LegalConcept",
+        "Right",
+        "Obligation",
+        "CapitalInstrument",
+        "RegulatoryRequirement",
+        "DefensiveMeasure"
+      ],
+      "edgeCategories": [
+        "structural",
+        "governance",
+        "ownership",
+        "documentary",
+        "transactional",
+        "legal_relationship",
+        "jurisdictional"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "be_001",
+      "type": "BusinessEntity",
+      "label": "Corporation",
+      "attributes": {
+        "definition": "A legal entity separate from its owners, created under state or national law, with perpetual existence and limited liability for shareholders",
+        "characteristics": ["separate_legal_personality", "limited_liability", "perpetual_existence", "transferable_ownership", "centralized_management"],
+        "jurisdiction": "general",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_002",
+      "type": "BusinessEntity",
+      "label": "Limited Liability Company (LLC)",
+      "attributes": {
+        "definition": "A hybrid business entity combining limited liability with tax flexibility and operational simplicity",
+        "characteristics": ["limited_liability", "flexible_management", "pass_through_taxation"],
+        "jurisdiction": "US",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_003",
+      "type": "BusinessEntity",
+      "label": "General Partnership",
+      "attributes": {
+        "definition": "An association of two or more persons carrying on a business as co-owners for profit",
+        "characteristics": ["joint_management", "joint_liability", "pass_through_taxation"],
+        "jurisdiction": "general",
+        "liability_shield": "none"
+      }
+    },
+    {
+      "id": "be_004",
+      "type": "BusinessEntity",
+      "label": "Limited Partnership (LP)",
+      "attributes": {
+        "definition": "A partnership with at least one general partner with unlimited liability and limited partners with liability limited to investment",
+        "characteristics": ["dual_partner_classes", "limited_partner_protection"],
+        "jurisdiction": "general",
+        "liability_shield": "partial"
+      }
+    },
+    {
+      "id": "be_005",
+      "type": "BusinessEntity",
+      "label": "Limited Liability Partnership (LLP)",
+      "attributes": {
+        "definition": "A partnership where partners have limited liability for other partners' misconduct",
+        "characteristics": ["partner_liability_shield", "professional_services_common"],
+        "jurisdiction": "general",
+        "liability_shield": "moderate"
+      }
+    },
+    {
+      "id": "be_006",
+      "type": "BusinessEntity",
+      "label": "Sole Proprietorship",
+      "attributes": {
+        "definition": "An unincorporated business owned by a single individual with no legal separation",
+        "characteristics": ["simplest_form", "complete_control", "unlimited_liability"],
+        "jurisdiction": "general",
+        "liability_shield": "none"
+      }
+    },
+    {
+      "id": "be_007",
+      "type": "BusinessEntity",
+      "label": "Joint Venture",
+      "attributes": {
+        "definition": "A business arrangement for a specific project while maintaining separate identities",
+        "characteristics": ["limited_purpose", "shared_control", "temporary_duration"],
+        "jurisdiction": "general"
+      }
+    },
+    {
+      "id": "be_008",
+      "type": "BusinessEntity",
+      "label": "Cooperative",
+      "attributes": {
+        "definition": "A business owned and democratically controlled by its members",
+        "characteristics": ["member_ownership", "democratic_control", "patronage_dividends"],
+        "jurisdiction": "general",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_009",
+      "type": "BusinessEntity",
+      "label": "Holding Company",
+      "attributes": {
+        "definition": "A company that owns controlling interests in other companies (subsidiaries)",
+        "characteristics": ["asset_protection", "centralized_control", "tax_efficiency"],
+        "jurisdiction": "general"
+      }
+    },
+    {
+      "id": "be_010",
+      "type": "BusinessEntity",
+      "label": "Subsidiary",
+      "attributes": {
+        "definition": "A company controlled by another company through majority ownership",
+        "characteristics": ["controlled_by_parent", "separate_legal_entity"],
+        "jurisdiction": "general"
+      }
+    },
+    {
+      "id": "be_011",
+      "type": "BusinessEntity",
+      "label": "S Corporation",
+      "attributes": {
+        "definition": "A corporation that elects pass-through taxation under Subchapter S of the Internal Revenue Code",
+        "characteristics": ["pass_through_taxation", "shareholder_limitations", "single_class_stock"],
+        "jurisdiction": "US",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_012",
+      "type": "BusinessEntity",
+      "label": "C Corporation",
+      "attributes": {
+        "definition": "A standard corporation subject to corporate income tax with no pass-through election",
+        "characteristics": ["double_taxation", "unlimited_shareholders", "multiple_stock_classes"],
+        "jurisdiction": "US",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_013",
+      "type": "BusinessEntity",
+      "label": "Benefit Corporation (B-Corp)",
+      "attributes": {
+        "definition": "A for-profit corporation that includes positive impact on society and environment in its legally defined goals",
+        "characteristics": ["public_benefit_purpose", "expanded_fiduciary_duties", "transparency_requirements"],
+        "jurisdiction": "US",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_014",
+      "type": "BusinessEntity",
+      "label": "Professional Corporation (PC)",
+      "attributes": {
+        "definition": "A corporation formed by licensed professionals such as doctors, lawyers, or accountants",
+        "characteristics": ["professional_licensing_required", "limited_liability_for_corporate_debts"],
+        "jurisdiction": "US",
+        "liability_shield": "moderate"
+      }
+    },
+    {
+      "id": "be_015",
+      "type": "BusinessEntity",
+      "label": "Nonprofit Corporation",
+      "attributes": {
+        "definition": "A corporation organized for purposes other than generating profit for owners",
+        "characteristics": ["tax_exempt_potential", "no_shareholder_dividends", "public_benefit_mission"],
+        "jurisdiction": "general",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_016",
+      "type": "BusinessEntity",
+      "label": "GmbH",
+      "attributes": {
+        "definition": "Gesellschaft mit beschränkter Haftung - German private limited liability company",
+        "characteristics": ["limited_liability", "minimum_capital_25000_eur", "restricted_share_transfer"],
+        "jurisdiction": "Germany/Austria/Switzerland",
+        "equivalent_to": "LLC",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_017",
+      "type": "BusinessEntity",
+      "label": "AG (Aktiengesellschaft)",
+      "attributes": {
+        "definition": "German public limited company with shares that can be offered to the public",
+        "characteristics": ["minimum_capital_50000_eur", "publicly_tradeable", "supervisory_board_required"],
+        "jurisdiction": "Germany/Austria",
+        "equivalent_to": "PLC",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_018",
+      "type": "BusinessEntity",
+      "label": "SARL",
+      "attributes": {
+        "definition": "Société à responsabilité limitée - French private limited liability company",
+        "characteristics": ["limited_liability", "2_to_100_shareholders", "restricted_share_transfer"],
+        "jurisdiction": "France/Luxembourg",
+        "equivalent_to": "LLC",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_019",
+      "type": "BusinessEntity",
+      "label": "SA (Société Anonyme)",
+      "attributes": {
+        "definition": "French public limited company equivalent to a corporation",
+        "characteristics": ["minimum_capital_37000_eur", "publicly_tradeable", "board_structure_required"],
+        "jurisdiction": "France",
+        "equivalent_to": "PLC",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_020",
+      "type": "BusinessEntity",
+      "label": "SAS",
+      "attributes": {
+        "definition": "Société par actions simplifiée - Simplified French joint-stock company",
+        "characteristics": ["flexible_governance", "no_minimum_capital", "popular_for_startups"],
+        "jurisdiction": "France",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_021",
+      "type": "BusinessEntity",
+      "label": "BV (Besloten Vennootschap)",
+      "attributes": {
+        "definition": "Dutch/Belgian private limited liability company",
+        "characteristics": ["minimum_capital_1_eur", "restricted_share_transfer", "flexible_structure"],
+        "jurisdiction": "Netherlands/Belgium",
+        "equivalent_to": "LLC",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_022",
+      "type": "BusinessEntity",
+      "label": "NV (Naamloze Vennootschap)",
+      "attributes": {
+        "definition": "Dutch public limited company",
+        "characteristics": ["publicly_tradeable", "minimum_capital_45000_eur"],
+        "jurisdiction": "Netherlands",
+        "equivalent_to": "PLC",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_023",
+      "type": "BusinessEntity",
+      "label": "Ltd (Private Limited)",
+      "attributes": {
+        "definition": "UK private company limited by shares",
+        "characteristics": ["limited_liability", "restricted_share_transfer", "no_minimum_capital"],
+        "jurisdiction": "UK/Ireland/Commonwealth",
+        "equivalent_to": "LLC",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_024",
+      "type": "BusinessEntity",
+      "label": "PLC (Public Limited Company)",
+      "attributes": {
+        "definition": "UK public company with shares available to the general public",
+        "characteristics": ["minimum_capital_50000_gbp", "publicly_tradeable", "stricter_regulations"],
+        "jurisdiction": "UK/Ireland",
+        "equivalent_to": "Corporation",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_025",
+      "type": "BusinessEntity",
+      "label": "Societas Europaea (SE)",
+      "attributes": {
+        "definition": "European public limited company operating across EU member states",
+        "characteristics": ["pan_european_structure", "minimum_capital_120000_eur", "cross_border_operations"],
+        "jurisdiction": "EU",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_026",
+      "type": "BusinessEntity",
+      "label": "SRL (Sociedad de Responsabilidad Limitada)",
+      "attributes": {
+        "definition": "Spanish/Latin American private limited liability company",
+        "characteristics": ["limited_liability", "restricted_share_transfer"],
+        "jurisdiction": "Spain/Latin_America",
+        "equivalent_to": "LLC",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_027",
+      "type": "BusinessEntity",
+      "label": "Pty Ltd",
+      "attributes": {
+        "definition": "Australian/South African proprietary limited company",
+        "characteristics": ["limited_liability", "private_ownership", "restricted_share_transfer"],
+        "jurisdiction": "Australia/South_Africa",
+        "equivalent_to": "LLC",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_028",
+      "type": "BusinessEntity",
+      "label": "KK (Kabushiki Kaisha)",
+      "attributes": {
+        "definition": "Japanese joint-stock company equivalent to a corporation",
+        "characteristics": ["limited_liability", "share_capital_structure"],
+        "jurisdiction": "Japan",
+        "equivalent_to": "Corporation",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_029",
+      "type": "BusinessEntity",
+      "label": "SPAC",
+      "attributes": {
+        "definition": "Special Purpose Acquisition Company - shell company formed to raise capital through IPO to acquire a private company",
+        "characteristics": ["blank_check_company", "two_year_acquisition_window", "trust_account_required"],
+        "jurisdiction": "US",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "be_030",
+      "type": "BusinessEntity",
+      "label": "Series LLC",
+      "attributes": {
+        "definition": "LLC structure with separate series that have distinct assets, liabilities, and members",
+        "characteristics": ["liability_segregation", "single_filing", "flexible_structure"],
+        "jurisdiction": "US_select_states",
+        "liability_shield": "strong"
+      }
+    },
+    {
+      "id": "sh_001",
+      "type": "Stakeholder",
+      "label": "Shareholder",
+      "attributes": {
+        "definition": "An owner of shares in a corporation with rights to dividends and voting",
+        "rights": ["voting", "dividends", "inspection", "derivative_action"],
+        "liability": "limited_to_investment"
+      }
+    },
+    {
+      "id": "sh_002",
+      "type": "Stakeholder",
+      "label": "Member (LLC)",
+      "attributes": {
+        "definition": "An owner of membership interest in an LLC",
+        "rights": ["voting", "distributions", "information", "management_participation"],
+        "liability": "limited_to_investment"
+      }
+    },
+    {
+      "id": "sh_003",
+      "type": "Stakeholder",
+      "label": "Partner",
+      "attributes": {
+        "definition": "An owner in a partnership sharing profits, losses, and management",
+        "rights": ["profit_share", "management", "information_access"],
+        "liability": "varies_by_partner_type"
+      }
+    },
+    {
+      "id": "sh_004",
+      "type": "Stakeholder",
+      "label": "Director",
+      "attributes": {
+        "definition": "Individual elected by shareholders to oversee corporation management",
+        "duties": ["duty_of_care", "duty_of_loyalty", "duty_of_good_faith"],
+        "liability": "personal_for_breach"
+      }
+    },
+    {
+      "id": "sh_005",
+      "type": "Stakeholder",
+      "label": "Officer",
+      "attributes": {
+        "definition": "Individual appointed to manage day-to-day corporate operations",
+        "types": ["CEO", "CFO", "COO", "President", "Secretary", "Treasurer"],
+        "liability": "personal_for_breach"
+      }
+    },
+    {
+      "id": "sh_006",
+      "type": "Stakeholder",
+      "label": "Creditor",
+      "attributes": {
+        "definition": "Party to whom the entity owes money or obligations",
+        "types": ["secured", "unsecured", "priority", "trade"],
+        "rights": ["payment", "security_enforcement", "bankruptcy_participation"]
+      }
+    },
+    {
+      "id": "sh_007",
+      "type": "Stakeholder",
+      "label": "Registered Agent",
+      "attributes": {
+        "definition": "Person or entity designated to receive legal documents for the business",
+        "obligations": ["maintain_office", "accept_service", "forward_documents"]
+      }
+    },
+    {
+      "id": "sh_008",
+      "type": "Stakeholder",
+      "label": "Controlling Shareholder",
+      "attributes": {
+        "definition": "Shareholder with sufficient voting power to control corporate decisions",
+        "threshold": "majority_or_effective_control",
+        "duties": ["fiduciary_duties_to_minority", "entire_fairness_standard"],
+        "liability": "heightened_scrutiny"
+      }
+    },
+    {
+      "id": "sh_009",
+      "type": "Stakeholder",
+      "label": "Minority Shareholder",
+      "attributes": {
+        "definition": "Shareholder without control who may be vulnerable to oppression",
+        "protections": ["appraisal_rights", "derivative_suits", "oppression_remedies"],
+        "rights": ["tag_along", "information", "dissenter_rights"]
+      }
+    },
+    {
+      "id": "sh_010",
+      "type": "Stakeholder",
+      "label": "Beneficial Owner",
+      "attributes": {
+        "definition": "Person who enjoys ownership benefits even if title is in another name",
+        "reporting": ["sec_13d", "sec_13g", "beneficial_ownership_reports"],
+        "thresholds": ["5_percent_disclosure", "10_percent_insider"]
+      }
+    },
+    {
+      "id": "sh_011",
+      "type": "Stakeholder",
+      "label": "Incorporator",
+      "attributes": {
+        "definition": "Person who signs articles of incorporation to form a corporation",
+        "duties": ["file_formation_documents", "adopt_initial_bylaws", "appoint_initial_directors"],
+        "liability": "limited_to_formation_period"
+      }
+    },
+    {
+      "id": "sh_012",
+      "type": "Stakeholder",
+      "label": "Promoter",
+      "attributes": {
+        "definition": "Person who organizes a corporation before it is legally formed",
+        "liability": "personal_for_pre_incorporation_contracts",
+        "duties": ["fiduciary_to_future_corporation"]
+      }
+    },
+    {
+      "id": "sh_013",
+      "type": "Stakeholder",
+      "label": "Independent Director",
+      "attributes": {
+        "definition": "Director with no material relationship to the company other than board service",
+        "requirements": ["no_employment", "no_material_business_relationship", "no_family_ties"],
+        "roles": ["audit_committee", "compensation_committee", "special_committees"]
+      }
+    },
+    {
+      "id": "sh_014",
+      "type": "Stakeholder",
+      "label": "Private Equity Sponsor",
+      "attributes": {
+        "definition": "Investment firm that acquires companies using leveraged buyouts",
+        "characteristics": ["active_ownership", "value_creation_focus", "exit_oriented"],
+        "typical_holding": "3_to_7_years"
+      }
+    },
+    {
+      "id": "sh_015",
+      "type": "Stakeholder",
+      "label": "Activist Investor",
+      "attributes": {
+        "definition": "Investor who seeks to influence company management and strategy",
+        "tactics": ["proxy_contests", "public_campaigns", "board_nominations"],
+        "goals": ["unlock_value", "governance_changes", "strategic_shifts"]
+      }
+    },
+    {
+      "id": "gb_001",
+      "type": "GovernanceBody",
+      "label": "Board of Directors",
+      "attributes": {
+        "definition": "Governing body responsible for major policy decisions and oversight",
+        "powers": ["officer_appointment", "major_transactions", "dividend_declaration"],
+        "composition": ["inside_directors", "outside_directors", "independent_directors"]
+      }
+    },
+    {
+      "id": "gb_002",
+      "type": "GovernanceBody",
+      "label": "Shareholders Meeting",
+      "attributes": {
+        "definition": "Formal assembly of shareholders to vote on corporate matters",
+        "types": ["annual_meeting", "special_meeting"],
+        "powers": ["director_election", "charter_amendments", "major_transactions"]
+      }
+    },
+    {
+      "id": "gb_003",
+      "type": "GovernanceBody",
+      "label": "Audit Committee",
+      "attributes": {
+        "definition": "Board committee overseeing financial reporting and audit",
+        "composition": ["independent_directors_only", "financial_expert_required"],
+        "responsibilities": ["auditor_selection", "internal_controls", "whistleblower_oversight"]
+      }
+    },
+    {
+      "id": "gb_004",
+      "type": "GovernanceBody",
+      "label": "Compensation Committee",
+      "attributes": {
+        "definition": "Board committee setting executive compensation",
+        "composition": ["independent_directors"],
+        "responsibilities": ["exec_pay", "incentive_plans", "say_on_pay"]
+      }
+    },
+    {
+      "id": "gb_005",
+      "type": "GovernanceBody",
+      "label": "Executive Committee",
+      "attributes": {
+        "definition": "Board committee with authority to act between full board meetings",
+        "limitations": ["cannot_amend_bylaws", "cannot_fill_vacancies", "cannot_declare_dividends"]
+      }
+    },
+    {
+      "id": "gb_006",
+      "type": "GovernanceBody",
+      "label": "Management Committee",
+      "attributes": {
+        "definition": "Governing body in LLC/Partnership managing business operations",
+        "composition": ["managers_or_managing_members"],
+        "authority": "per_operating_agreement"
+      }
+    },
+    {
+      "id": "gb_007",
+      "type": "GovernanceBody",
+      "label": "Nominating Committee",
+      "attributes": {
+        "definition": "Board committee responsible for identifying and recommending director candidates",
+        "composition": ["independent_directors"],
+        "responsibilities": ["board_composition", "succession_planning", "governance_guidelines"]
+      }
+    },
+    {
+      "id": "gb_008",
+      "type": "GovernanceBody",
+      "label": "Special Litigation Committee",
+      "attributes": {
+        "definition": "Independent committee formed to evaluate derivative litigation demands",
+        "composition": ["disinterested_directors"],
+        "authority": ["investigate_claims", "recommend_dismissal_or_pursuit"]
+      }
+    },
+    {
+      "id": "gb_009",
+      "type": "GovernanceBody",
+      "label": "Special Committee",
+      "attributes": {
+        "definition": "Ad hoc committee of independent directors for conflict transactions",
+        "purpose": ["evaluate_related_party_transactions", "negotiate_with_controlling_shareholders"],
+        "standard": "entire_fairness_safe_harbor"
+      }
+    },
+    {
+      "id": "gb_010",
+      "type": "GovernanceBody",
+      "label": "Supervisory Board",
+      "attributes": {
+        "definition": "Oversight board in two-tier governance systems (German model)",
+        "jurisdiction": "Germany/Netherlands/EU",
+        "composition": ["shareholder_representatives", "employee_representatives"],
+        "powers": ["appoint_management_board", "approve_major_decisions"]
+      }
+    },
+    {
+      "id": "ld_001",
+      "type": "LegalDocument",
+      "label": "Articles of Incorporation",
+      "attributes": {
+        "definition": "Foundational document filed with state to create a corporation",
+        "also_known_as": ["certificate_of_incorporation", "charter"],
+        "contents": ["name", "purpose", "authorized_shares", "registered_agent"]
+      }
+    },
+    {
+      "id": "ld_002",
+      "type": "LegalDocument",
+      "label": "Bylaws",
+      "attributes": {
+        "definition": "Internal rules governing corporation operation and management",
+        "contents": ["meeting_procedures", "officer_roles", "committee_structure"],
+        "filing_required": false
+      }
+    },
+    {
+      "id": "ld_003",
+      "type": "LegalDocument",
+      "label": "Operating Agreement",
+      "attributes": {
+        "definition": "Governing document of an LLC establishing member rights and duties",
+        "contents": ["capital_contributions", "profit_allocation", "management_structure"],
+        "filing_required": false
+      }
+    },
+    {
+      "id": "ld_004",
+      "type": "LegalDocument",
+      "label": "Partnership Agreement",
+      "attributes": {
+        "definition": "Contract among partners establishing their business relationship",
+        "contents": ["contributions", "profit_sharing", "management_authority"]
+      }
+    },
+    {
+      "id": "ld_005",
+      "type": "LegalDocument",
+      "label": "Shareholder Agreement",
+      "attributes": {
+        "definition": "Contract among shareholders governing their relationship",
+        "contents": ["transfer_restrictions", "voting_agreements", "buy_sell_provisions"]
+      }
+    },
+    {
+      "id": "ld_006",
+      "type": "LegalDocument",
+      "label": "Stock Certificate",
+      "attributes": {
+        "definition": "Document evidencing ownership of shares",
+        "contents": ["shareholder_name", "number_of_shares", "restrictions_legend"]
+      }
+    },
+    {
+      "id": "ld_007",
+      "type": "LegalDocument",
+      "label": "Board Resolution",
+      "attributes": {
+        "definition": "Formal written record of a board decision",
+        "effect": "authorizes_corporate_action"
+      }
+    },
+    {
+      "id": "ld_008",
+      "type": "LegalDocument",
+      "label": "Certificate of Good Standing",
+      "attributes": {
+        "definition": "Official document confirming entity compliance with state requirements",
+        "also_known_as": ["certificate_of_existence"],
+        "validity": "30_to_90_days"
+      }
+    },
+    {
+      "id": "ld_009",
+      "type": "LegalDocument",
+      "label": "Annual Report",
+      "attributes": {
+        "definition": "Periodic filing required to maintain good standing",
+        "contents": ["officers", "registered_agent", "principal_office"]
+      }
+    },
+    {
+      "id": "ld_010",
+      "type": "LegalDocument",
+      "label": "Merger Agreement",
+      "attributes": {
+        "definition": "Contract setting forth terms of a merger transaction",
+        "contents": ["consideration", "reps_warranties", "covenants", "conditions", "termination"]
+      }
+    },
+    {
+      "id": "ld_011",
+      "type": "LegalDocument",
+      "label": "Stock Purchase Agreement",
+      "attributes": {
+        "definition": "Contract for purchase and sale of stock",
+        "contents": ["shares_sold", "price", "reps_warranties", "indemnification"]
+      }
+    },
+    {
+      "id": "ld_012",
+      "type": "LegalDocument",
+      "label": "Asset Purchase Agreement",
+      "attributes": {
+        "definition": "Contract for purchase and sale of business assets",
+        "contents": ["assets_included", "liabilities_assumed", "purchase_price_allocation"]
+      }
+    },
+    {
+      "id": "ld_013",
+      "type": "LegalDocument",
+      "label": "Letter of Intent (LOI)",
+      "attributes": {
+        "definition": "Preliminary agreement outlining key terms before definitive agreement",
+        "binding_provisions": ["confidentiality", "exclusivity", "expense_allocation"],
+        "non_binding": ["price", "structure", "conditions"]
+      }
+    },
+    {
+      "id": "ld_014",
+      "type": "LegalDocument",
+      "label": "Term Sheet",
+      "attributes": {
+        "definition": "Summary of key terms for an investment or transaction",
+        "common_in": ["venture_capital", "private_equity", "loan_transactions"],
+        "binding_provisions": ["confidentiality", "no_shop"]
+      }
+    },
+    {
+      "id": "ld_015",
+      "type": "LegalDocument",
+      "label": "Disclosure Schedules",
+      "attributes": {
+        "definition": "Schedules qualifying representations and warranties in acquisition agreements",
+        "purpose": "allocate_risk_and_disclose_exceptions"
+      }
+    },
+    {
+      "id": "ld_016",
+      "type": "LegalDocument",
+      "label": "Schedule TO",
+      "attributes": {
+        "definition": "SEC filing required by acquirer in tender offer",
+        "contents": ["offer_terms", "source_of_funds", "purpose_of_transaction"],
+        "jurisdiction": "US_SEC"
+      }
+    },
+    {
+      "id": "ld_017",
+      "type": "LegalDocument",
+      "label": "Schedule 14D-9",
+      "attributes": {
+        "definition": "Target company's recommendation in response to tender offer",
+        "deadline": "10_days_after_tender_offer",
+        "contents": ["board_recommendation", "reasons", "conflicts"]
+      }
+    },
+    {
+      "id": "ld_018",
+      "type": "LegalDocument",
+      "label": "Proxy Statement",
+      "attributes": {
+        "definition": "Document providing information to shareholders before voting",
+        "contents": ["matters_to_vote", "executive_compensation", "related_party_transactions"],
+        "filing": "SEC_Schedule_14A"
+      }
+    },
+    {
+      "id": "ld_019",
+      "type": "LegalDocument",
+      "label": "Prospectus",
+      "attributes": {
+        "definition": "Legal document describing securities offered for sale",
+        "contents": ["business_description", "risk_factors", "financials", "use_of_proceeds"],
+        "required_for": "public_offerings"
+      }
+    },
+    {
+      "id": "ld_020",
+      "type": "LegalDocument",
+      "label": "Registration Statement",
+      "attributes": {
+        "definition": "SEC filing required for public securities offerings",
+        "forms": ["S-1", "S-3", "S-4", "F-1"],
+        "contents": ["prospectus", "exhibits", "undertakings"]
+      }
+    },
+    {
+      "id": "ld_021",
+      "type": "LegalDocument",
+      "label": "Investor Rights Agreement",
+      "attributes": {
+        "definition": "Agreement granting investors rights beyond stock ownership",
+        "contents": ["registration_rights", "information_rights", "pro_rata_rights"],
+        "common_in": "venture_capital"
+      }
+    },
+    {
+      "id": "ld_022",
+      "type": "LegalDocument",
+      "label": "Voting Agreement",
+      "attributes": {
+        "definition": "Agreement among shareholders on how to vote their shares",
+        "contents": ["board_composition", "drag_along", "protective_provisions"]
+      }
+    },
+    {
+      "id": "ld_023",
+      "type": "LegalDocument",
+      "label": "Right of First Refusal Agreement",
+      "attributes": {
+        "definition": "Agreement giving party right to match third-party offers",
+        "common_in": ["shareholder_agreements", "real_estate", "joint_ventures"]
+      }
+    },
+    {
+      "id": "ld_024",
+      "type": "LegalDocument",
+      "label": "Escrow Agreement",
+      "attributes": {
+        "definition": "Agreement placing funds or documents with neutral third party",
+        "uses": ["purchase_price_holdback", "indemnification_security", "earnout_payments"]
+      }
+    },
+    {
+      "id": "ld_025",
+      "type": "LegalDocument",
+      "label": "Indemnification Agreement",
+      "attributes": {
+        "definition": "Agreement to compensate directors/officers for litigation costs",
+        "coverage": ["defense_costs", "settlements", "judgments"],
+        "limitations": ["no_coverage_for_bad_faith", "fraud_exclusion"]
+      }
+    },
+    {
+      "id": "ld_026",
+      "type": "LegalDocument",
+      "label": "Employment Agreement",
+      "attributes": {
+        "definition": "Contract governing executive employment terms",
+        "contents": ["compensation", "duties", "termination", "restrictive_covenants"]
+      }
+    },
+    {
+      "id": "ld_027",
+      "type": "LegalDocument",
+      "label": "Non-Disclosure Agreement (NDA)",
+      "attributes": {
+        "definition": "Contract protecting confidential information shared between parties",
+        "types": ["mutual", "one_way"],
+        "common_in": ["due_diligence", "partnerships", "employment"]
+      }
+    },
+    {
+      "id": "ld_028",
+      "type": "LegalDocument",
+      "label": "D&O Insurance Policy",
+      "attributes": {
+        "definition": "Insurance protecting directors and officers from personal liability",
+        "coverage": ["side_a_direct", "side_b_reimbursement", "side_c_entity"]
+      }
+    },
+    {
+      "id": "ld_029",
+      "type": "LegalDocument",
+      "label": "Certificate of Designation",
+      "attributes": {
+        "definition": "Document establishing rights and preferences of preferred stock series",
+        "contents": ["dividends", "liquidation_preference", "conversion_rights", "voting"]
+      }
+    },
+    {
+      "id": "ld_030",
+      "type": "LegalDocument",
+      "label": "Warrant Agreement",
+      "attributes": {
+        "definition": "Contract governing terms of warrants to purchase stock",
+        "contents": ["exercise_price", "expiration", "anti_dilution", "exercise_procedures"]
+      }
+    },
+    {
+      "id": "tr_001",
+      "type": "Transaction",
+      "label": "Merger",
+      "attributes": {
+        "definition": "Combination of two or more entities into a single surviving entity",
+        "subtypes": ["forward_merger", "reverse_merger", "triangular_merger"],
+        "approvals": ["board", "shareholders", "regulatory"]
+      }
+    },
+    {
+      "id": "tr_002",
+      "type": "Transaction",
+      "label": "Acquisition",
+      "attributes": {
+        "definition": "Purchase of controlling interest in a target company",
+        "structures": ["stock_purchase", "asset_purchase", "merger"],
+        "types": ["friendly", "hostile"]
+      }
+    },
+    {
+      "id": "tr_003",
+      "type": "Transaction",
+      "label": "Initial Public Offering (IPO)",
+      "attributes": {
+        "definition": "First sale of company shares to the public on a stock exchange",
+        "process": ["underwriter_selection", "sec_registration", "roadshow", "pricing"]
+      }
+    },
+    {
+      "id": "tr_004",
+      "type": "Transaction",
+      "label": "Private Placement",
+      "attributes": {
+        "definition": "Sale of securities to limited sophisticated investors without public registration",
+        "exemptions": ["reg_d", "rule_144a", "reg_s"]
+      }
+    },
+    {
+      "id": "tr_005",
+      "type": "Transaction",
+      "label": "Venture Capital Financing",
+      "attributes": {
+        "definition": "Investment in early-stage companies by VC funds for equity",
+        "stages": ["seed", "series_a", "series_b", "series_c", "later_stage"]
+      }
+    },
+    {
+      "id": "tr_006",
+      "type": "Transaction",
+      "label": "Spin-Off",
+      "attributes": {
+        "definition": "Distribution of subsidiary shares to existing shareholders",
+        "types": ["tax_free_spin_off", "equity_carve_out"]
+      }
+    },
+    {
+      "id": "tr_007",
+      "type": "Transaction",
+      "label": "Dissolution",
+      "attributes": {
+        "definition": "Legal termination of a business entity",
+        "types": ["voluntary", "administrative", "judicial"],
+        "process": ["board_approval", "wind_up", "pay_creditors", "distribute_assets"]
+      }
+    },
+    {
+      "id": "tr_008",
+      "type": "Transaction",
+      "label": "Recapitalization",
+      "attributes": {
+        "definition": "Restructuring of company's debt and equity mix",
+        "types": ["leveraged_recap", "equity_recap", "debt_restructuring"]
+      }
+    },
+    {
+      "id": "tr_009",
+      "type": "Transaction",
+      "label": "Leveraged Buyout (LBO)",
+      "attributes": {
+        "definition": "Acquisition using significant debt with target assets as collateral",
+        "characteristics": ["high_leverage", "pe_sponsor", "management_incentives"],
+        "financing": ["senior_debt", "mezzanine", "equity"]
+      }
+    },
+    {
+      "id": "tr_010",
+      "type": "Transaction",
+      "label": "Management Buyout (MBO)",
+      "attributes": {
+        "definition": "Acquisition where existing management acquires controlling stake",
+        "characteristics": ["insider_knowledge", "alignment_of_interests"],
+        "conflicts": ["fiduciary_duties", "information_asymmetry"]
+      }
+    },
+    {
+      "id": "tr_011",
+      "type": "Transaction",
+      "label": "Tender Offer",
+      "attributes": {
+        "definition": "Public offer to purchase shares directly from shareholders",
+        "characteristics": ["bypasses_board", "time_limited", "sec_regulated"],
+        "requirements": ["schedule_to", "minimum_20_business_days", "all_holders_rule"]
+      }
+    },
+    {
+      "id": "tr_012",
+      "type": "Transaction",
+      "label": "Two-Step Merger",
+      "attributes": {
+        "definition": "Tender offer followed by short-form merger to acquire 100%",
+        "threshold": "90_percent_for_short_form",
+        "advantage": "faster_than_one_step"
+      }
+    },
+    {
+      "id": "tr_013",
+      "type": "Transaction",
+      "label": "Hostile Takeover",
+      "attributes": {
+        "definition": "Acquisition attempt opposed by target's board",
+        "tactics": ["tender_offer", "proxy_contest", "bear_hug"],
+        "defenses": ["poison_pill", "staggered_board", "white_knight"]
+      }
+    },
+    {
+      "id": "tr_014",
+      "type": "Transaction",
+      "label": "Going Private Transaction",
+      "attributes": {
+        "definition": "Transaction taking public company private by delisting shares",
+        "methods": ["merger", "tender_offer", "reverse_stock_split"],
+        "regulation": "rule_13e_3"
+      }
+    },
+    {
+      "id": "tr_015",
+      "type": "Transaction",
+      "label": "SPAC Merger",
+      "attributes": {
+        "definition": "Business combination between SPAC and private target company",
+        "also_known_as": ["de_spac", "reverse_merger_ipo"],
+        "characteristics": ["faster_than_traditional_ipo", "price_certainty"]
+      }
+    },
+    {
+      "id": "tr_016",
+      "type": "Transaction",
+      "label": "Acqui-hire",
+      "attributes": {
+        "definition": "Acquisition primarily to obtain target's employees and talent",
+        "characteristics": ["talent_focused", "often_technology_sector"],
+        "consideration": "typically_modest"
+      }
+    },
+    {
+      "id": "tr_017",
+      "type": "Transaction",
+      "label": "Divestiture",
+      "attributes": {
+        "definition": "Sale or disposal of business unit or assets",
+        "methods": ["sale", "spin_off", "carve_out", "liquidation"],
+        "reasons": ["strategic_focus", "regulatory_requirement", "value_unlock"]
+      }
+    },
+    {
+      "id": "tr_018",
+      "type": "Transaction",
+      "label": "Carve-Out",
+      "attributes": {
+        "definition": "IPO of minority stake in subsidiary while parent retains control",
+        "characteristics": ["partial_monetization", "retained_control"],
+        "follows": "often_precedes_spin_off"
+      }
+    },
+    {
+      "id": "tr_019",
+      "type": "Transaction",
+      "label": "Stock-for-Stock Exchange",
+      "attributes": {
+        "definition": "Acquisition where consideration is acquirer's stock",
+        "tax_treatment": "potentially_tax_free_reorganization",
+        "characteristics": ["no_cash_outlay", "dilutive_to_acquirer"]
+      }
+    },
+    {
+      "id": "tr_020",
+      "type": "Transaction",
+      "label": "Forward Triangular Merger",
+      "attributes": {
+        "definition": "Target merges into acquirer's subsidiary",
+        "result": "target_becomes_subsidiary",
+        "advantage": "isolates_target_liabilities"
+      }
+    },
+    {
+      "id": "tr_021",
+      "type": "Transaction",
+      "label": "Reverse Triangular Merger",
+      "attributes": {
+        "definition": "Acquirer's subsidiary merges into target",
+        "result": "target_survives_as_subsidiary",
+        "advantage": "preserves_target_contracts_and_licenses"
+      }
+    },
+    {
+      "id": "tr_022",
+      "type": "Transaction",
+      "label": "Squeeze-Out Merger",
+      "attributes": {
+        "definition": "Merger to eliminate minority shareholders",
+        "threshold": "controlling_shareholder_required",
+        "standard": "entire_fairness_review"
+      }
+    },
+    {
+      "id": "tr_023",
+      "type": "Transaction",
+      "label": "Secondary Offering",
+      "attributes": {
+        "definition": "Sale of existing shares by current shareholders to public",
+        "types": ["follow_on_offering", "block_trade"],
+        "characteristics": ["no_new_capital_to_company"]
+      }
+    },
+    {
+      "id": "lc_001",
+      "type": "LegalConcept",
+      "label": "Fiduciary Duty",
+      "attributes": {
+        "definition": "Highest standard of care requiring acting in beneficiary's best interest",
+        "components": ["duty_of_care", "duty_of_loyalty", "duty_of_good_faith"],
+        "applies_to": ["directors", "officers", "partners", "trustees"]
+      }
+    },
+    {
+      "id": "lc_002",
+      "type": "LegalConcept",
+      "label": "Duty of Care",
+      "attributes": {
+        "definition": "Obligation to act with reasonable prudence in decision-making",
+        "standard": "reasonably_prudent_person",
+        "requires": ["informed_decisions", "reasonable_inquiry", "attention"]
+      }
+    },
+    {
+      "id": "lc_003",
+      "type": "LegalConcept",
+      "label": "Duty of Loyalty",
+      "attributes": {
+        "definition": "Obligation to act in entity's best interest, avoiding conflicts",
+        "prohibits": ["self_dealing", "usurping_opportunities", "competing"],
+        "cannot_waive": true
+      }
+    },
+    {
+      "id": "lc_004",
+      "type": "LegalConcept",
+      "label": "Business Judgment Rule",
+      "attributes": {
+        "definition": "Presumption that directors acted properly on informed basis in good faith",
+        "elements": ["informed", "good_faith", "no_conflict", "rational_purpose"],
+        "effect": "court_deference"
+      }
+    },
+    {
+      "id": "lc_005",
+      "type": "LegalConcept",
+      "label": "Limited Liability",
+      "attributes": {
+        "definition": "Owner protection from personal liability for entity debts",
+        "applies_to": ["corporations", "llcs", "limited_partners"],
+        "exceptions": ["piercing_veil", "personal_guarantees", "personal_torts"]
+      }
+    },
+    {
+      "id": "lc_006",
+      "type": "LegalConcept",
+      "label": "Piercing the Corporate Veil",
+      "attributes": {
+        "definition": "Disregarding entity separation to hold owners personally liable",
+        "factors": ["undercapitalization", "commingling", "alter_ego", "fraud"]
+      }
+    },
+    {
+      "id": "lc_007",
+      "type": "LegalConcept",
+      "label": "Ultra Vires",
+      "attributes": {
+        "definition": "Acts beyond the authority granted by charter or law",
+        "modern_application": "largely_abolished_for_corporations"
+      }
+    },
+    {
+      "id": "lc_008",
+      "type": "LegalConcept",
+      "label": "Derivative Action",
+      "attributes": {
+        "definition": "Lawsuit by shareholder on behalf of corporation",
+        "requirements": ["standing", "demand_or_futility", "continuous_ownership"],
+        "recovery": "goes_to_corporation"
+      }
+    },
+    {
+      "id": "lc_009",
+      "type": "LegalConcept",
+      "label": "Appraisal Rights",
+      "attributes": {
+        "definition": "Right of dissenting shareholders to receive fair value for shares",
+        "triggers": ["mergers", "charter_amendments", "asset_sales"],
+        "also_known_as": "dissenters_rights"
+      }
+    },
+    {
+      "id": "lc_010",
+      "type": "LegalConcept",
+      "label": "Corporate Opportunity Doctrine",
+      "attributes": {
+        "definition": "Fiduciaries cannot take business opportunities belonging to entity",
+        "factors": ["line_of_business", "financial_ability", "interest_expectancy"]
+      }
+    },
+    {
+      "id": "lc_011",
+      "type": "LegalConcept",
+      "label": "Duty of Good Faith",
+      "attributes": {
+        "definition": "Obligation to act honestly with intent to benefit the corporation",
+        "bad_faith_examples": ["intentional_dereliction", "conscious_disregard"],
+        "relationship": "component_of_loyalty"
+      }
+    },
+    {
+      "id": "lc_012",
+      "type": "LegalConcept",
+      "label": "Duty of Obedience",
+      "attributes": {
+        "definition": "Obligation to act within law and governing documents",
+        "requires": ["compliance_with_charter", "compliance_with_bylaws", "legal_compliance"]
+      }
+    },
+    {
+      "id": "lc_013",
+      "type": "LegalConcept",
+      "label": "Entire Fairness Standard",
+      "attributes": {
+        "definition": "Heightened review for self-dealing and controlling shareholder transactions",
+        "components": ["fair_dealing", "fair_price"],
+        "burden": "on_defendant_unless_safe_harbor"
+      }
+    },
+    {
+      "id": "lc_014",
+      "type": "LegalConcept",
+      "label": "Revlon Duties",
+      "attributes": {
+        "definition": "Board duty to maximize shareholder value when sale is inevitable",
+        "trigger": ["active_bidding", "break_up", "change_of_control"],
+        "standard": "enhanced_scrutiny"
+      }
+    },
+    {
+      "id": "lc_015",
+      "type": "LegalConcept",
+      "label": "Caremark Duties",
+      "attributes": {
+        "definition": "Board duty to implement and monitor compliance systems",
+        "source": "in_re_caremark",
+        "standard": "sustained_failure_to_exercise_oversight"
+      }
+    },
+    {
+      "id": "lc_016",
+      "type": "LegalConcept",
+      "label": "Material Adverse Change (MAC)",
+      "attributes": {
+        "definition": "Significant negative change allowing party to terminate transaction",
+        "also_known_as": "material_adverse_effect",
+        "interpretation": "heavily_negotiated"
+      }
+    },
+    {
+      "id": "lc_017",
+      "type": "LegalConcept",
+      "label": "Corporate Waste",
+      "attributes": {
+        "definition": "Transaction so one-sided that no reasonable person would approve",
+        "standard": "exchange_so_unequal_as_to_constitute_gift",
+        "rare": "seldom_found"
+      }
+    },
+    {
+      "id": "lc_018",
+      "type": "LegalConcept",
+      "label": "Self-Dealing",
+      "attributes": {
+        "definition": "Transaction where fiduciary has personal interest adverse to entity",
+        "review_standard": "entire_fairness",
+        "safe_harbors": ["disinterested_approval", "shareholder_ratification"]
+      }
+    },
+    {
+      "id": "lc_019",
+      "type": "LegalConcept",
+      "label": "Unocal Standard",
+      "attributes": {
+        "definition": "Enhanced scrutiny for defensive measures against takeovers",
+        "test": ["reasonable_threat", "proportionate_response"],
+        "source": "unocal_v_mesa"
+      }
+    },
+    {
+      "id": "lc_020",
+      "type": "LegalConcept",
+      "label": "Blasius Standard",
+      "attributes": {
+        "definition": "Compelling justification required for actions impeding shareholder vote",
+        "applies_to": "board_actions_affecting_shareholder_franchise",
+        "source": "blasius_industries"
+      }
+    },
+    {
+      "id": "rt_001",
+      "type": "Right",
+      "label": "Voting Rights",
+      "attributes": {
+        "definition": "Right to vote on corporate matters",
+        "scope": ["director_election", "major_transactions", "charter_amendments"]
+      }
+    },
+    {
+      "id": "rt_002",
+      "type": "Right",
+      "label": "Dividend Rights",
+      "attributes": {
+        "definition": "Right to receive declared dividends",
+        "declaration": "board_discretion"
+      }
+    },
+    {
+      "id": "rt_003",
+      "type": "Right",
+      "label": "Inspection Rights",
+      "attributes": {
+        "definition": "Right to examine corporate books and records",
+        "requirement": "proper_purpose"
+      }
+    },
+    {
+      "id": "rt_004",
+      "type": "Right",
+      "label": "Preemptive Rights",
+      "attributes": {
+        "definition": "Right to purchase new shares to maintain ownership percentage",
+        "default": "opt_in_most_jurisdictions"
+      }
+    },
+    {
+      "id": "rt_005",
+      "type": "Right",
+      "label": "Liquidation Rights",
+      "attributes": {
+        "definition": "Right to share in assets upon dissolution",
+        "priority": "after_creditors"
+      }
+    },
+    {
+      "id": "rt_006",
+      "type": "Right",
+      "label": "Tag-Along Rights",
+      "attributes": {
+        "definition": "Right to participate pro rata in sale by majority shareholder",
+        "also_known_as": "co_sale_rights",
+        "purpose": "minority_protection"
+      }
+    },
+    {
+      "id": "rt_007",
+      "type": "Right",
+      "label": "Drag-Along Rights",
+      "attributes": {
+        "definition": "Right of majority to force minority to sell in company sale",
+        "purpose": "facilitate_clean_exits"
+      }
+    },
+    {
+      "id": "rt_008",
+      "type": "Right",
+      "label": "Anti-Dilution Rights",
+      "attributes": {
+        "definition": "Protection against ownership dilution from down-round financing",
+        "types": ["full_ratchet", "weighted_average", "broad_based"]
+      }
+    },
+    {
+      "id": "rt_009",
+      "type": "Right",
+      "label": "Registration Rights",
+      "attributes": {
+        "definition": "Right to have shares registered for public sale",
+        "types": ["demand_registration", "piggyback_registration", "s_3_registration"]
+      }
+    },
+    {
+      "id": "rt_010",
+      "type": "Right",
+      "label": "Information Rights",
+      "attributes": {
+        "definition": "Right to receive financial and business information",
+        "typical": ["annual_financials", "quarterly_financials", "budget"]
+      }
+    },
+    {
+      "id": "rt_011",
+      "type": "Right",
+      "label": "Board Observer Rights",
+      "attributes": {
+        "definition": "Right to attend board meetings without voting",
+        "common_in": "venture_capital"
+      }
+    },
+    {
+      "id": "rt_012",
+      "type": "Right",
+      "label": "Pro Rata Rights",
+      "attributes": {
+        "definition": "Right to participate in future financings proportionally",
+        "also_known_as": "participation_rights"
+      }
+    },
+    {
+      "id": "rt_013",
+      "type": "Right",
+      "label": "Redemption Rights",
+      "attributes": {
+        "definition": "Right to require company to repurchase shares",
+        "types": ["mandatory", "optional"],
+        "common_in": "preferred_stock"
+      }
+    },
+    {
+      "id": "rt_014",
+      "type": "Right",
+      "label": "Conversion Rights",
+      "attributes": {
+        "definition": "Right to convert one class of securities to another",
+        "types": ["optional", "automatic", "forced"],
+        "common": "preferred_to_common"
+      }
+    },
+    {
+      "id": "rt_015",
+      "type": "Right",
+      "label": "Put Rights",
+      "attributes": {
+        "definition": "Right to sell shares back to company or other shareholders",
+        "triggers": ["time_based", "event_based"]
+      }
+    },
+    {
+      "id": "rt_016",
+      "type": "Right",
+      "label": "Call Rights",
+      "attributes": {
+        "definition": "Right to purchase shares from other shareholders",
+        "common_in": ["buy_sell_agreements", "preferred_stock"]
+      }
+    },
+    {
+      "id": "ob_001",
+      "type": "Obligation",
+      "label": "Capital Contribution",
+      "attributes": {
+        "definition": "Duty to contribute capital as specified in governing documents",
+        "forms": ["cash", "property", "services"]
+      }
+    },
+    {
+      "id": "ob_002",
+      "type": "Obligation",
+      "label": "Non-Competition",
+      "attributes": {
+        "definition": "Restriction on engaging in competitive activities",
+        "enforceability": ["geographic_scope", "duration", "scope_of_activities"]
+      }
+    },
+    {
+      "id": "ob_003",
+      "type": "Obligation",
+      "label": "Confidentiality",
+      "attributes": {
+        "definition": "Duty to protect confidential information",
+        "duration": "may_survive_termination"
+      }
+    },
+    {
+      "id": "ob_004",
+      "type": "Obligation",
+      "label": "Disclosure",
+      "attributes": {
+        "definition": "Duty to provide required information",
+        "contexts": ["securities", "related_party", "material_events"]
+      }
+    },
+    {
+      "id": "ob_005",
+      "type": "Obligation",
+      "label": "Non-Solicitation",
+      "attributes": {
+        "definition": "Restriction on soliciting employees or customers",
+        "types": ["employee_non_solicit", "customer_non_solicit"]
+      }
+    },
+    {
+      "id": "ob_006",
+      "type": "Obligation",
+      "label": "Indemnification Obligation",
+      "attributes": {
+        "definition": "Duty to compensate for losses arising from specified events",
+        "common_in": ["acquisition_agreements", "director_agreements"]
+      }
+    },
+    {
+      "id": "ob_007",
+      "type": "Obligation",
+      "label": "Standstill Obligation",
+      "attributes": {
+        "definition": "Agreement not to acquire additional shares or take hostile actions",
+        "duration": "typically_1_to_2_years",
+        "common_in": ["settlement_agreements", "investment_agreements"]
+      }
+    },
+    {
+      "id": "ci_001",
+      "type": "CapitalInstrument",
+      "label": "Common Stock",
+      "attributes": {
+        "definition": "Basic equity security representing residual ownership",
+        "rights": ["voting", "dividends", "liquidation_last"],
+        "characteristics": ["unlimited_upside", "no_guaranteed_return"]
+      }
+    },
+    {
+      "id": "ci_002",
+      "type": "CapitalInstrument",
+      "label": "Preferred Stock",
+      "attributes": {
+        "definition": "Equity with preferential rights over common stock",
+        "preferences": ["dividend", "liquidation", "conversion"],
+        "types": ["participating", "non_participating", "cumulative"]
+      }
+    },
+    {
+      "id": "ci_003",
+      "type": "CapitalInstrument",
+      "label": "Convertible Note",
+      "attributes": {
+        "definition": "Debt that converts to equity upon specified events",
+        "terms": ["principal", "interest", "discount", "valuation_cap"],
+        "common_in": "seed_financing"
+      }
+    },
+    {
+      "id": "ci_004",
+      "type": "CapitalInstrument",
+      "label": "SAFE",
+      "attributes": {
+        "definition": "Simple Agreement for Future Equity - converts without interest or maturity",
+        "terms": ["valuation_cap", "discount", "mfn"],
+        "variants": ["pre_money", "post_money"]
+      }
+    },
+    {
+      "id": "ci_005",
+      "type": "CapitalInstrument",
+      "label": "Membership Interest",
+      "attributes": {
+        "definition": "Ownership stake in LLC",
+        "components": ["economic_rights", "governance_rights"]
+      }
+    },
+    {
+      "id": "ci_006",
+      "type": "CapitalInstrument",
+      "label": "Partnership Interest",
+      "attributes": {
+        "definition": "Ownership stake in partnership",
+        "types": ["general_partner", "limited_partner"]
+      }
+    },
+    {
+      "id": "ci_007",
+      "type": "CapitalInstrument",
+      "label": "Stock Option",
+      "attributes": {
+        "definition": "Right to purchase stock at predetermined price",
+        "types": ["ISO", "NSO"],
+        "vesting": ["time_based", "performance_based"]
+      }
+    },
+    {
+      "id": "ci_008",
+      "type": "CapitalInstrument",
+      "label": "Warrant",
+      "attributes": {
+        "definition": "Long-term right to purchase stock at fixed price",
+        "characteristics": ["longer_term_than_options", "often_detachable"],
+        "common_in": ["debt_financing", "spac"]
+      }
+    },
+    {
+      "id": "ci_009",
+      "type": "CapitalInstrument",
+      "label": "Restricted Stock",
+      "attributes": {
+        "definition": "Stock subject to vesting and forfeiture conditions",
+        "characteristics": ["immediate_ownership", "subject_to_repurchase"]
+      }
+    },
+    {
+      "id": "ci_010",
+      "type": "CapitalInstrument",
+      "label": "Restricted Stock Unit (RSU)",
+      "attributes": {
+        "definition": "Promise to deliver stock upon vesting",
+        "characteristics": ["no_ownership_until_vesting", "common_in_public_companies"]
+      }
+    },
+    {
+      "id": "ci_011",
+      "type": "CapitalInstrument",
+      "label": "Stock Appreciation Right (SAR)",
+      "attributes": {
+        "definition": "Right to receive value of stock price increase",
+        "settlement": ["cash", "stock"],
+        "characteristics": "no_purchase_required"
+      }
+    },
+    {
+      "id": "ci_012",
+      "type": "CapitalInstrument",
+      "label": "Phantom Stock",
+      "attributes": {
+        "definition": "Contractual right to cash payment tied to stock value",
+        "characteristics": ["no_actual_stock", "deferred_compensation"]
+      }
+    },
+    {
+      "id": "ci_013",
+      "type": "CapitalInstrument",
+      "label": "Convertible Preferred Stock",
+      "attributes": {
+        "definition": "Preferred stock convertible to common stock",
+        "conversion": ["optional", "automatic", "forced"],
+        "common_in": "venture_capital"
+      }
+    },
+    {
+      "id": "ci_014",
+      "type": "CapitalInstrument",
+      "label": "Mezzanine Debt",
+      "attributes": {
+        "definition": "Subordinated debt often with equity features",
+        "characteristics": ["higher_interest", "warrants_or_conversion", "unsecured"],
+        "common_in": "lbo_financing"
+      }
+    },
+    {
+      "id": "ci_015",
+      "type": "CapitalInstrument",
+      "label": "Senior Debt",
+      "attributes": {
+        "definition": "Debt with highest priority in repayment",
+        "characteristics": ["secured", "lower_interest", "covenants"],
+        "types": ["term_loan", "revolver"]
+      }
+    },
+    {
+      "id": "rr_001",
+      "type": "RegulatoryRequirement",
+      "label": "Entity Formation Filing",
+      "attributes": {
+        "definition": "Required filing to create business entity",
+        "authority": "secretary_of_state"
+      }
+    },
+    {
+      "id": "rr_002",
+      "type": "RegulatoryRequirement",
+      "label": "Annual Report Filing",
+      "attributes": {
+        "definition": "Periodic filing to maintain good standing",
+        "frequency": "annual_or_biennial"
+      }
+    },
+    {
+      "id": "rr_003",
+      "type": "RegulatoryRequirement",
+      "label": "Foreign Qualification",
+      "attributes": {
+        "definition": "Registration to do business in states other than formation state",
+        "consequences": "inability_to_sue_if_not_qualified"
+      }
+    },
+    {
+      "id": "rr_004",
+      "type": "RegulatoryRequirement",
+      "label": "Securities Registration",
+      "attributes": {
+        "definition": "SEC registration for public securities offerings",
+        "exemptions": ["reg_d", "reg_a", "reg_s", "rule_144a"]
+      }
+    },
+    {
+      "id": "rr_005",
+      "type": "RegulatoryRequirement",
+      "label": "Hart-Scott-Rodino Filing",
+      "attributes": {
+        "definition": "Pre-merger antitrust notification to FTC/DOJ",
+        "thresholds": ["transaction_size", "party_size"],
+        "waiting_period": "30_days_initial"
+      }
+    },
+    {
+      "id": "rr_006",
+      "type": "RegulatoryRequirement",
+      "label": "Beneficial Ownership Reporting",
+      "attributes": {
+        "definition": "Reporting of beneficial owners to FinCEN",
+        "threshold": "25_percent_ownership_or_control"
+      }
+    },
+    {
+      "id": "rr_007",
+      "type": "RegulatoryRequirement",
+      "label": "SEC Periodic Reporting",
+      "attributes": {
+        "definition": "Ongoing disclosure requirements for public companies",
+        "forms": ["10_K", "10_Q", "8_K"],
+        "jurisdiction": "US_SEC"
+      }
+    },
+    {
+      "id": "rr_008",
+      "type": "RegulatoryRequirement",
+      "label": "Williams Act Compliance",
+      "attributes": {
+        "definition": "Federal regulation of tender offers and beneficial ownership",
+        "requirements": ["schedule_13d", "schedule_to", "minimum_offer_period"]
+      }
+    },
+    {
+      "id": "rr_009",
+      "type": "RegulatoryRequirement",
+      "label": "Blue Sky Laws",
+      "attributes": {
+        "definition": "State securities laws regulating offerings and sales",
+        "preemption": "federal_preemption_for_covered_securities"
+      }
+    },
+    {
+      "id": "rr_010",
+      "type": "RegulatoryRequirement",
+      "label": "CFIUS Review",
+      "attributes": {
+        "definition": "National security review of foreign investments in US businesses",
+        "authority": "committee_on_foreign_investment",
+        "mandatory_for": "critical_technology_and_infrastructure"
+      }
+    },
+    {
+      "id": "rr_011",
+      "type": "RegulatoryRequirement",
+      "label": "Exchange Listing Requirements",
+      "attributes": {
+        "definition": "Standards for listing and maintaining listing on stock exchange",
+        "includes": ["financial_standards", "governance_requirements", "disclosure"]
+      }
+    },
+    {
+      "id": "dm_001",
+      "type": "DefensiveMeasure",
+      "label": "Poison Pill",
+      "attributes": {
+        "definition": "Shareholder rights plan diluting hostile acquirer's stake",
+        "also_known_as": "shareholder_rights_plan",
+        "mechanism": "flip_in_or_flip_over_rights",
+        "trigger": "typically_15_to_20_percent_acquisition"
+      }
+    },
+    {
+      "id": "dm_002",
+      "type": "DefensiveMeasure",
+      "label": "Staggered Board",
+      "attributes": {
+        "definition": "Board divided into classes with multi-year terms",
+        "effect": "prevents_immediate_board_replacement",
+        "typical": "three_classes_three_year_terms"
+      }
+    },
+    {
+      "id": "dm_003",
+      "type": "DefensiveMeasure",
+      "label": "White Knight",
+      "attributes": {
+        "definition": "Friendly acquirer sought to defeat hostile bidder",
+        "advantage": "negotiated_deal_with_board_support"
+      }
+    },
+    {
+      "id": "dm_004",
+      "type": "DefensiveMeasure",
+      "label": "Crown Jewel Defense",
+      "attributes": {
+        "definition": "Sale or option on key assets to deter acquisition",
+        "risk": "revlon_duties_may_apply"
+      }
+    },
+    {
+      "id": "dm_005",
+      "type": "DefensiveMeasure",
+      "label": "Pac-Man Defense",
+      "attributes": {
+        "definition": "Target makes counter-offer to acquire hostile bidder",
+        "rare": "requires_significant_resources"
+      }
+    },
+    {
+      "id": "dm_006",
+      "type": "DefensiveMeasure",
+      "label": "Golden Parachute",
+      "attributes": {
+        "definition": "Lucrative severance for executives upon change of control",
+        "effect": "increases_acquisition_cost"
+      }
+    },
+    {
+      "id": "dm_007",
+      "type": "DefensiveMeasure",
+      "label": "Supermajority Provisions",
+      "attributes": {
+        "definition": "Requirements for more than simple majority approval",
+        "typical": "66_to_80_percent_for_mergers"
+      }
+    },
+    {
+      "id": "dm_008",
+      "type": "DefensiveMeasure",
+      "label": "Fair Price Provision",
+      "attributes": {
+        "definition": "Requirement that acquirer pay same price to all shareholders",
+        "purpose": "prevents_two_tier_tender_offers"
+      }
+    }
+  ],
+  "edges": [
+    {"id": "e_001", "source": "be_001", "target": "be_009", "label": "HAS_SUBTYPE", "type": "structural"},
+    {"id": "e_002", "source": "be_001", "target": "be_010", "label": "HAS_SUBTYPE", "type": "structural"},
+    {"id": "e_003", "source": "be_001", "target": "be_011", "label": "TAX_VARIANT", "type": "structural"},
+    {"id": "e_004", "source": "be_001", "target": "be_012", "label": "TAX_VARIANT", "type": "structural"},
+    {"id": "e_005", "source": "be_001", "target": "be_013", "label": "HAS_SUBTYPE", "type": "structural"},
+    {"id": "e_006", "source": "be_001", "target": "be_014", "label": "HAS_SUBTYPE", "type": "structural"},
+    {"id": "e_007", "source": "be_001", "target": "be_015", "label": "HAS_SUBTYPE", "type": "structural"},
+    {"id": "e_008", "source": "be_002", "target": "be_030", "label": "HAS_SUBTYPE", "type": "structural"},
+    {"id": "e_009", "source": "sh_001", "target": "be_001", "label": "OWNS", "type": "ownership"},
+    {"id": "e_010", "source": "sh_002", "target": "be_002", "label": "OWNS", "type": "ownership"},
+    {"id": "e_011", "source": "sh_003", "target": "be_003", "label": "OWNS", "type": "ownership"},
+    {"id": "e_012", "source": "sh_003", "target": "be_004", "label": "OWNS", "type": "ownership"},
+    {"id": "e_013", "source": "sh_003", "target": "be_005", "label": "OWNS", "type": "ownership"},
+    {"id": "e_014", "source": "be_009", "target": "be_010", "label": "CONTROLS", "type": "ownership"},
+    {"id": "e_015", "source": "sh_008", "target": "be_001", "label": "CONTROLS", "type": "ownership"},
+    {"id": "e_016", "source": "be_001", "target": "gb_001", "label": "GOVERNED_BY", "type": "governance"},
+    {"id": "e_017", "source": "be_001", "target": "gb_002", "label": "GOVERNED_BY", "type": "governance"},
+    {"id": "e_018", "source": "gb_001", "target": "gb_003", "label": "HAS_COMMITTEE", "type": "governance"},
+    {"id": "e_019", "source": "gb_001", "target": "gb_004", "label": "HAS_COMMITTEE", "type": "governance"},
+    {"id": "e_020", "source": "gb_001", "target": "gb_005", "label": "HAS_COMMITTEE", "type": "governance"},
+    {"id": "e_021", "source": "gb_001", "target": "gb_007", "label": "HAS_COMMITTEE", "type": "governance"},
+    {"id": "e_022", "source": "gb_001", "target": "gb_008", "label": "MAY_FORM", "type": "governance"},
+    {"id": "e_023", "source": "gb_001", "target": "gb_009", "label": "MAY_FORM", "type": "governance"},
+    {"id": "e_024", "source": "gb_002", "target": "sh_004", "label": "ELECTS", "type": "governance"},
+    {"id": "e_025", "source": "gb_001", "target": "sh_005", "label": "APPOINTS", "type": "governance"},
+    {"id": "e_026", "source": "be_002", "target": "gb_006", "label": "GOVERNED_BY", "type": "governance"},
+    {"id": "e_027", "source": "sh_004", "target": "gb_001", "label": "MEMBER_OF", "type": "governance"},
+    {"id": "e_028", "source": "sh_013", "target": "gb_003", "label": "SERVES_ON", "type": "governance"},
+    {"id": "e_029", "source": "sh_013", "target": "gb_009", "label": "SERVES_ON", "type": "governance"},
+    {"id": "e_030", "source": "be_017", "target": "gb_010", "label": "GOVERNED_BY", "type": "governance"},
+    {"id": "e_031", "source": "be_001", "target": "ld_001", "label": "CREATED_BY", "type": "documentary"},
+    {"id": "e_032", "source": "be_001", "target": "ld_002", "label": "GOVERNED_BY", "type": "documentary"},
+    {"id": "e_033", "source": "be_002", "target": "ld_003", "label": "GOVERNED_BY", "type": "documentary"},
+    {"id": "e_034", "source": "be_003", "target": "ld_004", "label": "GOVERNED_BY", "type": "documentary"},
+    {"id": "e_035", "source": "be_004", "target": "ld_004", "label": "GOVERNED_BY", "type": "documentary"},
+    {"id": "e_036", "source": "be_005", "target": "ld_004", "label": "GOVERNED_BY", "type": "documentary"},
+    {"id": "e_037", "source": "sh_001", "target": "ld_005", "label": "BOUND_BY", "type": "documentary"},
+    {"id": "e_038", "source": "sh_001", "target": "ld_006", "label": "EVIDENCED_BY", "type": "documentary"},
+    {"id": "e_039", "source": "ld_007", "target": "tr_001", "label": "AUTHORIZES", "type": "documentary"},
+    {"id": "e_040", "source": "ld_010", "target": "tr_001", "label": "DOCUMENTS", "type": "documentary"},
+    {"id": "e_041", "source": "ld_011", "target": "tr_002", "label": "DOCUMENTS", "type": "documentary"},
+    {"id": "e_042", "source": "ld_012", "target": "tr_002", "label": "DOCUMENTS", "type": "documentary"},
+    {"id": "e_043", "source": "ld_013", "target": "tr_002", "label": "PRECEDES", "type": "documentary"},
+    {"id": "e_044", "source": "ld_014", "target": "tr_005", "label": "PRECEDES", "type": "documentary"},
+    {"id": "e_045", "source": "ld_015", "target": "ld_010", "label": "ATTACHED_TO", "type": "documentary"},
+    {"id": "e_046", "source": "ld_016", "target": "tr_011", "label": "REQUIRED_FOR", "type": "documentary"},
+    {"id": "e_047", "source": "ld_017", "target": "tr_011", "label": "REQUIRED_FOR", "type": "documentary"},
+    {"id": "e_048", "source": "ld_018", "target": "gb_002", "label": "REQUIRED_FOR", "type": "documentary"},
+    {"id": "e_049", "source": "ld_019", "target": "tr_003", "label": "REQUIRED_FOR", "type": "documentary"},
+    {"id": "e_050", "source": "ld_020", "target": "tr_003", "label": "REQUIRED_FOR", "type": "documentary"},
+    {"id": "e_051", "source": "ld_021", "target": "tr_005", "label": "USED_IN", "type": "documentary"},
+    {"id": "e_052", "source": "ld_022", "target": "tr_005", "label": "USED_IN", "type": "documentary"},
+    {"id": "e_053", "source": "ld_024", "target": "tr_002", "label": "USED_IN", "type": "documentary"},
+    {"id": "e_054", "source": "ld_025", "target": "sh_004", "label": "PROTECTS", "type": "documentary"},
+    {"id": "e_055", "source": "ld_027", "target": "tr_002", "label": "PRECEDES", "type": "documentary"},
+    {"id": "e_056", "source": "ld_028", "target": "sh_004", "label": "PROTECTS", "type": "documentary"},
+    {"id": "e_057", "source": "ld_029", "target": "ci_002", "label": "DEFINES", "type": "documentary"},
+    {"id": "e_058", "source": "ld_030", "target": "ci_008", "label": "GOVERNS", "type": "documentary"},
+    {"id": "e_059", "source": "tr_001", "target": "be_010", "label": "RESULTS_IN", "type": "transactional"},
+    {"id": "e_060", "source": "tr_002", "target": "be_001", "label": "CHANGES_CONTROL", "type": "transactional"},
+    {"id": "e_061", "source": "tr_003", "target": "be_001", "label": "MAKES_PUBLIC", "type": "transactional"},
+    {"id": "e_062", "source": "tr_004", "target": "be_001", "label": "PROVIDES_CAPITAL", "type": "transactional"},
+    {"id": "e_063", "source": "tr_005", "target": "be_001", "label": "PROVIDES_CAPITAL", "type": "transactional"},
+    {"id": "e_064", "source": "tr_006", "target": "be_001", "label": "CREATES_FROM", "type": "transactional"},
+    {"id": "e_065", "source": "tr_007", "target": "be_001", "label": "TERMINATES", "type": "transactional"},
+    {"id": "e_066", "source": "tr_008", "target": "be_001", "label": "RESTRUCTURES", "type": "transactional"},
+    {"id": "e_067", "source": "tr_009", "target": "tr_002", "label": "SUBTYPE_OF", "type": "transactional"},
+    {"id": "e_068", "source": "tr_010", "target": "tr_009", "label": "SUBTYPE_OF", "type": "transactional"},
+    {"id": "e_069", "source": "tr_011", "target": "tr_002", "label": "METHOD_OF", "type": "transactional"},
+    {"id": "e_070", "source": "tr_012", "target": "tr_011", "label": "COMBINES", "type": "transactional"},
+    {"id": "e_071", "source": "tr_012", "target": "tr_001", "label": "COMBINES", "type": "transactional"},
+    {"id": "e_072", "source": "tr_013", "target": "tr_002", "label": "TYPE_OF", "type": "transactional"},
+    {"id": "e_073", "source": "tr_014", "target": "be_001", "label": "DELISTS", "type": "transactional"},
+    {"id": "e_074", "source": "tr_015", "target": "be_029", "label": "INVOLVES", "type": "transactional"},
+    {"id": "e_075", "source": "tr_015", "target": "tr_003", "label": "ALTERNATIVE_TO", "type": "transactional"},
+    {"id": "e_076", "source": "tr_017", "target": "tr_006", "label": "INCLUDES", "type": "transactional"},
+    {"id": "e_077", "source": "tr_018", "target": "tr_003", "label": "TYPE_OF", "type": "transactional"},
+    {"id": "e_078", "source": "tr_020", "target": "tr_001", "label": "SUBTYPE_OF", "type": "transactional"},
+    {"id": "e_079", "source": "tr_021", "target": "tr_001", "label": "SUBTYPE_OF", "type": "transactional"},
+    {"id": "e_080", "source": "tr_022", "target": "sh_008", "label": "INITIATED_BY", "type": "transactional"},
+    {"id": "e_081", "source": "sh_014", "target": "tr_009", "label": "EXECUTES", "type": "transactional"},
+    {"id": "e_082", "source": "sh_015", "target": "tr_013", "label": "MAY_INITIATE", "type": "transactional"},
+    {"id": "e_083", "source": "sh_004", "target": "lc_001", "label": "OWES", "type": "legal_relationship"},
+    {"id": "e_084", "source": "sh_005", "target": "lc_001", "label": "OWES", "type": "legal_relationship"},
+    {"id": "e_085", "source": "sh_003", "target": "lc_001", "label": "OWES", "type": "legal_relationship"},
+    {"id": "e_086", "source": "sh_008", "target": "lc_001", "label": "OWES", "type": "legal_relationship"},
+    {"id": "e_087", "source": "lc_002", "target": "lc_001", "label": "COMPONENT_OF", "type": "legal_relationship"},
+    {"id": "e_088", "source": "lc_003", "target": "lc_001", "label": "COMPONENT_OF", "type": "legal_relationship"},
+    {"id": "e_089", "source": "lc_011", "target": "lc_001", "label": "COMPONENT_OF", "type": "legal_relationship"},
+    {"id": "e_090", "source": "lc_004", "target": "lc_002", "label": "PROTECTS", "type": "legal_relationship"},
+    {"id": "e_091", "source": "lc_005", "target": "be_001", "label": "PROVIDED_BY", "type": "legal_relationship"},
+    {"id": "e_092", "source": "lc_005", "target": "be_002", "label": "PROVIDED_BY", "type": "legal_relationship"},
+    {"id": "e_093", "source": "lc_006", "target": "lc_005", "label": "OVERCOMES", "type": "legal_relationship"},
+    {"id": "e_094", "source": "lc_008", "target": "lc_001", "label": "ENFORCES", "type": "legal_relationship"},
+    {"id": "e_095", "source": "lc_010", "target": "lc_003", "label": "ASPECT_OF", "type": "legal_relationship"},
+    {"id": "e_096", "source": "lc_018", "target": "lc_003", "label": "VIOLATION_OF", "type": "legal_relationship"},
+    {"id": "e_097", "source": "lc_013", "target": "lc_018", "label": "APPLIES_TO", "type": "legal_relationship"},
+    {"id": "e_098", "source": "lc_013", "target": "sh_008", "label": "APPLIES_TO", "type": "legal_relationship"},
+    {"id": "e_099", "source": "lc_014", "target": "tr_002", "label": "TRIGGERED_BY", "type": "legal_relationship"},
+    {"id": "e_100", "source": "lc_015", "target": "sh_004", "label": "APPLIES_TO", "type": "legal_relationship"},
+    {"id": "e_101", "source": "lc_016", "target": "ld_010", "label": "FOUND_IN", "type": "legal_relationship"},
+    {"id": "e_102", "source": "lc_019", "target": "dm_001", "label": "REVIEWS", "type": "legal_relationship"},
+    {"id": "e_103", "source": "lc_009", "target": "tr_001", "label": "TRIGGERED_BY", "type": "legal_relationship"},
+    {"id": "e_104", "source": "sh_001", "target": "lc_008", "label": "MAY_BRING", "type": "legal_relationship"},
+    {"id": "e_105", "source": "sh_009", "target": "lc_009", "label": "HAS_RIGHT_TO", "type": "legal_relationship"},
+    {"id": "e_106", "source": "be_001", "target": "rt_001", "label": "GRANTS", "type": "legal_relationship"},
+    {"id": "e_107", "source": "be_001", "target": "rt_002", "label": "GRANTS", "type": "legal_relationship"},
+    {"id": "e_108", "source": "be_001", "target": "rt_003", "label": "GRANTS", "type": "legal_relationship"},
+    {"id": "e_109", "source": "be_001", "target": "rt_005", "label": "GRANTS", "type": "legal_relationship"},
+    {"id": "e_110", "source": "ld_005", "target": "rt_006", "label": "GRANTS", "type": "legal_relationship"},
+    {"id": "e_111", "source": "ld_005", "target": "rt_007", "label": "GRANTS", "type": "legal_relationship"},
+    {"id": "e_112", "source": "ci_002", "target": "rt_008", "label": "MAY_INCLUDE", "type": "legal_relationship"},
+    {"id": "e_113", "source": "ld_021", "target": "rt_009", "label": "GRANTS", "type": "legal_relationship"},
+    {"id": "e_114", "source": "ld_021", "target": "rt_010", "label": "GRANTS", "type": "legal_relationship"},
+    {"id": "e_115", "source": "ld_021", "target": "rt_012", "label": "GRANTS", "type": "legal_relationship"},
+    {"id": "e_116", "source": "ci_002", "target": "rt_013", "label": "MAY_INCLUDE", "type": "legal_relationship"},
+    {"id": "e_117", "source": "ci_002", "target": "rt_014", "label": "INCLUDES", "type": "legal_relationship"},
+    {"id": "e_118", "source": "ld_003", "target": "ob_001", "label": "IMPOSES", "type": "legal_relationship"},
+    {"id": "e_119", "source": "ld_005", "target": "ob_002", "label": "MAY_IMPOSE", "type": "legal_relationship"},
+    {"id": "e_120", "source": "lc_001", "target": "ob_003", "label": "INCLUDES", "type": "legal_relationship"},
+    {"id": "e_121", "source": "lc_001", "target": "ob_004", "label": "INCLUDES", "type": "legal_relationship"},
+    {"id": "e_122", "source": "ld_010", "target": "ob_006", "label": "INCLUDES", "type": "legal_relationship"},
+    {"id": "e_123", "source": "ci_001", "target": "be_001", "label": "ISSUED_BY", "type": "legal_relationship"},
+    {"id": "e_124", "source": "ci_002", "target": "be_001", "label": "ISSUED_BY", "type": "legal_relationship"},
+    {"id": "e_125", "source": "ci_003", "target": "ci_002", "label": "CONVERTS_TO", "type": "legal_relationship"},
+    {"id": "e_126", "source": "ci_004", "target": "ci_002", "label": "CONVERTS_TO", "type": "legal_relationship"},
+    {"id": "e_127", "source": "ci_002", "target": "ci_001", "label": "CONVERTS_TO", "type": "legal_relationship"},
+    {"id": "e_128", "source": "ci_008", "target": "ci_001", "label": "EXERCISABLE_FOR", "type": "legal_relationship"},
+    {"id": "e_129", "source": "ci_007", "target": "ci_001", "label": "EXERCISABLE_FOR", "type": "legal_relationship"},
+    {"id": "e_130", "source": "ci_013", "target": "tr_005", "label": "USED_IN", "type": "legal_relationship"},
+    {"id": "e_131", "source": "ci_014", "target": "tr_009", "label": "USED_IN", "type": "legal_relationship"},
+    {"id": "e_132", "source": "ci_015", "target": "tr_009", "label": "USED_IN", "type": "legal_relationship"},
+    {"id": "e_133", "source": "ci_008", "target": "be_029", "label": "COMMON_IN", "type": "legal_relationship"},
+    {"id": "e_134", "source": "rr_001", "target": "be_001", "label": "REQUIRED_FOR", "type": "legal_relationship"},
+    {"id": "e_135", "source": "rr_001", "target": "be_002", "label": "REQUIRED_FOR", "type": "legal_relationship"},
+    {"id": "e_136", "source": "rr_002", "target": "be_001", "label": "REQUIRED_FOR", "type": "legal_relationship"},
+    {"id": "e_137", "source": "rr_004", "target": "tr_003", "label": "REQUIRED_FOR", "type": "legal_relationship"},
+    {"id": "e_138", "source": "rr_005", "target": "tr_001", "label": "REQUIRED_FOR", "type": "legal_relationship"},
+    {"id": "e_139", "source": "rr_005", "target": "tr_002", "label": "REQUIRED_FOR", "type": "legal_relationship"},
+    {"id": "e_140", "source": "rr_007", "target": "be_024", "label": "REQUIRED_FOR", "type": "legal_relationship"},
+    {"id": "e_141", "source": "rr_008", "target": "tr_011", "label": "GOVERNS", "type": "legal_relationship"},
+    {"id": "e_142", "source": "rr_010", "target": "tr_002", "label": "MAY_APPLY_TO", "type": "legal_relationship"},
+    {"id": "e_143", "source": "rr_011", "target": "tr_003", "label": "REQUIRED_FOR", "type": "legal_relationship"},
+    {"id": "e_144", "source": "dm_001", "target": "tr_013", "label": "DEFENDS_AGAINST", "type": "legal_relationship"},
+    {"id": "e_145", "source": "dm_002", "target": "tr_013", "label": "DEFENDS_AGAINST", "type": "legal_relationship"},
+    {"id": "e_146", "source": "dm_003", "target": "tr_013", "label": "DEFENDS_AGAINST", "type": "legal_relationship"},
+    {"id": "e_147", "source": "dm_006", "target": "tr_002", "label": "DETERS", "type": "legal_relationship"},
+    {"id": "e_148", "source": "dm_007", "target": "tr_001", "label": "APPLIES_TO", "type": "legal_relationship"},
+    {"id": "e_149", "source": "be_016", "target": "be_002", "label": "EQUIVALENT_TO", "type": "jurisdictional"},
+    {"id": "e_150", "source": "be_017", "target": "be_024", "label": "EQUIVALENT_TO", "type": "jurisdictional"},
+    {"id": "e_151", "source": "be_018", "target": "be_002", "label": "EQUIVALENT_TO", "type": "jurisdictional"},
+    {"id": "e_152", "source": "be_019", "target": "be_024", "label": "EQUIVALENT_TO", "type": "jurisdictional"},
+    {"id": "e_153", "source": "be_021", "target": "be_002", "label": "EQUIVALENT_TO", "type": "jurisdictional"},
+    {"id": "e_154", "source": "be_022", "target": "be_024", "label": "EQUIVALENT_TO", "type": "jurisdictional"},
+    {"id": "e_155", "source": "be_023", "target": "be_002", "label": "EQUIVALENT_TO", "type": "jurisdictional"},
+    {"id": "e_156", "source": "be_026", "target": "be_002", "label": "EQUIVALENT_TO", "type": "jurisdictional"},
+    {"id": "e_157", "source": "be_027", "target": "be_002", "label": "EQUIVALENT_TO", "type": "jurisdictional"},
+    {"id": "e_158", "source": "be_028", "target": "be_001", "label": "EQUIVALENT_TO", "type": "jurisdictional"},
+    {"id": "e_159", "source": "be_025", "target": "be_024", "label": "EU_VERSION_OF", "type": "jurisdictional"}
+  ],
+  "statistics": {
+    "total_nodes": 139,
+    "total_edges": 159,
+    "nodes_by_type": {
+      "BusinessEntity": 30,
+      "Stakeholder": 15,
+      "GovernanceBody": 10,
+      "LegalDocument": 30,
+      "Transaction": 23,
+      "LegalConcept": 20,
+      "Right": 16,
+      "Obligation": 7,
+      "CapitalInstrument": 15,
+      "RegulatoryRequirement": 11,
+      "DefensiveMeasure": 8
+    }
+  }
+}

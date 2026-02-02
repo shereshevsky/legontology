@@ -3,605 +3,417 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Commercial Law Ontology - Graph Visualization</title>
+    <title>Commercial Law Ontology v2.0 - Interactive Graph</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0f172a;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
             color: #e2e8f0;
             overflow: hidden;
         }
         #container { display: flex; height: 100vh; }
         #sidebar {
             width: 320px;
-            background: #1e293b;
+            background: rgba(30, 41, 59, 0.95);
             padding: 20px;
             overflow-y: auto;
             border-right: 1px solid #334155;
         }
         #graph { flex: 1; position: relative; }
         svg { width: 100%; height: 100%; }
-        h1 { font-size: 1.25rem; margin-bottom: 8px; color: #f8fafc; }
-        h2 { font-size: 1rem; margin: 16px 0 8px; color: #94a3b8; }
-        h3 { font-size: 0.875rem; margin-bottom: 4px; color: #cbd5e1; }
-        .subtitle { font-size: 0.75rem; color: #64748b; margin-bottom: 20px; }
-        .stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-        .stat {
-            background: #334155;
-            padding: 12px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        .stat-value { font-size: 1.5rem; font-weight: bold; }
-        .stat-label { font-size: 0.7rem; color: #94a3b8; }
-        .legend { margin-bottom: 20px; }
-        .legend-item {
-            display: flex;
-            align-items: center;
-            padding: 6px 8px;
-            margin: 2px 0;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            transition: background 0.2s;
-        }
+        h1 { font-size: 1.3rem; margin-bottom: 4px; color: #f8fafc; }
+        h2 { font-size: 0.8rem; margin: 14px 0 8px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+        .subtitle { font-size: 0.7rem; color: #64748b; margin-bottom: 14px; }
+        .version { display: inline-block; background: #3b82f6; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.65rem; margin-left: 6px; }
+        .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+        .stat { background: #334155; padding: 10px 6px; border-radius: 6px; text-align: center; }
+        .stat-value { font-size: 1.3rem; font-weight: bold; }
+        .stat-label { font-size: 0.6rem; color: #94a3b8; text-transform: uppercase; }
+        .legend { margin-bottom: 14px; }
+        .legend-item { display: flex; align-items: center; padding: 5px 8px; margin: 2px 0; border-radius: 4px; cursor: pointer; font-size: 0.7rem; transition: all 0.2s; }
         .legend-item:hover { background: #334155; }
         .legend-item.active { background: #475569; }
-        .legend-color {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            margin-right: 8px;
-        }
-        .legend-count {
-            margin-left: auto;
-            color: #64748b;
-            font-size: 0.75rem;
-        }
-        #node-details {
-            background: #334155;
-            border-radius: 8px;
-            padding: 16px;
-            display: none;
-        }
+        .legend-color { width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+        .legend-count { margin-left: auto; background: #1e293b; padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; }
+        #node-details { background: #334155; border-radius: 6px; padding: 14px; display: none; }
         #node-details.visible { display: block; }
-        #node-details h3 { color: #f8fafc; margin-bottom: 8px; }
-        #node-details p { font-size: 0.8rem; color: #94a3b8; margin-bottom: 8px; }
-        #node-details .detail-row {
-            font-size: 0.75rem;
-            padding: 4px 0;
-            border-bottom: 1px solid #475569;
-        }
-        #node-details .detail-label { color: #64748b; }
-        .controls {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: #1e293b;
-            padding: 12px;
-            border-radius: 8px;
-            display: flex;
-            gap: 8px;
-        }
-        button {
-            background: #3b82f6;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
+        #node-details h3 { color: #f8fafc; margin-bottom: 4px; font-size: 0.95rem; }
+        .detail-type { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.65rem; margin-bottom: 8px; color: white; }
+        #node-details p { font-size: 0.75rem; color: #cbd5e1; margin-bottom: 10px; line-height: 1.4; }
+        .detail-row { font-size: 0.7rem; padding: 5px 0; border-bottom: 1px solid #475569; display: flex; justify-content: space-between; }
+        .detail-label { color: #64748b; }
+        .controls { position: absolute; top: 16px; right: 16px; background: rgba(30, 41, 59, 0.9); padding: 10px; border-radius: 6px; display: flex; gap: 6px; }
+        button { background: #3b82f6; color: white; border: none; padding: 7px 12px; border-radius: 5px; cursor: pointer; font-size: 0.7rem; }
         button:hover { background: #2563eb; }
         button.secondary { background: #475569; }
-        button.secondary:hover { background: #64748b; }
-        .search-box {
-            margin-bottom: 16px;
-        }
-        .search-box input {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #475569;
-            border-radius: 6px;
-            background: #0f172a;
-            color: #e2e8f0;
-            font-size: 0.875rem;
-        }
-        .search-box input:focus {
-            outline: none;
-            border-color: #3b82f6;
-        }
+        .search-box { margin-bottom: 14px; }
+        .search-box input { width: 100%; padding: 9px 11px; border: 1px solid #475569; border-radius: 5px; background: #0f172a; color: #e2e8f0; font-size: 0.8rem; }
+        .search-box input:focus { outline: none; border-color: #3b82f6; }
         .node { cursor: pointer; }
         .node circle { stroke-width: 2px; transition: all 0.2s; }
-        .node:hover circle { stroke-width: 4px; }
-        .node.highlighted circle { stroke: #fbbf24; stroke-width: 4px; }
-        .node.dimmed { opacity: 0.2; }
-        .node text {
-            font-size: 10px;
-            fill: #cbd5e1;
-            pointer-events: none;
-        }
-        .link { stroke-opacity: 0.4; }
-        .link.highlighted { stroke-opacity: 1; stroke-width: 3px; }
-        .link.dimmed { stroke-opacity: 0.05; }
-        .tooltip {
-            position: absolute;
-            background: #1e293b;
-            border: 1px solid #475569;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.2s;
-            max-width: 300px;
-            z-index: 100;
-        }
+        .node:hover circle { stroke-width: 3px; }
+        .node.highlighted circle { stroke: #fbbf24; stroke-width: 3px; }
+        .node.dimmed { opacity: 0.12; }
+        .node text { font-size: 8px; fill: #cbd5e1; pointer-events: none; }
+        .link { stroke-opacity: 0.25; }
+        .link.highlighted { stroke-opacity: 1; stroke-width: 2px; }
+        .link.dimmed { stroke-opacity: 0.03; }
+        .tooltip { position: absolute; background: rgba(30, 41, 59, 0.98); border: 1px solid #475569; padding: 10px 14px; border-radius: 6px; font-size: 0.75rem; pointer-events: none; opacity: 0; transition: opacity 0.2s; max-width: 260px; z-index: 100; }
         .tooltip.visible { opacity: 1; }
-        .tooltip h4 { margin-bottom: 4px; color: #f8fafc; }
-        .tooltip p { color: #94a3b8; margin: 0; }
+        .tooltip h4 { margin-bottom: 3px; color: #f8fafc; font-size: 0.85rem; }
+        .tooltip .type { font-size: 0.65rem; color: #94a3b8; margin-bottom: 5px; }
+        .tooltip p { color: #cbd5e1; margin: 0; line-height: 1.4; }
+        .info-panel { position: absolute; bottom: 16px; left: 340px; background: rgba(30, 41, 59, 0.85); padding: 10px 14px; border-radius: 6px; font-size: 0.7rem; color: #94a3b8; }
     </style>
 </head>
 <body>
     <div id="container">
         <div id="sidebar">
-            <h1>Commercial Law Ontology</h1>
+            <h1>Commercial Law Ontology <span class="version">v2.0</span></h1>
             <p class="subtitle">Business Entities Knowledge Graph</p>
-
             <div class="stats">
-                <div class="stat">
-                    <div class="stat-value" id="node-count">66</div>
-                    <div class="stat-label">NODES</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-value" id="edge-count">115</div>
-                    <div class="stat-label">EDGES</div>
-                </div>
+                <div class="stat"><div class="stat-value" style="color:#3b82f6">185</div><div class="stat-label">Nodes</div></div>
+                <div class="stat"><div class="stat-value" style="color:#10b981">275</div><div class="stat-label">Edges</div></div>
+                <div class="stat"><div class="stat-value" style="color:#f59e0b">11</div><div class="stat-label">Types</div></div>
             </div>
-
-            <div class="search-box">
-                <input type="text" id="search" placeholder="Search nodes...">
-            </div>
-
+            <div class="search-box"><input type="text" id="search" placeholder="Search nodes..."></div>
             <h2>Categories</h2>
             <div class="legend" id="legend"></div>
-
             <h2>Selected Node</h2>
             <div id="node-details">
                 <h3 id="detail-title">-</h3>
-                <p id="detail-type">-</p>
+                <span class="detail-type" id="detail-type-badge">-</span>
                 <p id="detail-def">-</p>
-                <div id="detail-connections"></div>
+                <div id="detail-attrs"></div>
             </div>
         </div>
         <div id="graph">
             <svg></svg>
             <div class="controls">
-                <button onclick="resetView()">Reset View</button>
-                <button class="secondary" onclick="toggleLabels()">Toggle Labels</button>
+                <button onclick="resetView()">Reset</button>
+                <button class="secondary" onclick="toggleLabels()">Labels</button>
+                <button class="secondary" onclick="centerGraph()">Center</button>
             </div>
             <div class="tooltip" id="tooltip"></div>
+            <div class="info-panel">Drag to pan • Scroll to zoom • Click nodes to explore</div>
         </div>
     </div>
-
     <script>
         const categories = {
-            BusinessEntity: { color: '#3b82f6', icon: '🏢', count: 10 },
-            Stakeholder: { color: '#10b981', icon: '👥', count: 7 },
-            GovernanceBody: { color: '#8b5cf6', icon: '⚖️', count: 6 },
-            LegalDocument: { color: '#f59e0b', icon: '📄', count: 12 },
-            Transaction: { color: '#ef4444', icon: '💼', count: 8 },
-            LegalConcept: { color: '#ec4899', icon: '📚', count: 10 },
-            Right: { color: '#06b6d4', icon: '✓', count: 7 },
-            Obligation: { color: '#f97316', icon: '📋', count: 4 },
-            CapitalInstrument: { color: '#84cc16', icon: '💰', count: 7 },
-            RegulatoryRequirement: { color: '#6366f1', icon: '📜', count: 6 }
+            BusinessEntity: { color: '#3b82f6', count: 30 },
+            Stakeholder: { color: '#10b981', count: 15 },
+            GovernanceBody: { color: '#8b5cf6', count: 10 },
+            LegalDocument: { color: '#f59e0b', count: 30 },
+            Transaction: { color: '#ef4444', count: 23 },
+            LegalConcept: { color: '#ec4899', count: 20 },
+            Right: { color: '#06b6d4', count: 16 },
+            Obligation: { color: '#f97316', count: 7 },
+            CapitalInstrument: { color: '#84cc16', count: 15 },
+            RegulatoryRequirement: { color: '#6366f1', count: 11 },
+            DefensiveMeasure: { color: '#a855f7', count: 8 }
         };
-
-        // Embedded ontology data
         const ontologyData = {
             nodes: [
-                { id: 'be_001', type: 'BusinessEntity', label: 'Corporation', def: 'Separate legal entity with limited liability' },
-                { id: 'be_002', type: 'BusinessEntity', label: 'LLC', def: 'Hybrid entity combining liability protection with tax flexibility' },
-                { id: 'be_003', type: 'BusinessEntity', label: 'General Partnership', def: 'Association of co-owners with joint liability' },
-                { id: 'be_004', type: 'BusinessEntity', label: 'Limited Partnership', def: 'Partnership with general and limited partners' },
-                { id: 'be_005', type: 'BusinessEntity', label: 'LLP', def: 'Partnership with partner liability protection' },
-                { id: 'be_006', type: 'BusinessEntity', label: 'Sole Proprietorship', def: 'Simplest form, no separation from owner' },
-                { id: 'be_007', type: 'BusinessEntity', label: 'Joint Venture', def: 'Business arrangement for specific project' },
-                { id: 'be_008', type: 'BusinessEntity', label: 'Cooperative', def: 'Member-owned and democratically controlled' },
-                { id: 'be_009', type: 'BusinessEntity', label: 'Holding Company', def: 'Controls other companies through ownership' },
-                { id: 'be_010', type: 'BusinessEntity', label: 'Subsidiary', def: 'Controlled by parent company' },
-                { id: 'sh_001', type: 'Stakeholder', label: 'Shareholder', def: 'Owner of shares in corporation' },
-                { id: 'sh_002', type: 'Stakeholder', label: 'Member (LLC)', def: 'Owner of membership interest' },
-                { id: 'sh_003', type: 'Stakeholder', label: 'Partner', def: 'Owner in partnership' },
-                { id: 'sh_004', type: 'Stakeholder', label: 'Director', def: 'Elected to oversee corporation' },
-                { id: 'sh_005', type: 'Stakeholder', label: 'Officer', def: 'Manages day-to-day operations' },
-                { id: 'sh_006', type: 'Stakeholder', label: 'Creditor', def: 'Party owed obligations' },
-                { id: 'sh_007', type: 'Stakeholder', label: 'Registered Agent', def: 'Receives legal documents' },
-                { id: 'gb_001', type: 'GovernanceBody', label: 'Board of Directors', def: 'Governing body for major decisions' },
-                { id: 'gb_002', type: 'GovernanceBody', label: 'Shareholders Meeting', def: 'Assembly for shareholder votes' },
-                { id: 'gb_003', type: 'GovernanceBody', label: 'Audit Committee', def: 'Oversees financial reporting' },
-                { id: 'gb_004', type: 'GovernanceBody', label: 'Compensation Committee', def: 'Sets executive compensation' },
-                { id: 'gb_005', type: 'GovernanceBody', label: 'Executive Committee', def: 'Acts between board meetings' },
-                { id: 'gb_006', type: 'GovernanceBody', label: 'Management Committee', def: 'Governs LLC/Partnership operations' },
-                { id: 'ld_001', type: 'LegalDocument', label: 'Articles of Incorporation', def: 'Creates corporation' },
-                { id: 'ld_002', type: 'LegalDocument', label: 'Bylaws', def: 'Internal governance rules' },
-                { id: 'ld_003', type: 'LegalDocument', label: 'Operating Agreement', def: 'LLC governing document' },
-                { id: 'ld_004', type: 'LegalDocument', label: 'Partnership Agreement', def: 'Partner terms contract' },
-                { id: 'ld_005', type: 'LegalDocument', label: 'Shareholder Agreement', def: 'Contract among shareholders' },
-                { id: 'ld_006', type: 'LegalDocument', label: 'Stock Certificate', def: 'Evidence of share ownership' },
-                { id: 'ld_007', type: 'LegalDocument', label: 'Board Resolution', def: 'Formal board decision' },
-                { id: 'ld_008', type: 'LegalDocument', label: 'Certificate of Good Standing', def: 'State compliance confirmation' },
-                { id: 'ld_009', type: 'LegalDocument', label: 'Annual Report', def: 'Periodic state filing' },
-                { id: 'ld_010', type: 'LegalDocument', label: 'Merger Agreement', def: 'Terms of merger transaction' },
-                { id: 'ld_011', type: 'LegalDocument', label: 'Stock Purchase Agreement', def: 'Stock sale contract' },
-                { id: 'ld_012', type: 'LegalDocument', label: 'Asset Purchase Agreement', def: 'Asset sale contract' },
-                { id: 'tr_001', type: 'Transaction', label: 'Merger', def: 'Combination into single entity' },
-                { id: 'tr_002', type: 'Transaction', label: 'Acquisition', def: 'Purchase of controlling interest' },
-                { id: 'tr_003', type: 'Transaction', label: 'IPO', def: 'First public share offering' },
-                { id: 'tr_004', type: 'Transaction', label: 'Private Placement', def: 'Sale to select investors' },
-                { id: 'tr_005', type: 'Transaction', label: 'VC Financing', def: 'Venture capital investment' },
-                { id: 'tr_006', type: 'Transaction', label: 'Spin-Off', def: 'Creation of independent company' },
-                { id: 'tr_007', type: 'Transaction', label: 'Dissolution', def: 'Legal termination of entity' },
-                { id: 'tr_008', type: 'Transaction', label: 'Recapitalization', def: 'Capital structure change' },
-                { id: 'lc_001', type: 'LegalConcept', label: 'Fiduciary Duty', def: 'Highest standard of care' },
-                { id: 'lc_002', type: 'LegalConcept', label: 'Duty of Care', def: 'Reasonable prudence obligation' },
-                { id: 'lc_003', type: 'LegalConcept', label: 'Duty of Loyalty', def: 'Avoid conflicts, act in best interest' },
-                { id: 'lc_004', type: 'LegalConcept', label: 'Business Judgment Rule', def: 'Presumption of proper decision' },
-                { id: 'lc_005', type: 'LegalConcept', label: 'Limited Liability', def: 'Owner protection from entity debts' },
-                { id: 'lc_006', type: 'LegalConcept', label: 'Piercing Corporate Veil', def: 'Disregard of entity separation' },
-                { id: 'lc_007', type: 'LegalConcept', label: 'Ultra Vires', def: 'Acts beyond authority' },
-                { id: 'lc_008', type: 'LegalConcept', label: 'Derivative Action', def: 'Suit on behalf of entity' },
-                { id: 'lc_009', type: 'LegalConcept', label: 'Appraisal Rights', def: 'Right to fair value' },
-                { id: 'lc_010', type: 'LegalConcept', label: 'Corporate Opportunity', def: 'Cannot take entity opportunities' },
-                { id: 'rt_001', type: 'Right', label: 'Voting Rights', def: 'Right to vote on matters' },
-                { id: 'rt_002', type: 'Right', label: 'Dividend Rights', def: 'Right to receive profits' },
-                { id: 'rt_003', type: 'Right', label: 'Inspection Rights', def: 'Right to examine records' },
-                { id: 'rt_004', type: 'Right', label: 'Preemptive Rights', def: 'Right to maintain ownership %' },
-                { id: 'rt_005', type: 'Right', label: 'Liquidation Rights', def: 'Right to dissolution assets' },
-                { id: 'rt_006', type: 'Right', label: 'Tag-Along Rights', def: 'Right to join majority sale' },
-                { id: 'rt_007', type: 'Right', label: 'Drag-Along Rights', def: 'Force minority to sell' },
-                { id: 'ob_001', type: 'Obligation', label: 'Capital Contribution', def: 'Duty to contribute capital' },
-                { id: 'ob_002', type: 'Obligation', label: 'Non-Competition', def: 'Restriction on competition' },
-                { id: 'ob_003', type: 'Obligation', label: 'Confidentiality', def: 'Protect confidential info' },
-                { id: 'ob_004', type: 'Obligation', label: 'Disclosure', def: 'Duty to provide information' },
-                { id: 'ci_001', type: 'CapitalInstrument', label: 'Common Stock', def: 'Basic equity security' },
-                { id: 'ci_002', type: 'CapitalInstrument', label: 'Preferred Stock', def: 'Equity with preferences' },
-                { id: 'ci_003', type: 'CapitalInstrument', label: 'Convertible Note', def: 'Debt converting to equity' },
-                { id: 'ci_004', type: 'CapitalInstrument', label: 'SAFE', def: 'Future equity agreement' },
-                { id: 'ci_005', type: 'CapitalInstrument', label: 'Membership Interest', def: 'LLC ownership stake' },
-                { id: 'ci_006', type: 'CapitalInstrument', label: 'Partnership Interest', def: 'Partnership ownership' },
-                { id: 'ci_007', type: 'CapitalInstrument', label: 'Stock Option', def: 'Right to buy shares' },
-                { id: 'rr_001', type: 'RegulatoryRequirement', label: 'Formation Filing', def: 'Create entity with state' },
-                { id: 'rr_002', type: 'RegulatoryRequirement', label: 'Annual Report', def: 'Maintain good standing' },
-                { id: 'rr_003', type: 'RegulatoryRequirement', label: 'Foreign Qualification', def: 'Operate in other states' },
-                { id: 'rr_004', type: 'RegulatoryRequirement', label: 'Securities Registration', def: 'Register or claim exemption' },
-                { id: 'rr_005', type: 'RegulatoryRequirement', label: 'Antitrust Notification', def: 'Pre-merger notification' },
-                { id: 'rr_006', type: 'RegulatoryRequirement', label: 'Beneficial Ownership', def: 'Report beneficial owners' }
+                {id:'be_001',type:'BusinessEntity',label:'Corporation',def:'Separate legal entity with limited liability'},
+                {id:'be_002',type:'BusinessEntity',label:'LLC',def:'Hybrid entity - liability protection + tax flexibility'},
+                {id:'be_003',type:'BusinessEntity',label:'General Partnership',def:'Co-owners with joint management and liability'},
+                {id:'be_004',type:'BusinessEntity',label:'Limited Partnership',def:'General and limited partners'},
+                {id:'be_005',type:'BusinessEntity',label:'LLP',def:'Partnership with partner liability protection'},
+                {id:'be_006',type:'BusinessEntity',label:'Sole Proprietorship',def:'Simplest form, no legal separation'},
+                {id:'be_007',type:'BusinessEntity',label:'Joint Venture',def:'Arrangement for specific project'},
+                {id:'be_008',type:'BusinessEntity',label:'Cooperative',def:'Member-owned, democratic control'},
+                {id:'be_009',type:'BusinessEntity',label:'Holding Company',def:'Controls subsidiaries through ownership'},
+                {id:'be_010',type:'BusinessEntity',label:'Subsidiary',def:'Controlled by parent company'},
+                {id:'be_011',type:'BusinessEntity',label:'S Corporation',def:'Pass-through taxation election'},
+                {id:'be_012',type:'BusinessEntity',label:'C Corporation',def:'Entity-level taxation'},
+                {id:'be_013',type:'BusinessEntity',label:'Benefit Corp',def:'For-profit with social goals'},
+                {id:'be_014',type:'BusinessEntity',label:'Professional Corp',def:'For licensed professionals'},
+                {id:'be_015',type:'BusinessEntity',label:'Nonprofit Corp',def:'Non-profit purposes'},
+                {id:'be_016',type:'BusinessEntity',label:'GmbH',def:'German private limited company'},
+                {id:'be_017',type:'BusinessEntity',label:'AG',def:'German public company'},
+                {id:'be_018',type:'BusinessEntity',label:'SARL',def:'French private limited company'},
+                {id:'be_019',type:'BusinessEntity',label:'SA',def:'French public company'},
+                {id:'be_020',type:'BusinessEntity',label:'SAS',def:'French simplified joint-stock'},
+                {id:'be_021',type:'BusinessEntity',label:'BV',def:'Dutch private limited company'},
+                {id:'be_022',type:'BusinessEntity',label:'NV',def:'Dutch public company'},
+                {id:'be_023',type:'BusinessEntity',label:'Ltd',def:'UK private limited company'},
+                {id:'be_024',type:'BusinessEntity',label:'PLC',def:'UK public limited company'},
+                {id:'be_025',type:'BusinessEntity',label:'SE',def:'Pan-European public company'},
+                {id:'be_026',type:'BusinessEntity',label:'SRL',def:'Spanish private limited'},
+                {id:'be_027',type:'BusinessEntity',label:'Pty Ltd',def:'Australian proprietary limited'},
+                {id:'be_028',type:'BusinessEntity',label:'KK',def:'Japanese joint-stock company'},
+                {id:'be_029',type:'BusinessEntity',label:'SPAC',def:'Special Purpose Acquisition Co'},
+                {id:'be_030',type:'BusinessEntity',label:'Series LLC',def:'LLC with segregated series'},
+                {id:'sh_001',type:'Stakeholder',label:'Shareholder',def:'Owner of shares'},
+                {id:'sh_002',type:'Stakeholder',label:'Member (LLC)',def:'LLC ownership interest holder'},
+                {id:'sh_003',type:'Stakeholder',label:'Partner',def:'Partnership owner'},
+                {id:'sh_004',type:'Stakeholder',label:'Director',def:'Board member overseeing corp'},
+                {id:'sh_005',type:'Stakeholder',label:'Officer',def:'Day-to-day management'},
+                {id:'sh_006',type:'Stakeholder',label:'Creditor',def:'Owed money by entity'},
+                {id:'sh_007',type:'Stakeholder',label:'Registered Agent',def:'Receives legal documents'},
+                {id:'sh_008',type:'Stakeholder',label:'Controlling Shareholder',def:'Has control over decisions'},
+                {id:'sh_009',type:'Stakeholder',label:'Minority Shareholder',def:'Without control, protected'},
+                {id:'sh_010',type:'Stakeholder',label:'Beneficial Owner',def:'Enjoys ownership benefits'},
+                {id:'sh_011',type:'Stakeholder',label:'Incorporator',def:'Signs formation documents'},
+                {id:'sh_012',type:'Stakeholder',label:'Promoter',def:'Pre-formation organizer'},
+                {id:'sh_013',type:'Stakeholder',label:'Independent Director',def:'No material relationship'},
+                {id:'sh_014',type:'Stakeholder',label:'PE Sponsor',def:'Private equity firm'},
+                {id:'sh_015',type:'Stakeholder',label:'Activist Investor',def:'Influences management'},
+                {id:'gb_001',type:'GovernanceBody',label:'Board of Directors',def:'Major policy and oversight'},
+                {id:'gb_002',type:'GovernanceBody',label:'Shareholders Meeting',def:'Shareholder voting assembly'},
+                {id:'gb_003',type:'GovernanceBody',label:'Audit Committee',def:'Financial oversight'},
+                {id:'gb_004',type:'GovernanceBody',label:'Compensation Committee',def:'Executive pay'},
+                {id:'gb_005',type:'GovernanceBody',label:'Executive Committee',def:'Acts between meetings'},
+                {id:'gb_006',type:'GovernanceBody',label:'Management Committee',def:'LLC/Partnership governance'},
+                {id:'gb_007',type:'GovernanceBody',label:'Nominating Committee',def:'Director candidates'},
+                {id:'gb_008',type:'GovernanceBody',label:'Special Litigation Committee',def:'Derivative suit evaluation'},
+                {id:'gb_009',type:'GovernanceBody',label:'Special Committee',def:'Conflict transactions'},
+                {id:'gb_010',type:'GovernanceBody',label:'Supervisory Board',def:'German two-tier oversight'},
+                {id:'ld_001',type:'LegalDocument',label:'Articles of Incorporation',def:'Creates corporation'},
+                {id:'ld_002',type:'LegalDocument',label:'Bylaws',def:'Internal governance rules'},
+                {id:'ld_003',type:'LegalDocument',label:'Operating Agreement',def:'LLC governing document'},
+                {id:'ld_004',type:'LegalDocument',label:'Partnership Agreement',def:'Partner relationship terms'},
+                {id:'ld_005',type:'LegalDocument',label:'Shareholder Agreement',def:'Shareholder contract'},
+                {id:'ld_006',type:'LegalDocument',label:'Stock Certificate',def:'Share ownership evidence'},
+                {id:'ld_007',type:'LegalDocument',label:'Board Resolution',def:'Formal board decision'},
+                {id:'ld_008',type:'LegalDocument',label:'Good Standing Certificate',def:'State compliance proof'},
+                {id:'ld_009',type:'LegalDocument',label:'Annual Report',def:'Periodic state filing'},
+                {id:'ld_010',type:'LegalDocument',label:'Merger Agreement',def:'Merger transaction terms'},
+                {id:'ld_011',type:'LegalDocument',label:'Stock Purchase Agreement',def:'Stock sale contract'},
+                {id:'ld_012',type:'LegalDocument',label:'Asset Purchase Agreement',def:'Asset sale contract'},
+                {id:'ld_013',type:'LegalDocument',label:'Letter of Intent',def:'Preliminary terms'},
+                {id:'ld_014',type:'LegalDocument',label:'Term Sheet',def:'Investment terms summary'},
+                {id:'ld_015',type:'LegalDocument',label:'Disclosure Schedules',def:'Reps/warranties exceptions'},
+                {id:'ld_016',type:'LegalDocument',label:'Schedule TO',def:'SEC tender offer filing'},
+                {id:'ld_017',type:'LegalDocument',label:'Schedule 14D-9',def:'Target recommendation'},
+                {id:'ld_018',type:'LegalDocument',label:'Proxy Statement',def:'Shareholder vote info'},
+                {id:'ld_019',type:'LegalDocument',label:'Prospectus',def:'Securities offering doc'},
+                {id:'ld_020',type:'LegalDocument',label:'Registration Statement',def:'SEC public offering'},
+                {id:'ld_021',type:'LegalDocument',label:'Investor Rights Agreement',def:'VC investor rights'},
+                {id:'ld_022',type:'LegalDocument',label:'Voting Agreement',def:'Share voting terms'},
+                {id:'ld_023',type:'LegalDocument',label:'ROFR Agreement',def:'Right of first refusal'},
+                {id:'ld_024',type:'LegalDocument',label:'Escrow Agreement',def:'Neutral party holds funds'},
+                {id:'ld_025',type:'LegalDocument',label:'Indemnification Agreement',def:'D&O protection'},
+                {id:'ld_026',type:'LegalDocument',label:'Employment Agreement',def:'Executive employment'},
+                {id:'ld_027',type:'LegalDocument',label:'NDA',def:'Confidentiality agreement'},
+                {id:'ld_028',type:'LegalDocument',label:'D&O Insurance',def:'Director/officer coverage'},
+                {id:'ld_029',type:'LegalDocument',label:'Certificate of Designation',def:'Preferred stock terms'},
+                {id:'ld_030',type:'LegalDocument',label:'Warrant Agreement',def:'Warrant terms'},
+                {id:'tr_001',type:'Transaction',label:'Merger',def:'Combine into single entity'},
+                {id:'tr_002',type:'Transaction',label:'Acquisition',def:'Purchase controlling interest'},
+                {id:'tr_003',type:'Transaction',label:'IPO',def:'First public offering'},
+                {id:'tr_004',type:'Transaction',label:'Private Placement',def:'Limited investor sale'},
+                {id:'tr_005',type:'Transaction',label:'VC Financing',def:'Venture capital investment'},
+                {id:'tr_006',type:'Transaction',label:'Spin-Off',def:'Subsidiary share distribution'},
+                {id:'tr_007',type:'Transaction',label:'Dissolution',def:'Legal termination'},
+                {id:'tr_008',type:'Transaction',label:'Recapitalization',def:'Capital structure change'},
+                {id:'tr_009',type:'Transaction',label:'LBO',def:'Leveraged buyout'},
+                {id:'tr_010',type:'Transaction',label:'MBO',def:'Management buyout'},
+                {id:'tr_011',type:'Transaction',label:'Tender Offer',def:'Direct offer to shareholders'},
+                {id:'tr_012',type:'Transaction',label:'Two-Step Merger',def:'Tender + short-form merger'},
+                {id:'tr_013',type:'Transaction',label:'Hostile Takeover',def:'Board-opposed acquisition'},
+                {id:'tr_014',type:'Transaction',label:'Going Private',def:'Delist public company'},
+                {id:'tr_015',type:'Transaction',label:'SPAC Merger',def:'De-SPAC transaction'},
+                {id:'tr_016',type:'Transaction',label:'Acqui-hire',def:'Acquire for talent'},
+                {id:'tr_017',type:'Transaction',label:'Divestiture',def:'Dispose of business unit'},
+                {id:'tr_018',type:'Transaction',label:'Carve-Out',def:'IPO minority sub stake'},
+                {id:'tr_019',type:'Transaction',label:'Stock-for-Stock',def:'Stock as consideration'},
+                {id:'tr_020',type:'Transaction',label:'Forward Triangular',def:'Target into acquirer sub'},
+                {id:'tr_021',type:'Transaction',label:'Reverse Triangular',def:'Acquirer sub into target'},
+                {id:'tr_022',type:'Transaction',label:'Squeeze-Out',def:'Eliminate minority'},
+                {id:'tr_023',type:'Transaction',label:'Secondary Offering',def:'Existing shares to public'},
+                {id:'lc_001',type:'LegalConcept',label:'Fiduciary Duty',def:'Highest standard of care'},
+                {id:'lc_002',type:'LegalConcept',label:'Duty of Care',def:'Reasonable prudence'},
+                {id:'lc_003',type:'LegalConcept',label:'Duty of Loyalty',def:'Avoid conflicts'},
+                {id:'lc_004',type:'LegalConcept',label:'Business Judgment Rule',def:'Board decision presumption'},
+                {id:'lc_005',type:'LegalConcept',label:'Limited Liability',def:'Owner protection'},
+                {id:'lc_006',type:'LegalConcept',label:'Piercing the Veil',def:'Disregard entity'},
+                {id:'lc_007',type:'LegalConcept',label:'Ultra Vires',def:'Beyond authority'},
+                {id:'lc_008',type:'LegalConcept',label:'Derivative Action',def:'Suit on company behalf'},
+                {id:'lc_009',type:'LegalConcept',label:'Appraisal Rights',def:'Dissenter fair value'},
+                {id:'lc_010',type:'LegalConcept',label:'Corporate Opportunity',def:'Cannot take corp opportunities'},
+                {id:'lc_011',type:'LegalConcept',label:'Duty of Good Faith',def:'Honest intent'},
+                {id:'lc_012',type:'LegalConcept',label:'Duty of Obedience',def:'Follow law and charter'},
+                {id:'lc_013',type:'LegalConcept',label:'Entire Fairness',def:'Self-dealing scrutiny'},
+                {id:'lc_014',type:'LegalConcept',label:'Revlon Duties',def:'Maximize sale value'},
+                {id:'lc_015',type:'LegalConcept',label:'Caremark Duties',def:'Oversight obligations'},
+                {id:'lc_016',type:'LegalConcept',label:'MAC Clause',def:'Material adverse change'},
+                {id:'lc_017',type:'LegalConcept',label:'Corporate Waste',def:'One-sided transaction'},
+                {id:'lc_018',type:'LegalConcept',label:'Self-Dealing',def:'Personal adverse interest'},
+                {id:'lc_019',type:'LegalConcept',label:'Unocal Standard',def:'Defense scrutiny'},
+                {id:'lc_020',type:'LegalConcept',label:'Blasius Standard',def:'Vote interference'},
+                {id:'rt_001',type:'Right',label:'Voting Rights',def:'Vote on corporate matters'},
+                {id:'rt_002',type:'Right',label:'Dividend Rights',def:'Receive declared dividends'},
+                {id:'rt_003',type:'Right',label:'Inspection Rights',def:'Examine books/records'},
+                {id:'rt_004',type:'Right',label:'Preemptive Rights',def:'Maintain ownership %'},
+                {id:'rt_005',type:'Right',label:'Liquidation Rights',def:'Dissolution proceeds'},
+                {id:'rt_006',type:'Right',label:'Tag-Along Rights',def:'Join majority sale'},
+                {id:'rt_007',type:'Right',label:'Drag-Along Rights',def:'Force minority sale'},
+                {id:'rt_008',type:'Right',label:'Anti-Dilution',def:'Down-round protection'},
+                {id:'rt_009',type:'Right',label:'Registration Rights',def:'Register for public sale'},
+                {id:'rt_010',type:'Right',label:'Information Rights',def:'Financial info access'},
+                {id:'rt_011',type:'Right',label:'Board Observer',def:'Attend without vote'},
+                {id:'rt_012',type:'Right',label:'Pro Rata Rights',def:'Future round participation'},
+                {id:'rt_013',type:'Right',label:'Redemption Rights',def:'Company repurchase'},
+                {id:'rt_014',type:'Right',label:'Conversion Rights',def:'Convert security class'},
+                {id:'rt_015',type:'Right',label:'Put Rights',def:'Sell back at terms'},
+                {id:'rt_016',type:'Right',label:'Call Rights',def:'Purchase from others'},
+                {id:'ob_001',type:'Obligation',label:'Capital Contribution',def:'Contribute capital'},
+                {id:'ob_002',type:'Obligation',label:'Non-Competition',def:'Cannot compete'},
+                {id:'ob_003',type:'Obligation',label:'Confidentiality',def:'Protect confidential info'},
+                {id:'ob_004',type:'Obligation',label:'Disclosure',def:'Provide information'},
+                {id:'ob_005',type:'Obligation',label:'Non-Solicitation',def:'Cannot solicit'},
+                {id:'ob_006',type:'Obligation',label:'Indemnification',def:'Compensate for losses'},
+                {id:'ob_007',type:'Obligation',label:'Standstill',def:'Cannot acquire more'},
+                {id:'ci_001',type:'CapitalInstrument',label:'Common Stock',def:'Basic equity'},
+                {id:'ci_002',type:'CapitalInstrument',label:'Preferred Stock',def:'Equity with preferences'},
+                {id:'ci_003',type:'CapitalInstrument',label:'Convertible Note',def:'Debt to equity'},
+                {id:'ci_004',type:'CapitalInstrument',label:'SAFE',def:'Future equity agreement'},
+                {id:'ci_005',type:'CapitalInstrument',label:'Membership Interest',def:'LLC ownership'},
+                {id:'ci_006',type:'CapitalInstrument',label:'Partnership Interest',def:'Partnership ownership'},
+                {id:'ci_007',type:'CapitalInstrument',label:'Stock Option',def:'Buy stock at set price'},
+                {id:'ci_008',type:'CapitalInstrument',label:'Warrant',def:'Long-term purchase right'},
+                {id:'ci_009',type:'CapitalInstrument',label:'Restricted Stock',def:'Vesting conditions'},
+                {id:'ci_010',type:'CapitalInstrument',label:'RSU',def:'Promise to deliver stock'},
+                {id:'ci_011',type:'CapitalInstrument',label:'SAR',def:'Price appreciation value'},
+                {id:'ci_012',type:'CapitalInstrument',label:'Phantom Stock',def:'Cash tied to stock'},
+                {id:'ci_013',type:'CapitalInstrument',label:'Convertible Preferred',def:'Preferred to common'},
+                {id:'ci_014',type:'CapitalInstrument',label:'Mezzanine Debt',def:'Subordinated with equity'},
+                {id:'ci_015',type:'CapitalInstrument',label:'Senior Debt',def:'Highest priority debt'},
+                {id:'rr_001',type:'RegulatoryRequirement',label:'Formation Filing',def:'Create entity'},
+                {id:'rr_002',type:'RegulatoryRequirement',label:'Annual Report',def:'Periodic state filing'},
+                {id:'rr_003',type:'RegulatoryRequirement',label:'Foreign Qualification',def:'Out-of-state business'},
+                {id:'rr_004',type:'RegulatoryRequirement',label:'Securities Registration',def:'SEC registration'},
+                {id:'rr_005',type:'RegulatoryRequirement',label:'HSR Filing',def:'Antitrust notification'},
+                {id:'rr_006',type:'RegulatoryRequirement',label:'Beneficial Ownership',def:'FinCEN reporting'},
+                {id:'rr_007',type:'RegulatoryRequirement',label:'SEC Periodic Reports',def:'10-K, 10-Q, 8-K'},
+                {id:'rr_008',type:'RegulatoryRequirement',label:'Williams Act',def:'Tender offer rules'},
+                {id:'rr_009',type:'RegulatoryRequirement',label:'Blue Sky Laws',def:'State securities'},
+                {id:'rr_010',type:'RegulatoryRequirement',label:'CFIUS Review',def:'Foreign investment security'},
+                {id:'rr_011',type:'RegulatoryRequirement',label:'Exchange Listing',def:'Stock exchange standards'},
+                {id:'dm_001',type:'DefensiveMeasure',label:'Poison Pill',def:'Rights plan dilution'},
+                {id:'dm_002',type:'DefensiveMeasure',label:'Staggered Board',def:'Multi-year terms'},
+                {id:'dm_003',type:'DefensiveMeasure',label:'White Knight',def:'Friendly acquirer'},
+                {id:'dm_004',type:'DefensiveMeasure',label:'Crown Jewel',def:'Key asset sale'},
+                {id:'dm_005',type:'DefensiveMeasure',label:'Pac-Man Defense',def:'Counter-acquire bidder'},
+                {id:'dm_006',type:'DefensiveMeasure',label:'Golden Parachute',def:'Exec severance'},
+                {id:'dm_007',type:'DefensiveMeasure',label:'Supermajority',def:'Higher approval threshold'},
+                {id:'dm_008',type:'DefensiveMeasure',label:'Fair Price',def:'Same price to all'}
             ],
             edges: [
-                { source: 'be_001', target: 'be_009', label: 'HAS_SUBTYPE' },
-                { source: 'be_001', target: 'be_010', label: 'HAS_SUBTYPE' },
-                { source: 'sh_001', target: 'be_001', label: 'OWNS' },
-                { source: 'sh_002', target: 'be_002', label: 'OWNS' },
-                { source: 'sh_003', target: 'be_003', label: 'OWNS' },
-                { source: 'sh_003', target: 'be_004', label: 'OWNS' },
-                { source: 'be_009', target: 'be_010', label: 'CONTROLS' },
-                { source: 'be_001', target: 'gb_001', label: 'GOVERNED_BY' },
-                { source: 'be_001', target: 'gb_002', label: 'GOVERNED_BY' },
-                { source: 'gb_001', target: 'gb_003', label: 'HAS_COMMITTEE' },
-                { source: 'gb_001', target: 'gb_004', label: 'HAS_COMMITTEE' },
-                { source: 'gb_001', target: 'gb_005', label: 'HAS_COMMITTEE' },
-                { source: 'gb_002', target: 'sh_004', label: 'ELECTS' },
-                { source: 'gb_001', target: 'sh_005', label: 'APPOINTS' },
-                { source: 'be_002', target: 'gb_006', label: 'GOVERNED_BY' },
-                { source: 'be_001', target: 'ld_001', label: 'CREATED_BY' },
-                { source: 'be_001', target: 'ld_002', label: 'GOVERNED_BY' },
-                { source: 'be_002', target: 'ld_003', label: 'GOVERNED_BY' },
-                { source: 'be_003', target: 'ld_004', label: 'GOVERNED_BY' },
-                { source: 'be_004', target: 'ld_004', label: 'GOVERNED_BY' },
-                { source: 'sh_001', target: 'ld_005', label: 'BOUND_BY' },
-                { source: 'sh_001', target: 'ld_006', label: 'EVIDENCED_BY' },
-                { source: 'ld_007', target: 'tr_001', label: 'AUTHORIZES' },
-                { source: 'ld_010', target: 'tr_001', label: 'DOCUMENTS' },
-                { source: 'ld_011', target: 'tr_002', label: 'DOCUMENTS' },
-                { source: 'ld_012', target: 'tr_002', label: 'DOCUMENTS' },
-                { source: 'tr_001', target: 'be_010', label: 'RESULTS_IN' },
-                { source: 'tr_002', target: 'be_001', label: 'CHANGES_CONTROL' },
-                { source: 'tr_003', target: 'be_001', label: 'MAKES_PUBLIC' },
-                { source: 'tr_004', target: 'be_001', label: 'PROVIDES_CAPITAL' },
-                { source: 'tr_005', target: 'be_001', label: 'PROVIDES_CAPITAL' },
-                { source: 'tr_006', target: 'be_001', label: 'CREATES' },
-                { source: 'tr_007', target: 'be_001', label: 'TERMINATES' },
-                { source: 'tr_008', target: 'be_001', label: 'RESTRUCTURES' },
-                { source: 'sh_004', target: 'lc_001', label: 'OWES_DUTY' },
-                { source: 'sh_005', target: 'lc_001', label: 'OWES_DUTY' },
-                { source: 'sh_003', target: 'lc_001', label: 'OWES_DUTY' },
-                { source: 'lc_002', target: 'lc_001', label: 'COMPONENT_OF' },
-                { source: 'lc_003', target: 'lc_001', label: 'COMPONENT_OF' },
-                { source: 'lc_004', target: 'lc_002', label: 'PROTECTS_AGAINST' },
-                { source: 'lc_005', target: 'be_001', label: 'PROVIDED_BY' },
-                { source: 'lc_005', target: 'be_002', label: 'PROVIDED_BY' },
-                { source: 'lc_006', target: 'lc_005', label: 'OVERCOMES' },
-                { source: 'lc_008', target: 'lc_001', label: 'ENFORCES' },
-                { source: 'lc_010', target: 'lc_003', label: 'RELATES_TO' },
-                { source: 'lc_009', target: 'tr_001', label: 'TRIGGERED_BY' },
-                { source: 'be_001', target: 'rt_001', label: 'GRANTS' },
-                { source: 'be_001', target: 'rt_002', label: 'GRANTS' },
-                { source: 'be_001', target: 'rt_003', label: 'GRANTS' },
-                { source: 'be_001', target: 'rt_004', label: 'MAY_GRANT' },
-                { source: 'be_001', target: 'rt_005', label: 'GRANTS' },
-                { source: 'ld_005', target: 'rt_006', label: 'GRANTS' },
-                { source: 'ld_005', target: 'rt_007', label: 'GRANTS' },
-                { source: 'ld_003', target: 'ob_001', label: 'IMPOSES' },
-                { source: 'ld_005', target: 'ob_002', label: 'MAY_IMPOSE' },
-                { source: 'lc_001', target: 'ob_003', label: 'IMPOSES' },
-                { source: 'lc_001', target: 'ob_004', label: 'IMPOSES' },
-                { source: 'ci_001', target: 'be_001', label: 'ISSUED_BY' },
-                { source: 'ci_002', target: 'be_001', label: 'ISSUED_BY' },
-                { source: 'ci_003', target: 'be_001', label: 'ISSUED_BY' },
-                { source: 'ci_003', target: 'ci_002', label: 'CONVERTS_TO' },
-                { source: 'ci_004', target: 'ci_002', label: 'CONVERTS_TO' },
-                { source: 'ci_002', target: 'ci_001', label: 'CONVERTS_TO' },
-                { source: 'ci_005', target: 'sh_002', label: 'HELD_BY' },
-                { source: 'ci_006', target: 'sh_003', label: 'HELD_BY' },
-                { source: 'ci_007', target: 'ci_001', label: 'GRANTS_RIGHT_TO' },
-                { source: 'ci_002', target: 'tr_005', label: 'USED_IN' },
-                { source: 'ci_003', target: 'tr_005', label: 'USED_IN' },
-                { source: 'ci_004', target: 'tr_005', label: 'USED_IN' },
-                { source: 'rr_001', target: 'be_001', label: 'REQUIRED_FOR' },
-                { source: 'rr_001', target: 'be_002', label: 'REQUIRED_FOR' },
-                { source: 'rr_001', target: 'be_004', label: 'REQUIRED_FOR' },
-                { source: 'rr_002', target: 'be_001', label: 'REQUIRED_FOR' },
-                { source: 'rr_002', target: 'be_002', label: 'REQUIRED_FOR' },
-                { source: 'rr_003', target: 'be_001', label: 'REQUIRED_FOR' },
-                { source: 'rr_004', target: 'tr_003', label: 'REQUIRED_FOR' },
-                { source: 'rr_004', target: 'tr_004', label: 'EXEMPTION_FOR' },
-                { source: 'rr_005', target: 'tr_001', label: 'REQUIRED_FOR' },
-                { source: 'rr_005', target: 'tr_002', label: 'REQUIRED_FOR' },
-                { source: 'rr_006', target: 'be_001', label: 'APPLIES_TO' },
-                { source: 'rr_006', target: 'be_002', label: 'APPLIES_TO' },
-                { source: 'sh_007', target: 'be_001', label: 'SERVES' },
-                { source: 'sh_007', target: 'be_002', label: 'SERVES' },
-                { source: 'sh_006', target: 'be_001', label: 'HAS_CLAIM_AGAINST' },
-                { source: 'be_001', target: 'be_007', label: 'PARTICIPANT_IN' },
-                { source: 'be_002', target: 'be_007', label: 'PARTICIPANT_IN' },
-                { source: 'be_001', target: 'ld_008', label: 'CERTIFIED_BY' },
-                { source: 'be_002', target: 'ld_008', label: 'CERTIFIED_BY' },
-                { source: 'ld_008', target: 'tr_001', label: 'REQUIRED_IN' },
-                { source: 'ld_008', target: 'tr_002', label: 'REQUIRED_IN' },
-                { source: 'ld_009', target: 'rr_002', label: 'SATISFIES' },
-                { source: 'sh_004', target: 'gb_001', label: 'MEMBER_OF' },
-                { source: 'sh_005', target: 'gb_001', label: 'REPORTS_TO' },
-                { source: 'sh_001', target: 'ci_001', label: 'RECEIVES' },
-                { source: 'sh_001', target: 'ci_002', label: 'MAY_RECEIVE' },
-                { source: 'ci_002', target: 'ci_001', label: 'PRIORITY_OVER' },
-                { source: 'sh_004', target: 'lc_002', label: 'SUBJECT_TO' },
-                { source: 'sh_004', target: 'lc_003', label: 'SUBJECT_TO' },
-                { source: 'sh_004', target: 'lc_004', label: 'PROTECTED_BY' },
-                { source: 'sh_001', target: 'lc_008', label: 'MAY_BRING' },
-                { source: 'be_005', target: 'be_003', label: 'VARIANT_OF' },
-                { source: 'lc_005', target: 'be_005', label: 'PROVIDED_BY' },
-                { source: 'sh_003', target: 'be_005', label: 'OWNS' },
-                { source: 'be_005', target: 'ld_004', label: 'GOVERNED_BY' },
-                { source: 'rr_001', target: 'be_005', label: 'REQUIRED_FOR' },
-                { source: 'be_006', target: 'be_001', label: 'SIMPLEST_FORM' },
-                { source: 'lc_005', target: 'be_006', label: 'NOT_PROVIDED_BY' },
-                { source: 'be_006', target: 'be_002', label: 'MAY_CONVERT_TO' },
-                { source: 'be_006', target: 'be_001', label: 'MAY_CONVERT_TO' },
-                { source: 'be_008', target: 'be_001', label: 'MEMBER_OWNED' },
-                { source: 'be_008', target: 'gb_001', label: 'DEMOCRATIC_GOV' },
-                { source: 'lc_005', target: 'be_008', label: 'PROVIDED_BY' },
-                { source: 'lc_007', target: 'be_001', label: 'APPLIES_TO' },
-                { source: 'lc_007', target: 'sh_005', label: 'RELATES_TO' },
-                { source: 'lc_007', target: 'ld_001', label: 'DEFINED_IN' }
+                // Business Entity relationships
+                {source:'be_001',target:'be_011',label:'TAX_ELECTION'},{source:'be_001',target:'be_012',label:'TAX_DEFAULT'},{source:'be_001',target:'be_013',label:'VARIANT'},{source:'be_001',target:'be_014',label:'VARIANT'},{source:'be_001',target:'be_015',label:'VARIANT'},{source:'be_009',target:'be_010',label:'OWNS'},{source:'be_001',target:'be_009',label:'CAN_BE'},{source:'be_001',target:'be_010',label:'CAN_BE'},{source:'be_002',target:'be_030',label:'VARIANT'},{source:'be_003',target:'be_004',label:'VARIANT'},{source:'be_003',target:'be_005',label:'VARIANT'},{source:'be_001',target:'be_029',label:'SPECIAL_PURPOSE'},{source:'be_001',target:'be_007',label:'MAY_FORM'},{source:'be_002',target:'be_007',label:'MAY_FORM'},{source:'be_003',target:'be_007',label:'MAY_FORM'},
+                // International equivalents
+                {source:'be_012',target:'be_016',label:'EQUIVALENT'},{source:'be_001',target:'be_017',label:'EQUIVALENT'},{source:'be_012',target:'be_018',label:'EQUIVALENT'},{source:'be_001',target:'be_019',label:'EQUIVALENT'},{source:'be_001',target:'be_020',label:'EQUIVALENT'},{source:'be_012',target:'be_021',label:'EQUIVALENT'},{source:'be_001',target:'be_022',label:'EQUIVALENT'},{source:'be_012',target:'be_023',label:'EQUIVALENT'},{source:'be_001',target:'be_024',label:'EQUIVALENT'},{source:'be_001',target:'be_025',label:'EQUIVALENT'},{source:'be_012',target:'be_026',label:'EQUIVALENT'},{source:'be_012',target:'be_027',label:'EQUIVALENT'},{source:'be_001',target:'be_028',label:'EQUIVALENT'},{source:'be_006',target:'be_001',label:'MAY_INCORPORATE'},{source:'be_006',target:'be_002',label:'MAY_CONVERT'},{source:'be_008',target:'be_001',label:'VARIANT'},
+                // Stakeholder ownership
+                {source:'sh_001',target:'be_001',label:'OWNS'},{source:'sh_001',target:'be_011',label:'OWNS'},{source:'sh_001',target:'be_012',label:'OWNS'},{source:'sh_008',target:'be_001',label:'CONTROLS'},{source:'sh_009',target:'be_001',label:'OWNS'},{source:'sh_010',target:'be_001',label:'INTEREST_IN'},{source:'sh_002',target:'be_002',label:'OWNS'},{source:'sh_002',target:'be_030',label:'OWNS'},{source:'sh_003',target:'be_003',label:'OWNS'},{source:'sh_003',target:'be_004',label:'OWNS'},{source:'sh_003',target:'be_005',label:'OWNS'},
+                // Stakeholder management
+                {source:'sh_004',target:'be_001',label:'DIRECTS'},{source:'sh_005',target:'be_001',label:'MANAGES'},{source:'sh_013',target:'be_001',label:'DIRECTS'},{source:'sh_003',target:'be_003',label:'MANAGES'},{source:'sh_002',target:'be_002',label:'MANAGES'},{source:'sh_011',target:'be_001',label:'FORMS'},{source:'sh_012',target:'be_001',label:'PROMOTES'},{source:'sh_014',target:'be_001',label:'INVESTS_IN'},{source:'sh_014',target:'be_010',label:'ACQUIRES'},{source:'sh_015',target:'be_001',label:'INVESTS_IN'},{source:'sh_007',target:'be_001',label:'SERVES'},{source:'sh_007',target:'be_002',label:'SERVES'},{source:'sh_006',target:'be_001',label:'CLAIMS_AGAINST'},
+                // Governance bodies
+                {source:'be_001',target:'gb_001',label:'GOVERNED_BY'},{source:'be_001',target:'gb_002',label:'GOVERNED_BY'},{source:'be_012',target:'gb_001',label:'GOVERNED_BY'},{source:'be_017',target:'gb_010',label:'GOVERNED_BY'},{source:'be_002',target:'gb_006',label:'GOVERNED_BY'},{source:'gb_001',target:'gb_003',label:'HAS_COMMITTEE'},{source:'gb_001',target:'gb_004',label:'HAS_COMMITTEE'},{source:'gb_001',target:'gb_005',label:'HAS_COMMITTEE'},{source:'gb_001',target:'gb_007',label:'HAS_COMMITTEE'},{source:'gb_001',target:'gb_008',label:'FORMS'},{source:'gb_001',target:'gb_009',label:'FORMS'},
+                // Stakeholder governance membership
+                {source:'sh_004',target:'gb_001',label:'MEMBER_OF'},{source:'sh_004',target:'gb_003',label:'MEMBER_OF'},{source:'sh_004',target:'gb_004',label:'MEMBER_OF'},{source:'sh_004',target:'gb_007',label:'MEMBER_OF'},{source:'sh_013',target:'gb_003',label:'MEMBER_OF'},{source:'sh_013',target:'gb_009',label:'MEMBER_OF'},{source:'sh_005',target:'gb_005',label:'MEMBER_OF'},{source:'sh_001',target:'gb_002',label:'ATTENDS'},{source:'sh_002',target:'gb_006',label:'ATTENDS'},{source:'gb_002',target:'sh_004',label:'ELECTS'},{source:'gb_001',target:'sh_005',label:'APPOINTS'},{source:'gb_007',target:'sh_004',label:'NOMINATES'},{source:'gb_004',target:'sh_005',label:'SETS_COMP_FOR'},
+                // Legal documents - formation
+                {source:'ld_001',target:'be_001',label:'FORMS'},{source:'ld_003',target:'be_002',label:'FORMS'},{source:'ld_004',target:'be_003',label:'FORMS'},{source:'ld_004',target:'be_004',label:'FORMS'},{source:'ld_004',target:'be_005',label:'FORMS'},{source:'ld_002',target:'be_001',label:'GOVERNS'},{source:'ld_002',target:'gb_001',label:'GOVERNS'},{source:'ld_005',target:'sh_001',label:'BINDS'},{source:'ld_005',target:'sh_008',label:'BINDS'},{source:'ld_005',target:'sh_009',label:'BINDS'},
+                // Legal documents - transactions
+                {source:'ld_010',target:'tr_001',label:'DOCUMENTS'},{source:'ld_011',target:'tr_002',label:'DOCUMENTS'},{source:'ld_012',target:'tr_002',label:'DOCUMENTS'},{source:'ld_016',target:'tr_011',label:'DOCUMENTS'},{source:'ld_019',target:'tr_003',label:'DOCUMENTS'},{source:'ld_020',target:'tr_003',label:'DOCUMENTS'},
+                // Legal documents - financing
+                {source:'ld_007',target:'ci_001',label:'EVIDENCES'},{source:'ld_007',target:'ci_002',label:'EVIDENCES'},{source:'ld_008',target:'ci_003',label:'DOCUMENTS'},{source:'ld_021',target:'tr_005',label:'DOCUMENTS'},{source:'ld_022',target:'ci_004',label:'DOCUMENTS'},{source:'ld_029',target:'ci_002',label:'DEFINES'},{source:'ld_030',target:'ci_008',label:'DOCUMENTS'},{source:'ld_013',target:'sh_005',label:'BINDS'},{source:'ld_014',target:'ci_007',label:'DOCUMENTS'},{source:'ld_024',target:'ci_007',label:'GOVERNS'},{source:'ld_024',target:'ci_009',label:'GOVERNS'},{source:'ld_024',target:'ci_010',label:'GOVERNS'},
+                // Legal documents - other
+                {source:'ld_009',target:'gb_001',label:'RECORDS'},{source:'ld_009',target:'gb_002',label:'RECORDS'},{source:'ld_006',target:'gb_001',label:'GOVERNS'},{source:'ld_015',target:'lc_003',label:'ADDRESSES'},{source:'ld_017',target:'ob_006',label:'CREATES'},{source:'ld_018',target:'rt_001',label:'AFFECTS'},{source:'ld_023',target:'rt_009',label:'GRANTS'},{source:'ld_025',target:'rt_004',label:'GRANTS'},{source:'ld_026',target:'ob_002',label:'CREATES'},{source:'ld_027',target:'ob_003',label:'CREATES'},{source:'ld_028',target:'sh_004',label:'PROTECTS'},{source:'ld_028',target:'sh_005',label:'PROTECTS'},
+                // Transaction hierarchy
+                {source:'tr_009',target:'tr_002',label:'SUBTYPE_OF'},{source:'tr_010',target:'tr_009',label:'SUBTYPE_OF'},{source:'tr_011',target:'tr_002',label:'METHOD_OF'},{source:'tr_012',target:'tr_011',label:'INCLUDES'},{source:'tr_012',target:'tr_001',label:'INCLUDES'},{source:'tr_013',target:'tr_002',label:'TYPE_OF'},{source:'tr_014',target:'tr_002',label:'TYPE_OF'},{source:'tr_015',target:'tr_001',label:'TYPE_OF'},{source:'tr_016',target:'tr_002',label:'TYPE_OF'},{source:'tr_017',target:'tr_002',label:'OPPOSITE_OF'},{source:'tr_018',target:'tr_003',label:'RELATED_TO'},{source:'tr_019',target:'tr_001',label:'TYPE_OF'},{source:'tr_020',target:'tr_001',label:'STRUCTURE_OF'},{source:'tr_021',target:'tr_001',label:'STRUCTURE_OF'},{source:'tr_022',target:'tr_002',label:'FOLLOWS'},{source:'tr_023',target:'tr_003',label:'FOLLOWS'},
+                // Transaction effects
+                {source:'tr_001',target:'be_001',label:'COMBINES'},{source:'tr_002',target:'be_001',label:'CHANGES_CONTROL'},{source:'tr_002',target:'be_010',label:'ACQUIRES'},{source:'tr_003',target:'be_001',label:'MAKES_PUBLIC'},{source:'tr_006',target:'be_010',label:'CREATES'},{source:'tr_007',target:'be_001',label:'TERMINATES'},{source:'tr_008',target:'ci_001',label:'RESTRUCTURES'},{source:'tr_008',target:'ci_002',label:'RESTRUCTURES'},{source:'tr_015',target:'be_029',label:'INVOLVES'},{source:'sh_014',target:'tr_009',label:'EXECUTES'},{source:'sh_014',target:'tr_002',label:'EXECUTES'},{source:'sh_015',target:'tr_013',label:'MAY_TRIGGER'},{source:'sh_005',target:'tr_010',label:'LEADS'},{source:'sh_001',target:'tr_001',label:'APPROVES'},{source:'sh_001',target:'tr_002',label:'APPROVES'},
+                // Legal concepts - fiduciary
+                {source:'lc_002',target:'lc_001',label:'COMPONENT_OF'},{source:'lc_003',target:'lc_001',label:'COMPONENT_OF'},{source:'lc_011',target:'lc_001',label:'COMPONENT_OF'},{source:'lc_012',target:'lc_001',label:'COMPONENT_OF'},{source:'lc_010',target:'lc_003',label:'ASPECT_OF'},{source:'lc_018',target:'lc_003',label:'VIOLATION_OF'},{source:'lc_017',target:'lc_002',label:'VIOLATION_OF'},{source:'lc_004',target:'lc_002',label:'PROTECTS'},{source:'lc_013',target:'lc_018',label:'APPLIES_TO'},{source:'lc_014',target:'tr_002',label:'TRIGGERED_BY'},{source:'lc_015',target:'sh_004',label:'IMPOSED_ON'},{source:'lc_019',target:'dm_001',label:'REVIEWS'},{source:'lc_019',target:'dm_002',label:'REVIEWS'},{source:'lc_020',target:'rt_001',label:'PROTECTS'},
+                // Legal concepts - duties owed
+                {source:'sh_004',target:'lc_001',label:'OWES'},{source:'sh_005',target:'lc_001',label:'OWES'},{source:'sh_003',target:'lc_001',label:'OWES'},{source:'sh_008',target:'lc_001',label:'OWES'},{source:'sh_013',target:'lc_001',label:'OWES'},{source:'lc_005',target:'be_001',label:'PROVIDED_BY'},{source:'lc_005',target:'be_002',label:'PROVIDED_BY'},{source:'lc_005',target:'be_004',label:'PROVIDED_BY'},{source:'lc_006',target:'lc_005',label:'OVERCOMES'},{source:'lc_007',target:'be_001',label:'APPLIES_TO'},{source:'lc_008',target:'sh_001',label:'AVAILABLE_TO'},{source:'lc_008',target:'gb_008',label:'REVIEWED_BY'},{source:'lc_009',target:'sh_001',label:'AVAILABLE_TO'},{source:'lc_009',target:'tr_001',label:'TRIGGERED_BY'},{source:'lc_016',target:'tr_001',label:'USED_IN'},{source:'lc_016',target:'tr_002',label:'USED_IN'},
+                // Rights held by stakeholders
+                {source:'sh_001',target:'rt_001',label:'HOLDS'},{source:'sh_001',target:'rt_002',label:'HOLDS'},{source:'sh_001',target:'rt_003',label:'HOLDS'},{source:'sh_001',target:'rt_005',label:'HOLDS'},{source:'sh_002',target:'rt_001',label:'HOLDS'},{source:'sh_002',target:'rt_002',label:'HOLDS'},{source:'sh_003',target:'rt_010',label:'HOLDS'},{source:'sh_014',target:'rt_004',label:'HOLDS'},{source:'sh_014',target:'rt_008',label:'HOLDS'},{source:'sh_014',target:'rt_009',label:'HOLDS'},{source:'sh_014',target:'rt_010',label:'HOLDS'},{source:'sh_014',target:'rt_011',label:'HOLDS'},{source:'sh_014',target:'rt_012',label:'HOLDS'},{source:'sh_009',target:'rt_006',label:'HOLDS'},{source:'sh_008',target:'rt_007',label:'HOLDS'},
+                // Rights granted by instruments
+                {source:'ci_001',target:'rt_001',label:'GRANTS'},{source:'ci_001',target:'rt_002',label:'GRANTS'},{source:'ci_002',target:'rt_002',label:'GRANTS'},{source:'ci_002',target:'rt_005',label:'GRANTS'},{source:'ci_002',target:'rt_008',label:'MAY_INCLUDE'},{source:'ci_002',target:'rt_013',label:'MAY_INCLUDE'},{source:'ci_002',target:'rt_014',label:'MAY_INCLUDE'},{source:'ci_007',target:'rt_016',label:'GRANTS'},{source:'ci_008',target:'rt_016',label:'GRANTS'},{source:'ci_013',target:'rt_014',label:'GRANTS'},{source:'ci_002',target:'rt_015',label:'MAY_INCLUDE'},
+                // Obligations
+                {source:'sh_003',target:'ob_001',label:'OWES'},{source:'sh_002',target:'ob_001',label:'OWES'},{source:'sh_005',target:'ob_002',label:'OWES'},{source:'sh_005',target:'ob_003',label:'OWES'},{source:'sh_004',target:'ob_003',label:'OWES'},{source:'sh_004',target:'ob_004',label:'OWES'},{source:'sh_005',target:'ob_005',label:'OWES'},{source:'be_001',target:'ob_006',label:'OWES'},{source:'sh_014',target:'ob_007',label:'MAY_OWE'},
+                // Capital instruments - issuance
+                {source:'be_001',target:'ci_001',label:'ISSUES'},{source:'be_001',target:'ci_002',label:'ISSUES'},{source:'be_001',target:'ci_007',label:'ISSUES'},{source:'be_001',target:'ci_008',label:'ISSUES'},{source:'be_001',target:'ci_009',label:'ISSUES'},{source:'be_001',target:'ci_010',label:'ISSUES'},{source:'be_001',target:'ci_011',label:'ISSUES'},{source:'be_001',target:'ci_012',label:'ISSUES'},{source:'be_001',target:'ci_003',label:'ISSUES'},{source:'be_001',target:'ci_004',label:'ISSUES'},{source:'be_002',target:'ci_005',label:'ISSUES'},{source:'be_003',target:'ci_006',label:'ISSUES'},
+                // Capital instruments - conversion
+                {source:'ci_003',target:'ci_002',label:'CONVERTS_TO'},{source:'ci_004',target:'ci_002',label:'CONVERTS_TO'},{source:'ci_013',target:'ci_001',label:'CONVERTS_TO'},{source:'ci_007',target:'ci_001',label:'EXERCISABLE_FOR'},{source:'ci_008',target:'ci_001',label:'EXERCISABLE_FOR'},{source:'ci_015',target:'ci_014',label:'SENIOR_TO'},{source:'ci_014',target:'ci_002',label:'SENIOR_TO'},{source:'ci_002',target:'ci_001',label:'SENIOR_TO'},{source:'ci_014',target:'tr_009',label:'USED_IN'},{source:'ci_015',target:'tr_009',label:'USED_IN'},{source:'ci_003',target:'tr_005',label:'USED_IN'},{source:'ci_004',target:'tr_005',label:'USED_IN'},{source:'ci_002',target:'tr_005',label:'USED_IN'},
+                // Regulatory requirements
+                {source:'rr_001',target:'be_001',label:'REQUIRED_FOR'},{source:'rr_001',target:'be_002',label:'REQUIRED_FOR'},{source:'rr_001',target:'be_003',label:'REQUIRED_FOR'},{source:'rr_002',target:'be_001',label:'REQUIRED_FOR'},{source:'rr_002',target:'be_002',label:'REQUIRED_FOR'},{source:'rr_003',target:'be_001',label:'REQUIRED_FOR'},{source:'rr_006',target:'be_001',label:'REQUIRED_FOR'},{source:'rr_006',target:'be_002',label:'REQUIRED_FOR'},{source:'rr_004',target:'tr_003',label:'REQUIRED_FOR'},{source:'rr_005',target:'tr_001',label:'REQUIRED_FOR'},{source:'rr_005',target:'tr_002',label:'REQUIRED_FOR'},{source:'rr_007',target:'be_001',label:'REQUIRED_FOR'},{source:'rr_008',target:'tr_011',label:'GOVERNS'},{source:'rr_009',target:'tr_004',label:'GOVERNS'},{source:'rr_010',target:'tr_002',label:'MAY_APPLY_TO'},{source:'rr_011',target:'tr_003',label:'REQUIRED_FOR'},
+                // Defensive measures
+                {source:'dm_001',target:'tr_013',label:'DEFENDS_AGAINST'},{source:'dm_002',target:'tr_013',label:'DEFENDS_AGAINST'},{source:'dm_003',target:'tr_013',label:'DEFENDS_AGAINST'},{source:'dm_004',target:'tr_013',label:'DEFENDS_AGAINST'},{source:'dm_005',target:'tr_013',label:'DEFENDS_AGAINST'},{source:'dm_006',target:'tr_013',label:'ASSOCIATED_WITH'},{source:'dm_007',target:'tr_013',label:'DEFENDS_AGAINST'},{source:'dm_008',target:'tr_013',label:'DEFENDS_AGAINST'},{source:'gb_001',target:'dm_001',label:'ADOPTS'},{source:'gb_001',target:'dm_002',label:'PROPOSES'},{source:'gb_001',target:'dm_003',label:'SEEKS'},{source:'gb_001',target:'dm_004',label:'MAY_USE'},{source:'gb_002',target:'dm_002',label:'APPROVES'},{source:'gb_002',target:'dm_007',label:'APPROVES'},{source:'ld_002',target:'dm_002',label:'MAY_ESTABLISH'},{source:'ld_002',target:'dm_007',label:'MAY_ESTABLISH'},{source:'ld_001',target:'dm_008',label:'MAY_ESTABLISH'},{source:'dm_006',target:'sh_005',label:'BENEFITS'},{source:'dm_001',target:'sh_001',label:'PROTECTS'}
             ]
         };
-
-        // Setup
         const width = window.innerWidth - 320;
         const height = window.innerHeight;
         let showLabels = true;
         let activeCategory = null;
-        let selectedNode = null;
-
-        const svg = d3.select('svg')
-            .attr('viewBox', [0, 0, width, height]);
-
+        const svg = d3.select('svg').attr('viewBox', [0, 0, width, height]);
         const g = svg.append('g');
-
-        // Zoom
-        const zoom = d3.zoom()
-            .scaleExtent([0.2, 4])
-            .on('zoom', (event) => g.attr('transform', event.transform));
+        const zoom = d3.zoom().scaleExtent([0.1, 4]).on('zoom', (event) => g.attr('transform', event.transform));
         svg.call(zoom);
-
-        // Create legend
         const legend = d3.select('#legend');
         Object.entries(categories).forEach(([name, info]) => {
-            const item = legend.append('div')
-                .attr('class', 'legend-item')
-                .on('click', () => toggleCategory(name));
-            item.append('div')
-                .attr('class', 'legend-color')
-                .style('background', info.color);
+            const item = legend.append('div').attr('class', 'legend-item').on('click', () => toggleCategory(name));
+            item.append('div').attr('class', 'legend-color').style('background', info.color);
             item.append('span').text(name.replace(/([A-Z])/g, ' $1').trim());
             item.append('span').attr('class', 'legend-count').text(info.count);
         });
-
-        // Process data
         const nodes = ontologyData.nodes.map(d => ({...d}));
-        const links = ontologyData.edges.map(d => ({
-            source: d.source,
-            target: d.target,
-            label: d.label
-        }));
-
-        // Create simulation
+        const links = ontologyData.edges.map(d => ({source: d.source, target: d.target, label: d.label}));
         const simulation = d3.forceSimulation(nodes)
-            .force('link', d3.forceLink(links).id(d => d.id).distance(100))
-            .force('charge', d3.forceManyBody().strength(-300))
+            .force('link', d3.forceLink(links).id(d => d.id).distance(70))
+            .force('charge', d3.forceManyBody().strength(-150))
             .force('center', d3.forceCenter(width / 2, height / 2))
-            .force('collision', d3.forceCollide().radius(30));
-
-        // Draw links
-        const link = g.append('g')
-            .selectAll('line')
-            .data(links)
-            .join('line')
-            .attr('class', 'link')
-            .attr('stroke', '#475569')
-            .attr('stroke-width', 1.5);
-
-        // Draw nodes
-        const node = g.append('g')
-            .selectAll('g')
-            .data(nodes)
-            .join('g')
-            .attr('class', 'node')
-            .call(d3.drag()
-                .on('start', dragstarted)
-                .on('drag', dragged)
-                .on('end', dragended));
-
+            .force('collision', d3.forceCollide().radius(20));
+        const link = g.append('g').selectAll('line').data(links).join('line').attr('class', 'link').attr('stroke', '#475569').attr('stroke-width', 1);
+        const node = g.append('g').selectAll('g').data(nodes).join('g').attr('class', 'node')
+            .call(d3.drag().on('start', dragstarted).on('drag', dragged).on('end', dragended));
         node.append('circle')
-            .attr('r', d => d.type === 'BusinessEntity' ? 18 : 14)
+            .attr('r', d => d.type === 'BusinessEntity' ? 12 : d.type === 'Transaction' ? 10 : 8)
             .attr('fill', d => categories[d.type]?.color || '#666')
             .attr('stroke', d => d3.color(categories[d.type]?.color || '#666').darker(0.5));
-
-        node.append('text')
-            .attr('dy', 25)
-            .attr('text-anchor', 'middle')
-            .text(d => d.label.length > 15 ? d.label.substring(0, 12) + '...' : d.label);
-
-        // Tooltip
+        node.append('text').attr('dy', 18).attr('text-anchor', 'middle').text(d => d.label.length > 10 ? d.label.substring(0, 8) + '..' : d.label);
         const tooltip = d3.select('#tooltip');
-
         node.on('mouseover', (event, d) => {
-            tooltip.html(`<h4>${d.label}</h4><p>${d.def}</p>`)
-                .classed('visible', true)
-                .style('left', (event.pageX + 10) + 'px')
-                .style('top', (event.pageY - 10) + 'px');
-        })
-        .on('mouseout', () => tooltip.classed('visible', false))
-        .on('click', (event, d) => selectNode(d));
-
-        // Simulation tick
+            tooltip.html(`<h4>${d.label}</h4><div class="type">${d.type}</div><p>${d.def}</p>`)
+                .classed('visible', true).style('left', (event.pageX + 12) + 'px').style('top', (event.pageY - 8) + 'px');
+        }).on('mouseout', () => tooltip.classed('visible', false)).on('click', (event, d) => selectNode(d));
         simulation.on('tick', () => {
-            link
-                .attr('x1', d => d.source.x)
-                .attr('y1', d => d.source.y)
-                .attr('x2', d => d.target.x)
-                .attr('y2', d => d.target.y);
+            link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
             node.attr('transform', d => `translate(${d.x},${d.y})`);
         });
-
-        // Functions
-        function dragstarted(event) {
-            if (!event.active) simulation.alphaTarget(0.3).restart();
-            event.subject.fx = event.subject.x;
-            event.subject.fy = event.subject.y;
-        }
-
-        function dragged(event) {
-            event.subject.fx = event.x;
-            event.subject.fy = event.y;
-        }
-
-        function dragended(event) {
-            if (!event.active) simulation.alphaTarget(0);
-            event.subject.fx = null;
-            event.subject.fy = null;
-        }
-
+        function dragstarted(event) { if (!event.active) simulation.alphaTarget(0.3).restart(); event.subject.fx = event.subject.x; event.subject.fy = event.subject.y; }
+        function dragged(event) { event.subject.fx = event.x; event.subject.fy = event.y; }
+        function dragended(event) { if (!event.active) simulation.alphaTarget(0); event.subject.fx = null; event.subject.fy = null; }
         function toggleCategory(cat) {
-            if (activeCategory === cat) {
-                activeCategory = null;
-                node.classed('dimmed', false).classed('highlighted', false);
-                link.classed('dimmed', false).classed('highlighted', false);
-                d3.selectAll('.legend-item').classed('active', false);
-            } else {
-                activeCategory = cat;
-                node.classed('dimmed', d => d.type !== cat);
-                node.classed('highlighted', d => d.type === cat);
-                link.classed('dimmed', d => d.source.type !== cat && d.target.type !== cat);
-                d3.selectAll('.legend-item').classed('active', false);
-                d3.selectAll('.legend-item').filter(function() {
-                    return this.textContent.includes(cat.replace(/([A-Z])/g, ' $1').trim());
-                }).classed('active', true);
-            }
+            if (activeCategory === cat) { activeCategory = null; node.classed('dimmed', false).classed('highlighted', false); link.classed('dimmed', false); d3.selectAll('.legend-item').classed('active', false); }
+            else { activeCategory = cat; node.classed('dimmed', d => d.type !== cat).classed('highlighted', d => d.type === cat); link.classed('dimmed', d => d.source.type !== cat && d.target.type !== cat).classed('highlighted', d => d.source.type === cat || d.target.type === cat); d3.selectAll('.legend-item').classed('active', false); d3.selectAll('.legend-item').filter(function() { return this.textContent.includes(cat.replace(/([A-Z])/g, ' $1').trim()); }).classed('active', true); }
         }
-
         function selectNode(d) {
-            selectedNode = d;
-            const details = d3.select('#node-details');
-            details.classed('visible', true);
+            const details = d3.select('#node-details'); details.classed('visible', true);
             d3.select('#detail-title').text(d.label);
-            d3.select('#detail-type').text(d.type.replace(/([A-Z])/g, ' $1').trim());
+            d3.select('#detail-type-badge').text(d.type.replace(/([A-Z])/g, ' $1').trim()).style('background', categories[d.type]?.color || '#666');
             d3.select('#detail-def').text(d.def);
-
-            // Count connections
-            const connections = links.filter(l =>
-                l.source.id === d.id || l.target.id === d.id
-            ).length;
-            d3.select('#detail-connections').html(
-                `<div class="detail-row"><span class="detail-label">Connections:</span> ${connections}</div>`
-            );
-
-            // Highlight connected
-            const connectedIds = new Set([d.id]);
-            links.forEach(l => {
-                if (l.source.id === d.id) connectedIds.add(l.target.id);
-                if (l.target.id === d.id) connectedIds.add(l.source.id);
-            });
-
-            node.classed('dimmed', n => !connectedIds.has(n.id));
-            node.classed('highlighted', n => n.id === d.id);
-            link.classed('dimmed', l => l.source.id !== d.id && l.target.id !== d.id);
-            link.classed('highlighted', l => l.source.id === d.id || l.target.id === d.id);
+            const connections = links.filter(l => l.source.id === d.id || l.target.id === d.id);
+            d3.select('#detail-attrs').html(`<div class="detail-row"><span class="detail-label">ID</span><span>${d.id}</span></div><div class="detail-row"><span class="detail-label">Connections</span><span>${connections.length}</span></div>`);
+            const connectedIds = new Set([d.id]); links.forEach(l => { if (l.source.id === d.id) connectedIds.add(l.target.id); if (l.target.id === d.id) connectedIds.add(l.source.id); });
+            node.classed('dimmed', n => !connectedIds.has(n.id)).classed('highlighted', n => n.id === d.id);
+            link.classed('dimmed', l => l.source.id !== d.id && l.target.id !== d.id).classed('highlighted', l => l.source.id === d.id || l.target.id === d.id);
         }
-
-        function resetView() {
-            svg.transition().duration(750).call(
-                zoom.transform,
-                d3.zoomIdentity.translate(0, 0).scale(1)
-            );
-            node.classed('dimmed', false).classed('highlighted', false);
-            link.classed('dimmed', false).classed('highlighted', false);
-            activeCategory = null;
-            selectedNode = null;
-            d3.selectAll('.legend-item').classed('active', false);
-            d3.select('#node-details').classed('visible', false);
-        }
-
-        function toggleLabels() {
-            showLabels = !showLabels;
-            node.selectAll('text').style('display', showLabels ? 'block' : 'none');
-        }
-
-        // Search
+        function resetView() { svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity.scale(0.65)); node.classed('dimmed', false).classed('highlighted', false); link.classed('dimmed', false).classed('highlighted', false); activeCategory = null; d3.selectAll('.legend-item').classed('active', false); d3.select('#node-details').classed('visible', false); }
+        function toggleLabels() { showLabels = !showLabels; node.selectAll('text').style('display', showLabels ? 'block' : 'none'); }
+        function centerGraph() { const bounds = g.node().getBBox(); svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity.translate(width/2 - bounds.x - bounds.width/2, height/2 - bounds.y - bounds.height/2)); }
         d3.select('#search').on('input', function() {
             const query = this.value.toLowerCase();
-            if (!query) {
-                node.classed('dimmed', false).classed('highlighted', false);
-                link.classed('dimmed', false);
-                return;
-            }
-            node.classed('highlighted', d => d.label.toLowerCase().includes(query));
-            node.classed('dimmed', d => !d.label.toLowerCase().includes(query));
-            link.classed('dimmed', true);
+            if (!query) { node.classed('dimmed', false).classed('highlighted', false); link.classed('dimmed', false); return; }
+            const matches = new Set(); nodes.forEach(n => { if (n.label.toLowerCase().includes(query) || n.def.toLowerCase().includes(query)) matches.add(n.id); });
+            node.classed('highlighted', d => matches.has(d.id)).classed('dimmed', d => !matches.has(d.id)); link.classed('dimmed', true);
         });
-
-        // Update stats
-        document.getElementById('node-count').textContent = nodes.length;
-        document.getElementById('edge-count').textContent = links.length;
+        setTimeout(() => { svg.call(zoom.transform, d3.zoomIdentity.translate(30, 30).scale(0.65)); }, 100);
     </script>
 </body>
 </html>
